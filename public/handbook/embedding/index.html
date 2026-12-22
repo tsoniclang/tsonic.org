@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calling Tsonic from JavaScript - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><b aria-current="page">Calling Tsonic from JavaScript</b></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="calling-tsonic-from-javascript">Calling Tsonic from JavaScript</h1>
+<p>Compiled Tsonic is a set of ES modules. <code>manifest.json</code> names the functions that can be called, and how each parameter is passed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">add</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> a <span class="o">+</span> b<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">twice</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">raise</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> n <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>out out<span class="o">/</span>lib <span class="o">-</span><span class="o">-</span>library lib<span class="p">.</span>ts <span class="o">-</span><span class="o">-</span><span class="k">export</span> add <span class="o">-</span><span class="o">-</span><span class="k">export</span> twice <span class="o">-</span><span class="o">-</span><span class="k">export</span> raise
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">const</span> folder <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/lib/&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> entries <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;manifest.json&quot;</span><span class="p">,</span> folder<span class="p">)</span><span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> library <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="p">{</span> module<span class="p">,</span> name <span class="p">}</span> <span class="k">of</span> entries<span class="p">)</span> library<span class="p">[</span>name<span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span>module<span class="p">,</span> folder<span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">[</span>name<span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>library<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="m">40</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>library<span class="p">.</span><span class="nf">twice</span><span class="p">(</span><span class="m">21n</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> call<span class="p">.</span>mjs
+</span></span></code></pre></div>
+<pre tabindex="0"><code class="language-text" data-lang="text">42
+42n
+</code></pre>
+<h2 id="values">Values</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Tsonic</th>
+					<th>JavaScript</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>int8</code> to <code>int32</code>, <code>uint8</code> to <code>uint32</code>, floats</td>
+					<td><code>number</code></td>
+			</tr>
+			<tr>
+					<td><code>int64</code>, <code>uint64</code></td>
+					<td><code>bigint</code></td>
+			</tr>
+			<tr>
+					<td><code>string</code>, <code>boolean</code></td>
+					<td>the same</td>
+			</tr>
+			<tr>
+					<td><code>null</code></td>
+					<td><code>null</code></td>
+			</tr>
+			<tr>
+					<td>A function</td>
+					<td>A function</td>
+			</tr>
+			<tr>
+					<td>A class, a union</td>
+					<td>An object. Its form can change with any version of the compiler.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The generated code trusts its caller. It does not check that an <code>int32</code> is a whole number in range. Check values from outside before you pass them.</p>
+<p>To give JavaScript access to an object, export functions that read it instead of relying on its form.</p>
+<h2 id="changing-arguments">Changing arguments</h2>
+<p>A <code>mut</code> parameter needs a place. The manifest says how it is passed.</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>parameters</code></th>
+					<th>The caller passes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>Direct</code></td>
+					<td>The value. For a <code>mut</code> parameter this is an object that is changed.</td>
+			</tr>
+			<tr>
+					<td><code>Cell</code></td>
+					<td>An array with one element. The function changes the element.</td>
+			</tr>
+			<tr>
+					<td><code>Location</code></td>
+					<td>Two arguments: an object or array, and the name or index of the place in it</td>
+			</tr>
+	</tbody>
+</table>
+<p>A result with the convention <code>Location</code> works the same way. The function takes one more argument, an empty array. It returns the object and puts the name into the array.</p>
+<h2 id="ownership">Ownership</h2>
+<p>JavaScript cannot see who owns a value, so the caller has to keep to the types.</p>
+<ul>
+<li>After passing a value for an <code>owned</code> parameter, do not use it again.</li>
+<li>A function that owns values with cleanup has a method <code>release</code>. Call it once, after the last call of the function.</li>
+</ul>
+<h2 id="tasks">Tasks</h2>
+<p>A <code>Task</code> starts when the function is called. <code>take</code> registers one function for the result, and <code>close</code> stops the task.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">const</span> task <span class="o">=</span> library<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">task<span class="p">.</span><span class="nf">take</span><span class="p">(</span><span class="p">(</span><span class="p">{</span> ok<span class="p">,</span> value <span class="p">}</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>ok<span class="p">)</span> <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span> <span class="nb">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span></code></pre></div>
+<p>A promise is easy to make from it:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">const</span> promise <span class="o">=</span> <span class="k">new</span> <span class="nc">Promise</span><span class="p">(</span><span class="p">(</span>done<span class="p">,</span> fail<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> task<span class="p">.</span><span class="nf">take</span><span class="p">(</span><span class="p">(</span><span class="p">{</span> ok<span class="p">,</span> value <span class="p">}</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> ok <span class="o">?</span> <span class="nf">done</span><span class="p">(</span>value<span class="p">)</span> <span class="o">:</span> <span class="nf">fail</span><span class="p">(</span>value<span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span></code></pre></div>
+<h2 id="sequences">Sequences</h2>
+<p>A <code>Sequence</code> is an iterator. <code>for...of</code> works, and closes it at the end or after a <code>break</code>.</p>
+<h2 id="workers">Workers</h2>
+<p>Output made with <code>--worker</code> runs in a Node worker. There a <a href="/handbook/locks/"><code>Mutex</code></a> can be locked. Post the <code>Mutex</code> to several workers, and they use the same value. Keep the handle that you posted until all workers have ended. Both sides need the same output of the compiler.</p>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>Only functions without open type parameters can be exported to JavaScript.</li>
+<li>Names inside the generated modules are not stable. Use the manifest.</li>
+<li>The generated code has no type declarations for TypeScript yet.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/external/">External functions and unsafe</a><br>
+Next: <a href="/handbook/types/">List of types</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/embedding.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

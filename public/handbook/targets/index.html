@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targets - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><b aria-current="page">Targets</b></li>
+</ul>
+</nav>
+<main>
+<h1 id="targets">Targets</h1>
+<p>The meaning of a program does not depend on the platform. The compiler checks the whole program first and then hands it to a target, which writes the output. A target cannot change a rule of the language.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Target</th>
+					<th>State</th>
+					<th>Output</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>JavaScript</td>
+					<td>works</td>
+					<td>ES modules for Node</td>
+			</tr>
+			<tr>
+					<td>.NET</td>
+					<td>coming later</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Mojo</td>
+					<td>coming later</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="javascript">JavaScript</h2>
+<ul>
+<li>Whole numbers up to 32 bits are JavaScript numbers. The generated code keeps them in range.</li>
+<li><code>int64</code> and <code>uint64</code> are <code>BigInt</code>. They are exact and slower than the smaller types. Use them where the range is needed.</li>
+<li><code>float32</code> is rounded after each operation, as on other platforms.</li>
+<li>A <code>FixedArray</code> of numbers is a typed array.</li>
+<li>Memory of objects is freed by JavaScript. <a href="/handbook/cleanup/">Cleanup</a> still runs at the exact place that the language says.</li>
+<li>Borrows, origins and moves do not exist in the output.</li>
+</ul>
+<h2 id="what-a-target-may-refuse">What a target may refuse</h2>
+<p>A target has limits of its own, and reports them with a code that starts with <code>JS_</code>. For example, a <code>Mutex</code> needs output made with <code>--worker</code>. Such an error is about the target. The program is still correct Tsonic.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Look at</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>JS_ROOT</code>, <code>JS_NAME</code></td>
+					<td>The names given with <code>--export</code></td>
+			</tr>
+			<tr>
+					<td><code>JS_PROVIDER</code></td>
+					<td>The contracts and providers of external functions</td>
+			</tr>
+			<tr>
+					<td><code>JS_LOCATION</code></td>
+					<td>A place that JavaScript cannot refer to</td>
+			</tr>
+			<tr>
+					<td><code>JS_OPERATION</code></td>
+					<td>An operation or type that this output does not support</td>
+			</tr>
+			<tr>
+					<td><code>JS_LIMIT</code></td>
+					<td>Nesting that is too deep</td>
+			</tr>
+	</tbody>
+</table>
+
+<p class="step">
+Previous: <a href="/handbook/errors/">Compiler errors</a><br>
+
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/targets.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

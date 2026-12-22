@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><b aria-current="page">Numbers</b></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="numbers">Numbers</h1>
+<h2 id="the-types">The types</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Type</th>
+					<th>Smallest</th>
+					<th>Largest</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>int8</code></td>
+					<td>-128</td>
+					<td>127</td>
+			</tr>
+			<tr>
+					<td><code>int16</code></td>
+					<td>-32,768</td>
+					<td>32,767</td>
+			</tr>
+			<tr>
+					<td><code>int32</code></td>
+					<td>-2,147,483,648</td>
+					<td>2,147,483,647</td>
+			</tr>
+			<tr>
+					<td><code>int64</code></td>
+					<td>-2<sup>63</sup></td>
+					<td>2<sup>63</sup> - 1</td>
+			</tr>
+			<tr>
+					<td><code>uint8</code></td>
+					<td>0</td>
+					<td>255</td>
+			</tr>
+			<tr>
+					<td><code>uint16</code></td>
+					<td>0</td>
+					<td>65,535</td>
+			</tr>
+			<tr>
+					<td><code>uint32</code></td>
+					<td>0</td>
+					<td>4,294,967,295</td>
+			</tr>
+			<tr>
+					<td><code>uint64</code></td>
+					<td>0</td>
+					<td>2<sup>64</sup> - 1</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>float32</code> and <code>float64</code> are the usual IEEE formats. A <code>float32</code> calculation is rounded to <code>float32</code> after every operation.</p>
+<h2 id="writing-a-number">Writing a number</h2>
+<p>A literal takes the type that is expected where it appears. If nothing is expected, a whole number is an <code>int32</code> and a number with a point or an exponent is a <code>float64</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> a <span class="o">=</span> <span class="m">10</span><span class="p">;</span>             <span class="c">// int32</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> b <span class="o">=</span> <span class="m">10.0</span><span class="p">;</span>           <span class="c">// float64</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> c<span class="o">:</span> <span class="kt">uint8</span> <span class="o">=</span> <span class="m">10</span><span class="p">;</span>      <span class="c">// uint8</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> d<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0xff_ff</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> e<span class="o">:</span> <span class="kt">uint8</span> <span class="o">=</span> <span class="m">0b1010</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A literal that does not fit is an error.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint8</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">256</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return 256;
+       ^ NUM01 expected UInt8 found Integer The numeric literal does not fit the required type.</pre>
+<h2 id="overflow">Overflow</h2>
+<p>Integer <code>+</code>, <code>-</code> and <code>*</code> wrap around at the size of the type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">up</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int8</span><span class="p">)</span><span class="o">:</span> <span class="kt">int8</span> <span class="p">{</span> <span class="k">return</span> x <span class="o">+</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">down</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">uint8</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint8</span> <span class="p">{</span> <span class="k">return</span> x <span class="o">-</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p><code>checked(...)</code> throws instead. It applies to the arithmetic written inside the parentheses. It does not reach into functions that are called there.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">up</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int8</span><span class="p">)</span><span class="o">:</span> <span class="kt">int8</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">checked</span><span class="p">(</span>x <span class="o">+</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<h2 id="division">Division</h2>
+<p>Integer division drops the fraction, rounding toward zero. Dividing an integer by zero throws. Dividing a floating point number by zero gives infinity or NaN.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">divide</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> a <span class="o">/</span> b<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">ratio</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">float64</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span> <span class="k">return</span> a <span class="o">/</span> b<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<h2 id="bits">Bits</h2>
+<p><code>&amp;</code>, <code>|</code>, <code>^</code> and <code>~</code> work on integers of the same type. <code>&lt;&lt;</code> and <code>&gt;&gt;</code> take a <code>uint32</code> count, which must be smaller than the number of bits. <code>&gt;&gt;</code> keeps the sign of a signed number. There is no <code>&gt;&gt;&gt;</code>. Convert to an unsigned type first.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">low</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> x <span class="o">&amp;</span> <span class="m">0xff</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">halve</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> x <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> x <span class="o">&lt;</span><span class="o">&lt;</span> <span class="m">32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return x &lt;&lt; 32;
+            ^ NUM04 expected 31 found 32 The shift count is outside the operand width.</pre>
+<h2 id="converting">Converting</h2>
+<p>Call the type. There are no automatic conversions, even to a larger type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">widen</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> x<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return x;
+       ^ BODY02 expected UInt64 found UInt32 The return value does not match the declared result.</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">widen</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint64</span> <span class="p">{</span> <span class="k">return</span> <span class="kt">uint64</span><span class="p">(</span>x<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cut</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint8</span> <span class="p">{</span> <span class="k">return</span> <span class="kt">uint8</span><span class="p">(</span>x<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">whole</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="kt">int32</span><span class="p">(</span>x<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p>Converting to a smaller integer keeps the low bits. Use <code>checked(uint8(x))</code> to throw when the number does not fit. Converting a float to an integer drops the fraction, and throws if the result does not fit or the float is NaN or infinite.</p>
+<p>Converting a large integer to a float rounds once, directly to the type you asked for.</p>
+<h2 id="comparing">Comparing</h2>
+<p>Both sides must have the same type. NaN is not equal to itself, and <code>0.0</code> equals <code>-0.0</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">same</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> a <span class="o">=</span><span class="o">=</span><span class="o">=</span> b<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return a === b;
+             ^ BODY03 expected Int32 found Float64 An operand has an incompatible type for this operation.</pre>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>There is no <code>number</code> and no <code>bigint</code> type.</li>
+<li>Two number types never mix in one operation.</li>
+<li><code>+</code> does not join strings.</li>
+<li><code>**</code>, <code>&gt;&gt;&gt;</code>, <code>++</code> and <code>--</code> do not exist.</li>
+<li>An operation on <code>uint8</code> gives a <code>uint8</code>. Small types are not widened to <code>int32</code> first.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/variables/">Variables</a><br>
+Next: <a href="/handbook/text/">Strings and booleans</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/numbers.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>
