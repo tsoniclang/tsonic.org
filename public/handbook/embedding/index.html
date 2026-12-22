@@ -193,8 +193,43 @@
 </span></span></code></pre></div>
 <h2 id="sequences">Sequences</h2>
 <p>A <code>Sequence</code> is an iterator. <code>for...of</code> works, and closes it at the end or after a <code>break</code>.</p>
+<h2 id="errors">Errors</h2>
+<p>An error leaves the function as a JavaScript exception. <code>throw new Error(&quot;no such page&quot;)</code> gives an <code>Error</code> with this message. An operation of the language that fails, such as a division by zero, gives a <code>RangeError</code> with more information:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Property</th>
+					<th>Example</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>category</code></td>
+					<td><code>ZeroDivisor</code></td>
+			</tr>
+			<tr>
+					<td><code>operation</code></td>
+					<td><code>Divide</code></td>
+			</tr>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>lib.ts</code></td>
+			</tr>
+			<tr>
+					<td><code>start</code>, <code>end</code></td>
+					<td>The position of the expression in the source, counted in characters</td>
+			</tr>
+	</tbody>
+</table>
 <h2 id="workers">Workers</h2>
-<p>Output made with <code>--worker</code> runs in a Node worker. There a <a href="/handbook/locks/"><code>Mutex</code></a> can be locked. Post the <code>Mutex</code> to several workers, and they use the same value. Keep the handle that you posted until all workers have ended. Both sides need the same output of the compiler.</p>
+<p>Output made with <code>--worker</code> runs in a Node worker. There a <a href="/handbook/locks/"><code>Mutex</code></a> can be locked. An application starts its own worker. For a library, start the worker yourself and load the same output in every worker.</p>
+<p>Handles are posted with <code>postMessage</code>.</p>
+<ul>
+<li>A posted <code>Mutex</code> or <code>Atomic</code> is the same one in every worker. Keep the handle that you posted until all workers have ended.</li>
+<li>Posting a <code>Shared</code> gives this owner away. To keep one, make a copy first. If posting throws, the sender still owns it.</li>
+<li>A worker that ends without releasing its owner leaves the object alive forever.</li>
+<li>An object with an identity, a view, a function, an interface value, a task and a sequence cannot be posted. Node does not always refuse them: it may copy the fields and lose the methods.</li>
+</ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li>Only functions without open type parameters can be exported to JavaScript.</li>

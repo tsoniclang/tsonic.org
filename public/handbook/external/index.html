@@ -139,11 +139,11 @@
 	<tbody>
 			<tr>
 					<td><code>text</code></td>
-					<td>The exact text of the source file</td>
+					<td>The exact text of the source file, with its line ends</td>
 			</tr>
 			<tr>
 					<td><code>start</code></td>
-					<td>Where the declaration starts in the text</td>
+					<td>Where the declaration starts in the text, at <code>export</code>. The first character is 0.</td>
 			</tr>
 			<tr>
 					<td><code>failure</code></td>
@@ -196,7 +196,8 @@
 </span></span><span class="line"><span class="cl">  <span class="p">}</span><span class="p">]</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
-<p><code>specifier</code> is seen from the generated module. <code>evidence</code> records who checked that importing the provider does nothing; <code>inert</code> is your statement that this is so. <code>convention</code> is <code>Locations</code> if the function has a <code>mut</code> parameter, and <code>Values</code> otherwise.</p>
+<p><code>specifier</code> is seen from the generated module. <code>evidence</code> records who checked that importing the provider does nothing; <code>inert</code> is your statement that this is so. <code>profile</code> is <code>Node</code>, or <code>NodeWorker</code> for output made with <code>--worker</code>.</p>
+<p><code>convention</code> is <code>Values</code> for most functions. A function with a <code>mut</code> parameter needs <code>Locations</code>: the provider then gets two arguments for it, an object and the name or index of the place in it. If the result is <code>mut&lt;T&gt;</code>, the provider returns the object and puts the name into an array, which is an additional last argument.</p>
 <h2 id="unsafe">Unsafe</h2>
 <p>There is no positive <code>int32</code> for the smallest <code>int32</code>, so <code>abs</code> has no correct result for it. The contract says so with <code>ExcludeSignedMinimum</code>. This makes the function unsafe: the caller has to make sure of something that the compiler cannot check in every case.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> abs <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./native.js&quot;</span><span class="p">;</span>
