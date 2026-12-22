@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiler errors - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Standard modules</a></li>
+<li><b aria-current="page">Compiler errors</b></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="compiler-errors">Compiler errors</h1>
+<p>An error has the position of the code it is about, a code and one line of text. <code>related</code> lines point to other places that matter, such as the earlier <code>move</code> or the declaration of a parameter.</p>
+<p>One mistake can cause several errors. Start with the first. <code>LOCAL01</code> in particular often follows from another error in the line that declares the variable.</p>
+<h2 id="input">Input</h2>
+<p>The files and options given to the compiler.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>IN01</code></td>
+					<td>The project has an invalid root, input list or limit configuration.</td>
+			</tr>
+			<tr>
+					<td><code>IN02</code></td>
+					<td>A project budget must be an unsigned 32-bit integer.</td>
+			</tr>
+			<tr>
+					<td><code>IN03</code></td>
+					<td>A source input has a missing or invalid field.</td>
+			</tr>
+			<tr>
+					<td><code>IN04</code></td>
+					<td>Two inputs have the same package and module key.</td>
+			</tr>
+			<tr>
+					<td><code>IN05</code></td>
+					<td>The source bytes are not valid UTF-8.</td>
+			</tr>
+			<tr>
+					<td><code>IN06</code></td>
+					<td>The requested root has no matching source input.</td>
+			</tr>
+			<tr>
+					<td><code>IN07</code></td>
+					<td>A library root was supplied more than once.</td>
+			</tr>
+			<tr>
+					<td><code>IN08</code></td>
+					<td>Check the module mapping, its package and its destination.</td>
+			</tr>
+			<tr>
+					<td><code>IN09</code></td>
+					<td>The external contract does not match this source input.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="syntax">Syntax</h2>
+<p>See <a href="/handbook/restrictions/">everything Tsonic leaves out</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>SYN01</code></td>
+					<td>Close the block comment with */.</td>
+			</tr>
+			<tr>
+					<td><code>SYN02</code></td>
+					<td>This character cannot start a token here.</td>
+			</tr>
+			<tr>
+					<td><code>SYN03</code></td>
+					<td>The next token does not match the required syntax.</td>
+			</tr>
+			<tr>
+					<td><code>SYN04</code></td>
+					<td>Provide a body for this function.</td>
+			</tr>
+			<tr>
+					<td><code>SYN05</code></td>
+					<td>Choose a binding name that is not reserved.</td>
+			</tr>
+			<tr>
+					<td><code>SYN06</code></td>
+					<td>This syntax is unsupported in this position.</td>
+			</tr>
+			<tr>
+					<td><code>SYN07</code></td>
+					<td>Check the Unicode escape and its position in the identifier.</td>
+			</tr>
+			<tr>
+					<td><code>SYN08</code></td>
+					<td>Check the digits and separators in this numeric literal.</td>
+			</tr>
+			<tr>
+					<td><code>SYN09</code></td>
+					<td>Close the string literal before the end of the line.</td>
+			</tr>
+			<tr>
+					<td><code>SYN10</code></td>
+					<td>Use a valid escape sequence in this string.</td>
+			</tr>
+			<tr>
+					<td><code>SYN11</code></td>
+					<td>Unknown string escape. Use the character directly or double the backslash.</td>
+			</tr>
+			<tr>
+					<td><code>SYN12</code></td>
+					<td>Start the return value on the same line as return, or write return; for a bare return.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Version 0.2.0 does not have <code>SYN11</code> and <code>SYN12</code> yet. It accepts an unknown escape such as <code>&quot;\d&quot;</code>, and reports a value below <code>return</code> as <code>BODY02</code>.</p>
+<h2 id="names-and-modules">Names and modules</h2>
+<p>See <a href="/handbook/modules/">modules and programs</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>BIND01</code></td>
+					<td>This name is already declared in the same scope.</td>
+			</tr>
+			<tr>
+					<td><code>BIND02</code></td>
+					<td>No type with this name is visible here.</td>
+			</tr>
+			<tr>
+					<td><code>BIND03</code></td>
+					<td>Expanding this type alias leads back to its own definition.</td>
+			</tr>
+			<tr>
+					<td><code>BIND04</code></td>
+					<td>No value with this name is visible here.</td>
+			</tr>
+			<tr>
+					<td><code>BIND05</code></td>
+					<td>Check the decorator identity and where it is allowed.</td>
+			</tr>
+			<tr>
+					<td><code>LINK01</code></td>
+					<td>The module path does not resolve to an available source.</td>
+			</tr>
+			<tr>
+					<td><code>LINK02</code></td>
+					<td>More than one source matches this module path.</td>
+			</tr>
+			<tr>
+					<td><code>LINK03</code></td>
+					<td>The selected module does not export this name.</td>
+			</tr>
+			<tr>
+					<td><code>LINK04</code></td>
+					<td>Following this re-export leads back to the same binding.</td>
+			</tr>
+			<tr>
+					<td><code>LINK05</code></td>
+					<td>The requested type-only binding supplies only a value.</td>
+			</tr>
+			<tr>
+					<td><code>LINK06</code></td>
+					<td>Import the value before using it at runtime.</td>
+			</tr>
+			<tr>
+					<td><code>ENTRY01</code></td>
+					<td>Export a main function from the application root.</td>
+			</tr>
+			<tr>
+					<td><code>ENTRY02</code></td>
+					<td>The application entry must return void.</td>
+			</tr>
+			<tr>
+					<td><code>ENTRY03</code></td>
+					<td>The application entry cannot take parameters.</td>
+			</tr>
+			<tr>
+					<td><code>ENTRY04</code></td>
+					<td>The application needs a single unambiguous main function.</td>
+			</tr>
+			<tr>
+					<td><code>ENTRY05</code></td>
+					<td>The application entry cannot have type parameters.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="types-and-declarations">Types and declarations</h2>
+<p>See <a href="/handbook/generics/">generics</a>, <a href="/handbook/interfaces/">interfaces</a> and <a href="/handbook/operators/">operators</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>SIG01</code></td>
+					<td>An input needs a value type such as int32 or boolean.</td>
+			</tr>
+			<tr>
+					<td><code>SIG02</code></td>
+					<td>Each union arm must have a value type.</td>
+			</tr>
+			<tr>
+					<td><code>SIG03</code></td>
+					<td>Supply the number of type arguments required by this declaration.</td>
+			</tr>
+			<tr>
+					<td><code>SIG04</code></td>
+					<td>This type cannot be applied as a type constructor.</td>
+			</tr>
+			<tr>
+					<td><code>SIG05</code></td>
+					<td>This storage position requires a value type.</td>
+			</tr>
+			<tr>
+					<td><code>SIG06</code></td>
+					<td>This type contains a recursive path with no finite storage layout.</td>
+			</tr>
+			<tr>
+					<td><code>SIG07</code></td>
+					<td>Check the receiver type, access mode and position.</td>
+			</tr>
+			<tr>
+					<td><code>SIG08</code></td>
+					<td>This access convention is invalid in this position.</td>
+			</tr>
+			<tr>
+					<td><code>SIG09</code></td>
+					<td>The self type is unavailable in this context.</td>
+			</tr>
+			<tr>
+					<td><code>SIG10</code></td>
+					<td>Check the placement and expansion of the wildcard type.</td>
+			</tr>
+			<tr>
+					<td><code>KIND01</code></td>
+					<td>Use a valid generic parameter kind and compatible bounds.</td>
+			</tr>
+			<tr>
+					<td><code>KIND02</code></td>
+					<td>The type constructor does not match the required kind or arity.</td>
+			</tr>
+			<tr>
+					<td><code>KIND03</code></td>
+					<td>Supply a compile-time value of the required type.</td>
+			</tr>
+			<tr>
+					<td><code>BOUND01</code></td>
+					<td>The supplied type does not meet its declared bound.</td>
+			</tr>
+			<tr>
+					<td><code>IMPL01</code></td>
+					<td>An interface member has no matching public instance member.</td>
+			</tr>
+			<tr>
+					<td><code>IMPL02</code></td>
+					<td>The implementation signature does not match the interface requirement.</td>
+			</tr>
+			<tr>
+					<td><code>OP01</code></td>
+					<td>Use a recognized operator declaration and key.</td>
+			</tr>
+			<tr>
+					<td><code>OP02</code></td>
+					<td>Check the visibility and modifiers of the operator.</td>
+			</tr>
+			<tr>
+					<td><code>OP03</code></td>
+					<td>The operator signature does not match its operands or result.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="expressions-and-calls">Expressions and calls</h2>
+<p>See <a href="/handbook/functions/">functions</a>, <a href="/handbook/overloads/">overloads</a> and <a href="/handbook/numbers/">numbers</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>BODY01</code></td>
+					<td>A reachable path ends without returning a value.</td>
+			</tr>
+			<tr>
+					<td><code>BODY02</code></td>
+					<td>The return value does not match the declared result.</td>
+			</tr>
+			<tr>
+					<td><code>BODY03</code></td>
+					<td>An operand has an incompatible type for this operation.</td>
+			</tr>
+			<tr>
+					<td><code>BODY04</code></td>
+					<td>This use requires an implicit copy that the value does not support.</td>
+			</tr>
+			<tr>
+					<td><code>BODY05</code></td>
+					<td>Select a concrete callable before using it as a value.</td>
+			</tr>
+			<tr>
+					<td><code>CALL01</code></td>
+					<td>This expression cannot be called.</td>
+			</tr>
+			<tr>
+					<td><code>CALL02</code></td>
+					<td>No signature accepts this number of arguments.</td>
+			</tr>
+			<tr>
+					<td><code>CALL03</code></td>
+					<td>The argument does not match its parameter.</td>
+			</tr>
+			<tr>
+					<td><code>CALL04</code></td>
+					<td>No single overload is a better match than all the others.</td>
+			</tr>
+			<tr>
+					<td><code>CALL05</code></td>
+					<td>This value cannot be used as a constructor.</td>
+			</tr>
+			<tr>
+					<td><code>CALL06</code></td>
+					<td>Generic arguments could not be determined consistently.</td>
+			</tr>
+			<tr>
+					<td><code>NUM01</code></td>
+					<td>The numeric literal does not fit the required type.</td>
+			</tr>
+			<tr>
+					<td><code>NUM02</code></td>
+					<td>More than one numeric type fits this literal equally well.</td>
+			</tr>
+			<tr>
+					<td><code>NUM03</code></td>
+					<td>This arithmetic scope has no applicable operation.</td>
+			</tr>
+			<tr>
+					<td><code>NUM04</code></td>
+					<td>The shift count is outside the operand width.</td>
+			</tr>
+			<tr>
+					<td><code>INDEX01</code></td>
+					<td>The index is outside the collection bounds.</td>
+			</tr>
+			<tr>
+					<td><code>INDEX02</code></td>
+					<td>Use an index type valid for this collection and length.</td>
+			</tr>
+			<tr>
+					<td><code>LOOP01</code></td>
+					<td>This jump has no enclosing loop in the current function.</td>
+			</tr>
+			<tr>
+					<td><code>LOOP02</code></td>
+					<td>Loop-dependent choices do not converge on a consistent operation.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="compile-time">Compile time</h2>
+<p>See <a href="/handbook/comptime/">running code in the compiler</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>CONST01</code></td>
+					<td>Constant type inference depends on itself.</td>
+			</tr>
+			<tr>
+					<td><code>CONST02</code></td>
+					<td>Evaluating this constant requires its own unfinished value.</td>
+			</tr>
+			<tr>
+					<td><code>CONST03</code></td>
+					<td>This operation or result is unavailable during compile-time evaluation.</td>
+			</tr>
+			<tr>
+					<td><code>CONST04</code></td>
+					<td>A required compile-time evaluation failed.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="fields-and-variables">Fields and variables</h2>
+<p>See <a href="/handbook/classes/">classes</a> and <a href="/handbook/variables/">variables</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>FIELD01</code></td>
+					<td>Initialize every field on each successful constructor path.</td>
+			</tr>
+			<tr>
+					<td><code>FIELD02</code></td>
+					<td>This member or constructor is inaccessible here.</td>
+			</tr>
+			<tr>
+					<td><code>FIELD03</code></td>
+					<td>The receiver is unavailable or would escape before initialization.</td>
+			</tr>
+			<tr>
+					<td><code>FIELD04</code></td>
+					<td>This receiver has no such member.</td>
+			</tr>
+			<tr>
+					<td><code>FIELD05</code></td>
+					<td>Initialize the field before reading it.</td>
+			</tr>
+			<tr>
+					<td><code>FIELD06</code></td>
+					<td>The field does not allow this write.</td>
+			</tr>
+			<tr>
+					<td><code>LOCAL01</code></td>
+					<td>This binding may be uninitialized or already consumed.</td>
+			</tr>
+			<tr>
+					<td><code>LOCAL02</code></td>
+					<td>This binding cannot be assigned here.</td>
+			</tr>
+			<tr>
+					<td><code>LOCAL03</code></td>
+					<td>The initializer must produce a value.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="ownership">Ownership</h2>
+<p>See <a href="/handbook/ownership/">owning, reading and changing</a>, <a href="/handbook/copying/">copying</a>, <a href="/handbook/origins/">origins</a> and <a href="/handbook/closures/">closures</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>ACCESS01</code></td>
+					<td>This operation needs a writable location.</td>
+			</tr>
+			<tr>
+					<td><code>ACCESS02</code></td>
+					<td>A mutable argument must match the storage type exactly.</td>
+			</tr>
+			<tr>
+					<td><code>ACCESS03</code></td>
+					<td>Overlapping accesses require incompatible permissions.</td>
+			</tr>
+			<tr>
+					<td><code>CAP01</code></td>
+					<td>This capability cannot be used or claimed here.</td>
+			</tr>
+			<tr>
+					<td><code>CAP02</code></td>
+					<td>This declaration cannot supply the claimed capability.</td>
+			</tr>
+			<tr>
+					<td><code>CAP03</code></td>
+					<td>The stored fields do not support the claimed capability.</td>
+			</tr>
+			<tr>
+					<td><code>CAP04</code></td>
+					<td>The value does not support the requested copy.</td>
+			</tr>
+			<tr>
+					<td><code>MOVE01</code></td>
+					<td>The source does not grant ownership for this move.</td>
+			</tr>
+			<tr>
+					<td><code>MOVE02</code></td>
+					<td>Restore the moved part before using the containing value or leaving it for cleanup.</td>
+			</tr>
+			<tr>
+					<td><code>ARROW01</code></td>
+					<td>Provide a compatible callable type for this arrow function.</td>
+			</tr>
+			<tr>
+					<td><code>ARROW02</code></td>
+					<td>The captured value cannot be used with this closure lifetime or access.</td>
+			</tr>
+			<tr>
+					<td><code>ORIGIN01</code></td>
+					<td>The result needs a valid, unambiguous origin declaration.</td>
+			</tr>
+			<tr>
+					<td><code>ORIGIN02</code></td>
+					<td>This value may outlive its backing storage or violate the declared origin.</td>
+			</tr>
+			<tr>
+					<td><code>LOAN01</code></td>
+					<td>The location does not grant the required loan or implicit copy.</td>
+			</tr>
+			<tr>
+					<td><code>LOAN02</code></td>
+					<td>This access conflicts with a loan that is still live.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="resources">Resources</h2>
+<p>See <a href="/handbook/cleanup/">cleanup</a>, <a href="/handbook/finish/">values that must be finished</a> and <a href="/handbook/locks/">locks</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>RESOURCE01</code></td>
+					<td>Check the resource type, payload and construction arguments.</td>
+			</tr>
+			<tr>
+					<td><code>LOCK01</code></td>
+					<td>Acquire and release this guard through its scoped using binding.</td>
+			</tr>
+			<tr>
+					<td><code>LOCK02</code></td>
+					<td>The same mutex is already held in this scope.</td>
+			</tr>
+			<tr>
+					<td><code>DROP01</code></td>
+					<td>Check the drop method declaration and receiver.</td>
+			</tr>
+			<tr>
+					<td><code>DROP02</code></td>
+					<td>A drop method is invoked by cleanup and cannot be called directly.</td>
+			</tr>
+			<tr>
+					<td><code>DROP03</code></td>
+					<td>A drop method must keep its receiver intact and prevent errors from escaping.</td>
+			</tr>
+			<tr>
+					<td><code>FINISH01</code></td>
+					<td>Check the finish method declaration and consuming receiver.</td>
+			</tr>
+			<tr>
+					<td><code>FINISH02</code></td>
+					<td>Consume the required owner on every path, including failure and cancellation.</td>
+			</tr>
+			<tr>
+					<td><code>FINISH03</code></td>
+					<td>This use violates the consuming finish contract.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="suspension-and-threads">Suspension and threads</h2>
+<p>See <a href="/handbook/async/">async functions</a>, <a href="/handbook/sequences/">sequences</a> and <a href="/handbook/threads/">threads</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>CLOSE01</code></td>
+					<td>Cleanup reached while closing a sequence cannot suspend again.</td>
+			</tr>
+			<tr>
+					<td><code>SUSPEND01</code></td>
+					<td>Check the suspended function&rsquo;s result type and input ownership.</td>
+			</tr>
+			<tr>
+					<td><code>SUSPEND02</code></td>
+					<td>This suspension operation is invalid in the enclosing function.</td>
+			</tr>
+			<tr>
+					<td><code>SUSPEND03</code></td>
+					<td>A live loan or guard cannot cross this suspension point.</td>
+			</tr>
+			<tr>
+					<td><code>SEND01</code></td>
+					<td>The value or its cleanup cannot cross this transfer boundary.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="external-functions">External functions</h2>
+<p>See <a href="/handbook/external/">external functions and unsafe</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>EXTERNAL01</code></td>
+					<td>Match the external declaration with its supplied contract.</td>
+			</tr>
+			<tr>
+					<td><code>EXTERNAL02</code></td>
+					<td>The external operation requires a stronger grant or longer lifetime.</td>
+			</tr>
+			<tr>
+					<td><code>UNSAFE01</code></td>
+					<td>Acknowledge this unsafe operation at the call site.</td>
+			</tr>
+			<tr>
+					<td><code>UNSAFE02</code></td>
+					<td>The unsafe acknowledgement must cover an eligible operation directly.</td>
+			</tr>
+			<tr>
+					<td><code>UNSAFE03</code></td>
+					<td>A known argument violates the unsafe operation&rsquo;s precondition.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Codes that start with <code>JS_</code> come from the JavaScript target. See <a href="/handbook/targets/">Targets</a>.</p>
+
+<p class="step">
+Previous: <a href="/handbook/library/">Standard modules</a><br>
+Next: <a href="/handbook/targets/">Targets</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/errors.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

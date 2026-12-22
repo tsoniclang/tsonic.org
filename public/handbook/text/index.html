@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings and booleans - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><b aria-current="page">Strings and booleans</b></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="strings-and-booleans">Strings and booleans</h1>
+<h2 id="strings">Strings</h2>
+<p>A <code>string</code> is a sequence of Unicode characters that never changes. Strings are written with single or double quotes.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>answer<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> answer <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;ja&quot;</span> <span class="o">|</span><span class="o">|</span> answer <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">'oui'</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Strings can be compared with <code>===</code> and <code>!==</code>, passed around and stored. Copying a string costs nothing you need to think about.</p>
+<p>The language itself can do nothing else with them. There is no <code>+</code>, no <code>length</code>, no indexing and no template string.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">greet</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;Hello &quot;</span> <span class="o">+</span> name<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return &#34;Hello &#34; &#43; name;
+       ^ BODY03 expected Numeric found String An operand has an incompatible type for this operation.</pre>
+<p>The reason is that these operations depend on how text is stored. JavaScript counts in units of 16 bits, other platforms count bytes, and the same program would give different results. A program uses <a href="/handbook/external/">external functions</a> of its platform for work with text.</p>
+<h2 id="escapes">Escapes</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Written</th>
+					<th>Means</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>\'</code> <code>\&quot;</code> <code>\\</code></td>
+					<td>A quote or a backslash</td>
+			</tr>
+			<tr>
+					<td><code>\n</code> <code>\r</code> <code>\t</code> <code>\b</code> <code>\f</code> <code>\v</code></td>
+					<td>Line feed, carriage return, tab, backspace, form feed, vertical tab</td>
+			</tr>
+			<tr>
+					<td><code>\0</code></td>
+					<td>The character with number 0</td>
+			</tr>
+			<tr>
+					<td><code>\x41</code></td>
+					<td>The character with this two-digit hexadecimal number</td>
+			</tr>
+			<tr>
+					<td><code>\u00e9</code> <code>\u{1F600}</code></td>
+					<td>The character with this hexadecimal number</td>
+			</tr>
+			<tr>
+					<td>A backslash at the end of a line</td>
+					<td>The string goes on in the next line</td>
+			</tr>
+	</tbody>
+</table>
+<p>Other escapes are errors. JavaScript ignores the backslash in <code>&quot;\d&quot;</code>, which hides mistakes.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">pattern</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;\d&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return &#34;\d&#34;;
+        ^ SYN11 Unknown string escape. Use the character directly or double the backslash.</pre>
+<p>A string always holds whole characters. Half of a surrogate pair, such as <code>&quot;\ud83d&quot;</code> alone, is an error.</p>
+<h2 id="comparing">Comparing</h2>
+<p>Strings are equal if they have the same characters. An <code>é</code> written as one character and an <code>é</code> made of <code>e</code> and an accent are different. The operators <code>&lt;</code> and <code>&gt;</code> do not work on strings, because the order of words depends on the language of the reader.</p>
+<h2 id="booleans">Booleans</h2>
+<p>A <code>boolean</code> is <code>true</code> or <code>false</code>. The operators are <code>!</code>, <code>&amp;&amp;</code> and <code>||</code>. The right side of <code>&amp;&amp;</code> and <code>||</code> is only evaluated if the left side does not decide.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span> <span class="o">&amp;</span><span class="o">&amp;</span> <span class="m">10</span> <span class="o">/</span> n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">;</span>    <span class="c">// never divides by zero</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Both sides must be booleans, and so is the result. <code>name || &quot;unknown&quot;</code> is an error; use <code>??</code> for a <a href="/handbook/absence/">missing value</a>.</p>
+<p>A condition is a boolean too. There is no conversion from numbers or strings.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> name <span class="o">?</span> <span class="m">1</span> <span class="o">:</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return name ? 1 : 0;
+       ^ BODY03 expected Boolean found String An operand has an incompatible type for this operation.</pre>
+
+<p class="step">
+Previous: <a href="/handbook/numbers/">Numbers</a><br>
+Next: <a href="/handbook/absence/">null and undefined</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/text.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

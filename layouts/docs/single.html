@@ -1,14 +1,24 @@
 {{ define "main" }}
-<article class="doc-article">
-  <div class="doc-toolbar">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      {{ range .Ancestors }}
-        {{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><span aria-hidden="true">/</span>{{ end }}
-      {{ end }}
-      <span>{{ .Title }}</span>
-    </nav>
-    {{ with .Params.editURL }}<a class="edit-link" href="{{ . }}">Edit source</a>{{ end }}
-  </div>
-  <div class="prose">{{ .Content }}</div>
-</article>
+<nav class="side" aria-label="Chapters">{{ partial "contents.html" (dict "page" .) }}</nav>
+<main>
+{{ .Content }}
+{{- $here := .RelPermalink -}}
+{{- $before := "" -}}
+{{- $after := "" -}}
+{{- $last := "" -}}
+{{- range where .Site.Mounts "Name" "Handbook" -}}
+{{- range .Nav -}}
+{{- range .Children -}}
+{{- if eq .Url $here }}{{ $before = $last }}{{ end -}}
+{{- if and $last (eq $last.Url $here) }}{{ $after = . }}{{ end -}}
+{{- $last = . -}}
+{{- end -}}
+{{- end -}}
+{{- end }}
+<p class="step">
+{{ with $before }}Previous: <a href="{{ .Url }}">{{ .Title }}</a><br>{{ end }}
+{{ with $after }}Next: <a href="{{ .Url }}">{{ .Title }}</a><br>{{ end }}
+{{ with .Params.editURL }}<a href="{{ . }}">Source of this page</a>{{ end }}
+</p>
+</main>
 {{ end }}

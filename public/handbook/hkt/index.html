@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higher-kinded types - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><b aria-current="page">Higher-kinded types</b></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="higher-kinded-types">Higher-kinded types</h1>
+<p><code>int32</code> is a type. <code>Box</code> alone is not: it needs an argument to become one. In Tsonic, a type parameter can stand for something like <code>Box</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> item<span class="o">:</span> <span class="nc">T</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>item<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>item <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Twice</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="m">1</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">F</span><span class="o">&lt;</span><span class="nc">F</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> nested<span class="o">:</span> <span class="nc">Twice</span><span class="o">&lt;</span><span class="nc">Box</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">Box</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> nested<span class="p">.</span>item<span class="p">.</span>item<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>F extends typefn&lt;1&gt;</code> says that <code>F</code> takes one type and gives a type. <code>Twice&lt;Box, int32&gt;</code> is <code>Box&lt;Box&lt;int32&gt;&gt;</code>. TypeScript has no way to write this: there, <code>F&lt;T&gt;</code> is an error if <code>F</code> is a parameter.</p>
+<h2 id="a-use">A use</h2>
+<p>A record often exists in several forms: complete, or with some parts missing, or with a remark on each part. Without type functions these are separate classes that have to be kept alike. With one, the form is a parameter.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">done</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">complete</span><span class="p">(</span><span class="k">new</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Partly</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="kc">null</span><span class="p">)</span><span class="p">)</span><span class="p">.</span>secure<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p>If <code>Server</code> gets a new field, every form gets it, and <code>complete</code> no longer compiles until it handles the field.</p>
+<h2 id="which-types-fit">Which types fit</h2>
+<p>The number in <code>typefn&lt;N&gt;</code> is the number of type arguments. A generic class or alias with that many parameters fits.</p>
+<p>An alias can fill some arguments and leave the others open.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Named</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">Pair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> value<span class="o">:</span> <span class="nc">Twice</span><span class="o">&lt;</span><span class="nc">Named</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Pair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="nc">Pair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;x&quot;</span><span class="p">,</span> <span class="k">new</span> <span class="nc">Pair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;y&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> value<span class="p">.</span>first<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>Pair</code> itself takes two arguments, so it cannot be used for <code>typefn&lt;1&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Twice</span><span class="o">&lt;</span><span class="nc">Pair</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">export function example(value: Twice&lt;Pair, int32&gt;): void {}
+                                     ^ KIND02 expected 1 found 2 The type constructor does not match the required kind or arity.</pre>
+<h2 id="in-functions">In functions</h2>
+<p>A function can work with any container that a caller describes. The operations on the container are passed as functions, or as an object with an interface.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> item<span class="o">:</span> <span class="nc">T</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>item<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>item <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> sum<span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="m">1</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>a<span class="o">:</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> read<span class="o">:</span> <span class="p">(</span><span class="k">from</span><span class="o">:</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>a<span class="p">)</span> <span class="o">+</span> <span class="nf">read</span><span class="p">(</span>b<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="o">&lt;</span><span class="nc">Box</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">,</span> <span class="k">new</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">,</span> box <span class="o">=</span><span class="o">&gt;</span> box<span class="p">.</span>item<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>The arguments of <code>F</code> are ordinary types. <code>F</code> cannot itself take a type function.</li>
+<li>All arguments of <code>F</code> are given at once.</li>
+<li><code>F</code> has to accept every type. A class with a bound, such as <code>Sorted&lt;T extends Comparable&gt;</code>, does not fit <code>typefn&lt;1&gt;</code>.</li>
+<li>The compiler does not guess <code>F</code> from an argument of type <code>F&lt;T&gt;</code>, unless it is clear from another argument. Write it.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/generics/">Generics</a><br>
+Next: <a href="/handbook/overloads/">Overloads</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/hkt.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>
