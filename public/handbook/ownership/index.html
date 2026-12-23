@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -186,7 +187,7 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span>account<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">close(account);
-      ^ BODY04 expected ImplicitlyCopyable found Nominal This use requires an implicit copy that the value does not support.</pre>
+      ^ BODY04 expected ImplicitlyCopyable found Account This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
 <p>A value that has just been made has no name to give up, so it needs no <code>move</code>: <code>close(new Account(100))</code>.</p>
 <p>After a move the variable is empty. Reading it is an error. A <code>let</code> variable can be given a new value and used again.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
@@ -203,6 +204,24 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return account.balance;
        ^ LOCAL01 This binding may be uninitialized or already consumed.</pre>
+<h2 id="giving-a-result-back">Giving a result back</h2>
+<p>A <code>return</code> needs a value of its own, as an <code>owned&lt;T&gt;</code> parameter does. A local variable is given back with <code>move</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">evens</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> limit<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> list<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return list;
+       ^ BODY04 expected ImplicitlyCopyable found int32[] This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">evens</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> limit<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">evens</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="p">.</span>count<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p>There is no exception for <code>return</code>. Wherever a variable loses its value, <code>move</code> stands there. The code behind it can still run: a <code>finally</code> block runs after the <code>return</code>, and it finds the variable empty.</p>
+<p>Only a whole variable or a part that <a href="/handbook/partial/">can be moved</a> can be given back in this way. A method cannot move a field out of an object that it only reads. It <a href="/handbook/places/">lends the place</a> with <code>borrow&lt;T&gt;</code>, or makes a new value.</p>
 <h2 id="one-change-at-a-time">One change at a time</h2>
 <p>While a function has <code>mut</code> access to a place, nothing else can use that place. Two fields of the same object are different places, so this is allowed.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pair</span> <span class="p">{</span>
@@ -228,7 +247,27 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">both</span><span class="p">(</span>pair<span class="p">,</span> pair<span class="p">.</span>a<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">both(pair, pair.a);
-           ^ ACCESS03 Overlapping accesses require incompatible permissions.</pre>
+           ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away.</pre>
+<h3 id="inside-one-statement">Inside one statement</h3>
+<p>A call takes its access before it works out the inputs. A method that changes its object has the object from the beginning, so an input cannot read it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>words<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">,</span> word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    words<span class="p">.</span><span class="k">set</span><span class="p">(</span>word<span class="p">,</span> <span class="p">(</span>words<span class="p">.</span><span class="k">get</span><span class="p">(</span>word<span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">)</span> <span class="o">+</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">words.set(word, (words.get(word) ?? 0) &#43; 1);
+                 ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away. Get this value in a statement before, and put it into a const.</pre>
+<p>Work out the value in a statement before.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">count</span><span class="p">(</span>words<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">,</span> word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> before <span class="o">=</span> words<span class="p">.</span><span class="k">get</span><span class="p">(</span>word<span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    words<span class="p">.</span><span class="k">set</span><span class="p">(</span>word<span class="p">,</span> before <span class="o">+</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> words <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span>words<span class="p">,</span> <span class="s">&quot;one&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span>words<span class="p">,</span> <span class="s">&quot;one&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> words<span class="p">[</span><span class="s">&quot;one&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The same goes for <code>list.remove(list.count - 1)</code>, <code>list.add(list[0])</code> and <code>total += total</code>.</p>
 <h2 id="methods">Methods</h2>
 <p><code>this</code> follows the same rules. Without a declaration, a method can only read its object. <code>this: mut&lt;Account&gt;</code> lets it change the object. <code>this: owned&lt;Account&gt;</code> uses the object up.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>

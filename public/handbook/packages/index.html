@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages from npm - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><b aria-current="page">Packages from npm</b></li>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="packages-from-npm">Packages from npm</h1>
+<p>A program for JavaScript can import packages from npm and the modules of Node. The compiler reads the types of a package, its <code>.d.ts</code> files. It never reads or runs the code of the package.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install dayjs
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> dayjs <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;dayjs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="k">type</span> <span class="p">{</span> <span class="nc">Dayjs</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;dayjs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span>day<span class="o">:</span> <span class="nc">Dayjs</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> day<span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="s">&quot;DD.MM.YYYY&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">label</span><span class="p">(</span><span class="nf">dayjs</span><span class="p">(</span><span class="s">&quot;2026-12-24&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The package has to stand in the <code>package.json</code> of your own package, which <code>npm install</code> does. If a package has no types itself, install those from <code>@types</code> too, such as <code>@types/ms</code> for <code>ms</code>.</p>
+<p>A program that imports such a package can only be built for JavaScript.</p>
+<h2 id="modules-of-node">Modules of Node</h2>
+<p>There are two ways to get <code>node:fs</code>, <code>node:path</code> and the others.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Installed</th>
+					<th>What the program gets</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>@tsonic/node-js</code></td>
+					<td>A library in Tsonic with a part of the interface of Node. Its <a href="https://github.com/tsoniclang/node-js/blob/main/docs/scope.md">scope</a> lists the functions.</td>
+			</tr>
+			<tr>
+					<td><code>@types/node</code></td>
+					<td>The types of Node itself, with everything that the compiler can use</td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>js
+</span></span></code></pre></div>
+<p>If <code>@tsonic/node-js</code> is installed, all names with <code>node:</code> come from it. A module that it does not have, such as <code>node:zlib</code>, is then <code>LINK07</code>. For such a module, use <code>@types/node</code> in a program without <code>@tsonic/node-js</code>.</p>
+<p><code>console</code>, <code>Math</code> and <code>Date</code> are in the library <code>@tsonic/globals-js</code>. Its module is called <code>js:globals</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Hello&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>With <code>&quot;ambient&quot;: [&quot;js:globals&quot;]</code> in <code>tsonic.json</code>, these names <a href="/handbook/modules/#names-from-a-library-in-every-file">need no import</a>.</p>
+<h2 id="the-default-export">The default export</h2>
+<p>There is no <code>import a from</code>. What a package exports as its default gets a name, and is imported like every other export: <code>import { dayjs } from &quot;dayjs&quot;</code>.</p>
+<ol>
+<li>It has the name of its declaration in the types of the package. For <code>export default function greet()</code> that is <code>greet</code>.</li>
+<li>If the declaration has no name, or another export has this name already, it is the last part of the name in the import, with <code>_</code> for each character that a name cannot have: <code>cool_words</code> for <code>@scope/cool-words</code>.</li>
+</ol>
+<h2 id="values">Values</h2>
+<p>Tsonic does not know when a value in a package changes. So an exported value is read with a call, which gives the value at this moment.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">EOL</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:os&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> argv <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:process&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${argv().count}${EOL()}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="what-the-types-become">What the types become</h2>
+<table>
+	<thead>
+			<tr>
+					<th>In the package</th>
+					<th>In Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>number</code>, <code>string</code>, <code>boolean</code></td>
+					<td><code>float64</code>, <code>string</code>, <code>boolean</code></td>
+			</tr>
+			<tr>
+					<td><code>T | undefined</code>, <code>T | null</code></td>
+					<td><code>T | null</code></td>
+			</tr>
+			<tr>
+					<td><code>T[]</code></td>
+					<td>a <a href="/handbook/slices/">slice</a> as an input, a list as a result</td>
+			</tr>
+			<tr>
+					<td><code>Uint8Array</code>, <code>Buffer</code></td>
+					<td><code>Slice&lt;uint8&gt;</code> as an input, <code>uint8[]</code> as a result</td>
+			</tr>
+			<tr>
+					<td><code>Promise&lt;T&gt;</code></td>
+					<td><a href="/handbook/async/"><code>Task&lt;T&gt;</code></a></td>
+			</tr>
+			<tr>
+					<td><code>any</code>, <code>unknown</code></td>
+					<td><a href="/handbook/external/#values-without-a-known-type"><code>Unknown</code></a></td>
+			</tr>
+			<tr>
+					<td>an object with options</td>
+					<td>a class with these fields</td>
+			</tr>
+			<tr>
+					<td>an exception</td>
+					<td>an <a href="/handbook/failure/">error</a> that can be caught</td>
+			</tr>
+	</tbody>
+</table>
+<p>Options are an object of a class of the package. Fields that are not set are not passed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="o">*</span> <span class="k">as</span> fs <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">clean</span><span class="p">(</span>folder<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> options <span class="o">=</span> <span class="k">new</span> fs<span class="p">.</span><span class="nc">RmOptions</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    options<span class="p">.</span>recursive <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    options<span class="p">.</span>force <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    fs<span class="p">.</span><span class="nf">rmSync</span><span class="p">(</span>folder<span class="p">,</span> options<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A type without a name in the package is called after its place, such as <code>readFileSync_options</code> for the input <code>options</code> of <code>readFileSync</code>.</p>
+<p>Some things have no form in Tsonic, for example an object with any keys. The compiler leaves them out. An import or a use of such a name is an error that gives the reason, and the rest of the package can be used.</p>
+
+<p class="step">
+Previous: <a href="/handbook/sequences/">Sequences</a><br>
+Next: <a href="/handbook/external/">External functions and unsafe</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/packages.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

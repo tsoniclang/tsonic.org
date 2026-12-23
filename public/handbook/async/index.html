@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -131,6 +132,7 @@
 <li>An error that <code>main</code> throws ends the program, before an <code>await</code> and after it.</li>
 <li>No other result is possible, for example <code>Task&lt;int32&gt;</code>.</li>
 </ul>
+<p><code>numbers.add(await move(first))</code> is refused with <code>SUSPEND03</code>, because the call has the list for changing before the wait begins. Put the result into a <code>const</code> first: <code>const result = await move(first); numbers.add(result);</code>.</p>
 <h2 id="borrows-end-before-await">Borrows end before <code>await</code></h2>
 <p>While a function waits, other code runs. The caller of the function has gone on, and the value it lent may no longer exist. So nothing borrowed can be used after an <code>await</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pixel</span> <span class="p">{</span>
@@ -145,14 +147,37 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">+</span> pixel<span class="p">.</span>red<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return n &#43; pixel.red;
-           ^ SUSPEND03 A live loan or guard cannot cross this suspension point.</pre>
+           ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits. Write owned&lt;T&gt; for this input. Then the function has the value itself while it waits.</pre>
 <p>There are two ways out. Read what you need before the <code>await</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>pixel<span class="o">:</span> <span class="nc">Pixel</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> red <span class="o">=</span> pixel<span class="p">.</span>red<span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> n <span class="o">=</span> <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">+</span> red<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>Or let the function own the value, with <code>owned&lt;Pixel&gt;</code>.</p>
+<p>Or let the function own the value, with <code>owned&lt;Pixel&gt;</code>. A <code>string</code> is borrowed like an object, so a text that is used after an <code>await</code> needs <code>owned&lt;string&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">greet</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`Hello, ${name}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">greet</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A loop over a list borrows the list, so its body cannot use <code>await</code>. Count with an index.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> name<span class="p">.</span>byteCount<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span> <span class="s">&quot;bc&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> names<span class="p">.</span>count<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> sent <span class="o">=</span> <span class="k">await</span> <span class="nf">send</span><span class="p">(</span>names<span class="p">[</span>i<span class="p">]</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        sum <span class="o">+</span><span class="o">=</span> sent<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>If the values are objects that the other function has to own, <a href="/handbook/lists/#taking-the-values-out">take them out</a> with <code>pop</code>.</p>
 <p>The same is true of a lock. A <code>Mutex</code> that is locked during an <code>await</code> would stop everyone else for an unknown time.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -162,7 +187,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">await wait();
-^ SUSPEND03 A live loan or guard cannot cross this suspension point.</pre>
+^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.</pre>
 <h2 id="cleanup">Cleanup</h2>
 <p>Objects that the function owns stay alive while it waits. They are cleaned up when it ends, or when the task is dropped. A <code>@drop</code> method cannot use <code>await</code>. A value that <a href="/handbook/finish/">must be finished</a> cannot be alive during an <code>await</code>, because the task could be dropped there.</p>
 <h2 id="methods-and-arrow-functions">Methods and arrow functions</h2>
@@ -205,7 +230,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">f</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return n;
-       ^ SUSPEND03 A live loan or guard cannot cross this suspension point.</pre>
+       ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.</pre>
 <p>With <code>const own = n;</code> before the <code>await</code> and <code>return own;</code> it is correct.</p>
 <h2 id="values-that-arrive-one-after-another">Values that arrive one after another</h2>
 <p>A function with <code>async</code> and <code>*</code> can wait between the values that it produces. Its result is an <code>AsyncSequence</code>, and <code>for await</code> reads it.</p>
@@ -225,7 +250,7 @@
 <li>Each round of the loop waits. So nothing borrowed can be used after it, as after an <code>await</code>.</li>
 <li>After a <code>break</code>, a <code>return</code> or a <code>throw</code> in the loop, the sequence is closed and its cleanup runs.</li>
 <li><code>yield*</code> in such a function takes a <code>Sequence</code> or an <code>AsyncSequence</code>.</li>
-<li><code>for await</code> does not take a plain <a href="/handbook/sequences/">sequence</a> or a list. <code>for</code> is enough for them.</li>
+<li><code>for await</code> does not take a plain <a href="/handbook/sequences/">sequence</a> or a list. <code>for</code> reads a sequence, and its body can use <code>await</code>. For a list with an <code>await</code> in the body, <a href="#borrows-end-before-await">count with an index</a>.</li>
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>

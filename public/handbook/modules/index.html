@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -95,20 +96,28 @@
 <main>
 <h1 id="modules-and-programs">Modules and programs</h1>
 <p>Every file is a module. A module can contain imports, exports, functions, classes, interfaces, type aliases and constants.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Pixel</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./pixel.js&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> brighten <span class="k">as</span> lighten <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./colour.js&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="k">type</span> <span class="p">{</span> <span class="nc">Palette</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./palette.js&quot;</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Pixel</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./pixel.ts&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> brighten <span class="k">as</span> lighten <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./colour.ts&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="k">type</span> <span class="p">{</span> <span class="nc">Palette</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./palette.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="p">{</span> <span class="nc">Pixel</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./pixel.js&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="p">{</span> <span class="nc">Pixel</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./pixel.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">apply</span><span class="p">(</span>pixel<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span><span class="p">,</span> palette<span class="o">:</span> <span class="nc">Palette</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">lighten</span><span class="p">(</span>pixel<span class="p">.</span>red<span class="p">,</span> palette<span class="p">.</span>step<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>Paths are written as in Node: relative, with the ending <code>.js</code>. The compiler finds <code>pixel.ts</code> for <code>./pixel.js</code>.</p>
+<p>A path starts with <code>./</code> or <code>../</code> and names the file, with its ending <code>.ts</code>. <code>./pixel.js</code> and <code>./pixel</code> mean the same file. This handbook always writes <code>.ts</code>. A path to a folder is an error. Any other name, such as <code>&quot;node:fs&quot;</code>, belongs to a <a href="/handbook/packages/">library</a>.</p>
 <ul>
 <li><code>import type</code> brings in a name that can only be used as a type.</li>
 <li><code>export { X } from</code> passes on a name from another module.</li>
 <li>Exports always have a name. There is no default export.</li>
 </ul>
+<p><code>import * as</code> gives a name to a whole module. It works for files and for libraries, and the name stands before values and types.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="o">*</span> <span class="k">as</span> temperature <span class="k">from</span> <span class="s">&quot;./temperature.ts&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="o">*</span> <span class="k">as</span> fs <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">load</span><span class="p">(</span>file<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> temperature<span class="p">.</span><span class="nc">Reading</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> temperature<span class="p">.</span><span class="nf">parse</span><span class="p">(</span>fs<span class="p">.</span><span class="nf">readFileSync</span><span class="p">(</span>file<span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The name of a module is no value. It cannot be passed on or put into a variable.</p>
 <h2 id="importing-does-nothing">Importing does nothing</h2>
 <p>A module has no statements at its top level.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">let</span> calls<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -117,7 +126,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">let calls: int32 = 0;
-^ SYN06 in Declaration found Word This syntax is unsupported in this position.</pre>
+^ SYN06 in Declaration found let This is not part of the language here. A module has only imports, functions, classes, interfaces, types and constants. Put this into a function.</pre>
 <p>There are no variables of a module, only constants. Their values are worked out by the compiler, so nothing runs when a module is loaded, and it does not matter in which order modules are imported. Two modules can import each other.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">const</span> pi<span class="o">:</span> <span class="kt">float64</span> <span class="o">=</span> <span class="m">3.141592653589793</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> twoPi<span class="o">:</span> <span class="kt">float64</span> <span class="o">=</span> <span class="m">2.0</span> <span class="o">*</span> pi<span class="p">;</span>
@@ -148,7 +157,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">unused</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;one&quot;</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <pre class="said">function unused(): int32 { return &#34;one&#34;; }
-                                  ^ BODY02 expected Int32 found String The return value does not match the declared result.</pre>
+                                  ^ BODY02 expected int32 found string The value does not have the type that this place asks for.</pre>
 <h2 id="names-that-are-always-there">Names that are always there</h2>
 <p>The number types, words such as <code>mut</code>, <code>owned</code>, <code>move</code>, <code>copy</code>, <code>is</code> and <code>comptime</code>, and classes such as <code>Error</code>, <code>Task</code> and <code>Shared</code> belong to the language. They can be used without an import, and there is no module with them. <a href="/handbook/library/">All these names</a> are on one page.</p>
 <p>A name that the file declares or imports comes first. So a program can have its own class <code>Shared</code>, and the other files still mean the one of the language. To use a name of the language beside your own, pass it on under another name:</p>
@@ -156,7 +165,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="p">{</span> <span class="nc">Shared</span> <span class="k">as</span> <span class="nc">Counted</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c">// main.ts</span>
-</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Counted</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./names.js&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Counted</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./names.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Shared</span> <span class="p">{</span> count<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>count <span class="o">=</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -173,7 +182,7 @@
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li>There is no <code>export default</code>, <code>export *</code>, <code>import * as</code> or dynamic <code>import()</code>.</li>
+<li>There is no <code>export default</code>, <code>import a from</code>, <code>export *</code> or dynamic <code>import()</code>. An import has to name something: <code>import &quot;./setup.ts&quot;</code> is not possible, because importing does nothing.</li>
 <li>A name can be declared once in a module. Only functions can share a name, as <a href="/handbook/overloads/">overloads</a>.</li>
 <li><code>import type</code> cannot be used for a value that the program needs when it runs.</li>
 </ul>

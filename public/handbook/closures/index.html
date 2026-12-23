@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -162,7 +163,16 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> <span class="nf">reader</span><span class="p">(</span>pixel<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p><code>pixel</code> cannot be changed while <code>read</code> is in use. With several parameters, write <code>origins&lt;() =&gt; int32, a | b&gt;</code>. See <a href="/handbook/origins/">Origins</a>.</p>
+<p><code>pixel</code> cannot be changed while <code>read</code> is in use. A text is lent in the same way as an object. If the function should not depend on it, take it as <code>owned&lt;string&gt;</code> and use <code>move(() =&gt; …)</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">greeter</span><span class="p">(</span>greeting<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="o">=</span><span class="o">&gt;</span> <span class="s">`${greeting}, ${name}`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> greet <span class="o">=</span> <span class="nf">greeter</span><span class="p">(</span><span class="s">&quot;Hello&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">greet</span><span class="p">(</span><span class="s">&quot;Mira&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>With several parameters, write <code>origins&lt;() =&gt; int32, a | b&gt;</code>. See <a href="/handbook/origins/">Origins</a>.</p>
 <h2 id="calling-again">Calling again</h2>
 <p>A function value can be called any number of times. So it cannot give away what it holds. The error is at the function value, because a second call would find nothing there.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Letter</span> <span class="p">{</span>
@@ -180,6 +190,7 @@
              ^ ARROW02 The captured value cannot be used with this closure lifetime or access.</pre>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
+<li>A method cannot store a function that it is given, because the function can hold a borrow. The compiler reports <code>ORIGIN02</code>. A class that stores listeners has the class of a listener as a type parameter instead: <code>class Emitter&lt;L extends Listener &amp; Copyable&gt;</code>. The same is true of a value with an interface as its type.</li>
 <li>There are no closures that can be called only once.</li>
 <li><code>===</code> does not compare functions.</li>
 <li>A value that <a href="/handbook/finish/">must be finished</a> cannot be held by a closure, because the closure could be dropped.</li>

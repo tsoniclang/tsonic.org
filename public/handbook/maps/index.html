@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -156,6 +157,7 @@
 <p><code>m[k] = value</code> changes a value that is there. Only <code>set</code> and <code>replace</code> add an entry.</p>
 <p>A set has <code>count</code>, <code>has</code>, <code>clear</code> and <code>reserve</code> too. <code>s.add(k)</code> gives <code>true</code> if the key is new, and <code>s.remove(k)</code> gives <code>true</code> if it was there.</p>
 <p><code>get</code> is only there for values that are copied without <code>copy</code>. <code>get</code>, <code>replace</code> and <code>remove</code> are not there for values that can be <code>null</code>, because the result would not say whether there was an entry.</p>
+<p><code>m.set(k, (m.get(k) ?? 0) + 1)</code> is refused, because the input reads the map that the call changes. <a href="/handbook/ownership/#inside-one-statement">Read the old value first</a>.</p>
 <h2 id="values-that-are-not-copied">Values that are not copied</h2>
 <p>Test with <code>has</code>, and then use the place <code>m[k]</code>. It can be read, changed and lent.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>

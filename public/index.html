@@ -67,7 +67,7 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">exchange</span><span class="p">(</span>pixel<span class="p">.</span>red<span class="p">,</span> pixel<span class="p">.</span>red<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">exchange(pixel.red, pixel.red);
-                    ^ ACCESS03 Overlapping accesses require incompatible permissions.</pre>
+                    ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away.</pre>
 <h2 id="values-have-one-owner">Values have one owner</h2>
 <p>A parameter of type <code>owned&lt;T&gt;</code> takes the value away from the caller. After <code>move</code>, the old name cannot be used.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Session</span> <span class="p">{</span>
@@ -146,7 +146,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>accept<span class="p">)</span> <span class="nf">move</span><span class="p">(</span>tx<span class="p">)</span><span class="p">.</span><span class="nf">commit</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">}
-^ FINISH02 Consume the required owner on every path, including failure and cancellation.</pre>
+^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre>
 <h2 id="types-can-take-types-that-take-types">Types can take types that take types</h2>
 <p><code>F</code> below is a generic type which has not been given its argument yet. TypeScript has no type parameter of this kind.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -176,7 +176,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> bad <span class="o">=</span> <span class="nf">product</span><span class="p">(</span>b<span class="p">,</span> a<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const bad = product(b, a);
-                       ^ CALL06 Generic arguments could not be determined consistently.</pre>
+                       ^ CALL06 The type arguments cannot be worked out from this call, or two inputs contradict each other.</pre>
 <h2 id="ordinary-functions-can-run-in-the-compiler">Ordinary functions can run in the compiler</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">float32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> tile<span class="o">:</span> <span class="nc">Tile</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">float32</span><span class="p">[</span>size<span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -282,7 +282,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">await wait();
-^ SUSPEND03 A live loan or guard cannot cross this suspension point.</pre>
+^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.</pre>
 <h2 id="libraries-of-the-platform">Libraries of the platform</h2>
 <p>A program can import what its platform has. For JavaScript these are the modules of Node and the packages of npm. The compiler reads their types. Where these say too little about ownership, a file with rules beside the program adds it.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
@@ -356,6 +356,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
