@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,7 +85,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -95,11 +98,18 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">twice</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">raise</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> n <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>out out<span class="o">/</span>lib <span class="o">-</span><span class="o">-</span>library lib<span class="p">.</span>ts <span class="o">-</span><span class="o">-</span><span class="k">export</span> add <span class="o">-</span><span class="o">-</span><span class="k">export</span> twice <span class="o">-</span><span class="o">-</span><span class="k">export</span> raise
+<p>The settings in <code>tsonic.json</code> name the functions.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;js&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;exports&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;src/lib.ts&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;add&quot;</span><span class="p">,</span> <span class="s">&quot;twice&quot;</span><span class="p">,</span> <span class="s">&quot;raise&quot;</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
 </span></span></code></pre></div>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">const</span> folder <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/lib/&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> folder <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/js/&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> entries <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;manifest.json&quot;</span><span class="p">,</span> folder<span class="p">)</span><span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> library <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="p">{</span> module<span class="p">,</span> name <span class="p">}</span> <span class="k">of</span> entries<span class="p">)</span> library<span class="p">[</span>name<span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span>module<span class="p">,</span> folder<span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">[</span>name<span class="p">]</span><span class="p">;</span>
@@ -164,20 +174,18 @@
 					<td>The value. For a <code>mut</code> parameter this is an object that is changed.</td>
 			</tr>
 			<tr>
-					<td><code>Cell</code></td>
-					<td>An array with one element. The function changes the element.</td>
-			</tr>
-			<tr>
 					<td><code>Location</code></td>
 					<td>Two arguments: an object or array, and the name or index of the place in it</td>
 			</tr>
 	</tbody>
 </table>
+<p>For a <code>mut</code> number of your own, pass an array with one element and the index <code>0</code>. The function changes the element.</p>
 <p>A result with the convention <code>Location</code> works the same way. The function takes one more argument, an empty array. It returns the object and puts the name into the array.</p>
 <h2 id="ownership">Ownership</h2>
 <p>JavaScript cannot see who owns a value, so the caller has to keep to the types.</p>
 <ul>
 <li>After passing a value for an <code>owned</code> parameter, do not use it again.</li>
+<li>Do not change an object after you passed it where the declared fields are <code>readonly</code>, also if your own type for it allows that. The program can keep the object itself instead of a copy. The same holds for an object that a function returned: change only fields that are not <code>readonly</code>.</li>
 <li>A function that owns values with cleanup has a method <code>release</code>. Call it once, after the last call of the function.</li>
 </ul>
 <h2 id="tasks">Tasks</h2>

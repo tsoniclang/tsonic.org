@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,7 +85,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -189,6 +192,32 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span>source<span class="p">)</span><span class="p">;</span>       <span class="c">// 4 + 3 + 2 + 1 + 0</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>A class can implement several interfaces: <code>implements Shape, Source&lt;int32&gt;</code>. A bound can ask for several with <code>&amp;</code>: <code>&lt;T extends Shape &amp; Source&lt;int32&gt;&gt;</code>.</p>
+<h2 id="indexed">Indexed</h2>
+<p><code>Indexed&lt;T&gt;</code> is an interface of the language, for everything that has elements with a number.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Indexed</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">at</span><span class="p">(</span>position<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="k">this</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Arrays, lists and slices implement it. A class that implements it can stand in a <code>for...of</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pages</span> <span class="k">implements</span> <span class="nc">Indexed</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">readonly</span> pages<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>pages<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>pages <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>pages<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>pages<span class="p">.</span>count<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">at</span><span class="p">(</span>position<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> <span class="k">this</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>pages<span class="p">[</span>position<span class="p">]</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sum</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Indexed</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> total <span class="o">+</span><span class="o">=</span> item<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> total<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span><span class="k">new</span> <span class="nc">Pages</span><span class="p">(</span><span class="p">[</span><span class="m">10</span><span class="p">,</span> <span class="m">20</span><span class="p">,</span> <span class="m">30</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="nf">sum</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The loop asks for <code>count()</code> once, before the first round, and for <code>at(position)</code> in each round. If <code>at</code> throws, the loop ends with that error. The value is borrowed until the loop is left.</p>
+<p>A list has <code>items.count</code> as before. <code>count()</code> and <code>at</code> exist only where the type is <code>Indexed&lt;T&gt;</code> or a type parameter with this bound. A slice can become an <code>Indexed&lt;T&gt;</code>, but it cannot be a type argument, because it has no size of its own.</p>
 <h2 id="interfaces-that-only-work-as-bounds">Interfaces that only work as bounds</h2>
 <p>A value of an interface type hides its class. Some methods need to know it: a method with its own type parameters, and a method that takes or returns <code>this</code> as a value.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Comparable</span> <span class="p">{</span>

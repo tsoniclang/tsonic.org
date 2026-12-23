@@ -187,8 +187,8 @@ export function save(amount: int32, accept: boolean): void {
 ```
 
 ```errors
-export function save(amount: int32, accept: boolean): void {
-                                                           ^ FINISH02 Consume the required owner on every path, including failure and cancellation.
+}
+^ FINISH02 Consume the required owner on every path, including failure and cancellation.
 ```
 
 ## Types can take types that take types
@@ -237,20 +237,49 @@ const bad = product(b, a);
 ## Ordinary functions can run in the compiler
 
 ```ts run [example(), first()] = [144, 0]
-import { FixedArray } from "tsonic/collections";
-
 function square(n: uint32): uint32 { return n * n; }
 
 const size: uint32 = square(8);
-type Tile = FixedArray<float32, size>;    // 64 elements
+type Tile = float32[size];                // an array of exactly 64 elements
 
 export function example(): uint32 {
     return comptime(square(12));          // the output contains 144
 }
 // ---
 export function first(): float32 {
-    const tile: Tile = new FixedArray<float32, 64>();
+    const tile: Tile = new float32[size]();
     return tile[0];
+}
+```
+
+## Lists and fixed arrays
+
+`T[]` is a list that can grow. `T[3]` always has three elements, and they are part of the value that contains it. `for…of` goes over both, and over texts and maps.
+
+```ts run example() = 12
+export function example(): int32 {
+    let list: int32[] = [1, 2];
+    list.add(3);
+    const fixed: int32[3] = [1, 2, 3];
+    let sum: int32 = 0;
+    for (const value of list) sum += value;
+    for (const value of fixed) sum += value;
+    return sum;
+}
+```
+
+## Objects without a class
+
+An object literal has a type of its own, with exactly the fields that are written. The type of a result can be left out.
+
+```ts run example() = "Mira is 55"
+function person(name: string, age: int32) {
+    return { name, age };
+}
+
+export function example(): string {
+    const mira = person("Mira", 55);
+    return `${mira.name} is ${mira.age}`;
 }
 ```
 
@@ -281,6 +310,27 @@ export function example(): string {
 }
 ```
 
+`has` asks for fields instead of a name. A `switch` goes over the members of a union, and the compiler refuses it if one is missing.
+
+```ts run [example(true), example(false)] = ["a cat", "9 years old"]
+class Cat {
+    lives: int32;
+    constructor(lives: int32) { this.lives = lives; }
+}
+
+function describe(value: Cat | { age: int32 } | null): string {
+    switch (value) {
+        case is<Cat>:             return "a cat";
+        case has<{ age: int32 }>: return `${value.age} years old`;
+        case null:                return "nobody";
+    }
+}
+
+export function example(cat: boolean): string {
+    return cat ? describe(new Cat(9)) : describe({ age: 9 });
+}
+```
+
 ## Operators can be defined
 
 ```ts run example() = 0.75
@@ -305,8 +355,6 @@ export function example(): float64 {
 `Shared<T>` allows several owners. The value is cleaned up when the last one goes. `Weak<T>` can look at the value without keeping it alive.
 
 ```ts run [example(false), example(true)] = [7, -1]
-import { Shared, Weak, Atomic } from "tsonic/resources";
-
 function read(source: Weak<Atomic<int32>>): int32 {
     const live = source.upgrade();
     if (live === null) return -1;
@@ -326,8 +374,6 @@ export function example(finished: boolean): int32 {
 A `Mutex<T>` owns the value it protects, so the value cannot be reached without the lock. The compiler also rejects a lock held across an `await`.
 
 ```ts fails SUSPEND03
-import { Mutex, Task } from "tsonic/resources";
-
 async function wait(): Task<int32> { return 1; }
 
 export async function update(total: owned<Mutex<int32>>): Task<int32> {
@@ -342,6 +388,15 @@ await wait();
 ^ SUSPEND03 A live loan or guard cannot cross this suspension point.
 ```
 
+## Libraries of the platform
+
+A program can import what its platform has. For JavaScript these are the modules of Node and the packages of npm. The compiler reads their types. Where these say too little about ownership, a file with rules beside the program adds it.
+
+```ts sketch
+import { readFileSync } from "node:fs";
+import MarkdownIt from "markdown-it";
+```
+
 ## Status
 
-Tsonic is under development. The compiler is written in Tsonic and compiles itself. Programs compile to JavaScript modules for Node. .NET and Mojo are coming later.
+Tsonic is under development. The compiler is written in Tsonic and compiles itself. Programs compile to JavaScript modules for Node. Compilers for .NET and Mojo are being written.

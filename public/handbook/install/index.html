@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,84 +85,124 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
 </nav>
 <main>
 <h1 id="installing-and-running">Installing and running</h1>
-<p>The compiler is an npm package. It needs Node 22.18, 24.24 or 26.13, or a later release of one of these versions.</p>
+<p>The compiler for JavaScript is an npm package. It needs Node 22.18, 24.24 or 26.13, or a later release of one of these versions.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript
 </span></span></code></pre></div>
-<h2 id="a-library">A library</h2>
-<p>Save this as <code>lib.ts</code>.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">add</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> a <span class="o">+</span> b<span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>Compile it. <code>--export</code> names a function that code outside may call.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>out out<span class="o">/</span>lib <span class="o">-</span><span class="o">-</span>library lib<span class="p">.</span>ts <span class="o">-</span><span class="o">-</span><span class="k">export</span> add
-</span></span></code></pre></div>
-<p>The folder <code>out/lib</code> now has an ES module and a <code>manifest.json</code>, which says which module has which function.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> entries <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span><span class="s">&quot;out/lib/manifest.json&quot;</span><span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> module<span class="p">,</span> name <span class="p">}</span> <span class="o">=</span> entries<span class="p">.</span><span class="nf">find</span><span class="p">(</span>entry <span class="o">=</span><span class="o">&gt;</span> entry<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;add&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">const</span> library <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="s">`./out/lib/${module}`</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>library<span class="p">[</span>name<span class="p">]</span><span class="p">(</span><span class="m">40</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>   <span class="c">// 42</span>
-</span></span></code></pre></div>
-<p><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a> says how each kind of value is passed.</p>
-<h2 id="a-program">A program</h2>
-<p>A program has one exported function called <code>main</code>, without parameters and without a result.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span></span></span></code></pre></div>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>out out<span class="o">/</span>app <span class="o">-</span><span class="o">-</span>app main<span class="p">.</span>ts
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>app<span class="o">/</span>start<span class="p">.</span>mjs
-</span></span></code></pre></div>
-<p>The language has no built-in way to print or to read a file. A program gets such operations from the platform through <a href="/handbook/external/">external functions</a>.</p>
-<h2 id="several-files">Several files</h2>
-<p>List every other source file at the end of the command. The compiler does not search for files.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>out out<span class="o">/</span>app <span class="o">-</span><span class="o">-</span>app main<span class="p">.</span>ts shapes<span class="p">.</span>ts drawing<span class="p">.</span>ts
-</span></span></code></pre></div>
-<h2 id="options">Options</h2>
+<p>The command is <code>tsonic-js</code>. It works on the package in the current folder.</p>
 <table>
 	<thead>
 			<tr>
-					<th>Option</th>
+					<th>Command</th>
+					<th>Does</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>tsonic-js new</code></td>
+					<td>Makes a package, or adds the files for JavaScript to one. It never changes a file.</td>
+			</tr>
+			<tr>
+					<td><code>tsonic-js check</code></td>
+					<td>Finds all errors and writes nothing</td>
+			</tr>
+			<tr>
+					<td><code>tsonic-js build</code></td>
+					<td>Checks the package and writes the output</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>check</code> and <code>build</code> stop after 200 errors. <code>--diagnostics COUNT</code> changes this number.</p>
+<h2 id="a-program">A program</h2>
+<p>A program has one exported function called <code>main</code>, without parameters and without a result. A program that waits for something has <a href="/handbook/async/#a-program-that-waits"><code>async function main(): Task&lt;void&gt;</code></a>.</p>
+<p><code>tsonic-js new</code> makes <code>src/main.ts</code> and <code>tsonic.json</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<p><code>tsonic-js build</code> writes the output to <code>out/js</code> and says how to start it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
+</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+<p>The compiler begins with the file in <code>main</code> and reads every file that this one imports. No list of files is needed.</p>
+<p>The language itself has no way to print or to read a file. These operations come from <a href="/handbook/modules/">libraries</a> such as <code>node:fs</code>, or from <a href="/handbook/external/">external functions</a>.</p>
+<h2 id="functions-for-javascript">Functions for JavaScript</h2>
+<p>A package without <code>main</code> can give functions to code in JavaScript. Save this as <code>src/lib.ts</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">add</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> a <span class="o">+</span> b<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>tsonic.json</code> names the functions, for each file:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;js&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;exports&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;src/lib.ts&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;add&quot;</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<p>After <code>npx tsonic-js build</code>, the folder <code>out/js</code> has ES modules and a <code>manifest.json</code>, which says which module has which function.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> entries <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span><span class="s">&quot;out/js/manifest.json&quot;</span><span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> module<span class="p">,</span> name <span class="p">}</span> <span class="o">=</span> entries<span class="p">.</span><span class="nf">find</span><span class="p">(</span>entry <span class="o">=</span><span class="o">&gt;</span> entry<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;add&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> library <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="s">`./out/js/${module}`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>library<span class="p">[</span>name<span class="p">]</span><span class="p">(</span><span class="m">40</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>   <span class="c">// 42</span>
+</span></span></code></pre></div>
+<p><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a> says how each kind of value is passed.</p>
+<h2 id="settings">Settings</h2>
+<p>All settings are in <code>tsonic.json</code>. The same package gives the same output for everybody.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
 					<th>Meaning</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td><code>--out DIR</code></td>
-					<td>The folder to write. It must not exist yet.</td>
+					<td><code>main</code></td>
+					<td>The file with <code>main</code>. A package without it is a library.</td>
 			</tr>
 			<tr>
-					<td><code>--app FILE</code></td>
-					<td>Compile a program that starts at <code>main</code> in this file</td>
+					<td><code>targets</code></td>
+					<td>The targets that the package is made for: a list, or an object with the settings of each target</td>
 			</tr>
 			<tr>
-					<td><code>--library FILE</code></td>
-					<td>Compile functions that other code can call</td>
+					<td><code>source</code></td>
+					<td>The folder with the sources. The default is <code>src</code>.</td>
 			</tr>
 			<tr>
-					<td><code>--export NAME</code></td>
-					<td>One of these functions. Repeat it for more.</td>
-			</tr>
-			<tr>
-					<td><code>--diagnostics COUNT</code></td>
-					<td>Stop after this many errors. The default is 200.</td>
-			</tr>
-			<tr>
-					<td><code>--worker</code></td>
-					<td>Make output for a worker thread, where a <code>Mutex</code> can be used</td>
-			</tr>
-			<tr>
-					<td><code>--contracts FILE</code>, <code>--providers FILE</code></td>
-					<td>Descriptions of external functions</td>
+					<td><code>output</code></td>
+					<td>The folder for the output. The default is <code>out/{target}</code>.</td>
 			</tr>
 	</tbody>
 </table>
-<p>Options such as <code>--worker</code> and <code>--diagnostics</code> come before <code>--out</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Setting of <code>js</code></th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>exports</code></td>
+					<td>The functions for JavaScript, for each file</td>
+			</tr>
+			<tr>
+					<td><code>worker</code></td>
+					<td><code>true</code> makes output that can start threads and use a <code>Mutex</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The build replaces a folder of output only if the command wrote it. It does not touch another folder with this name.</p>
 <h2 id="errors">Errors</h2>
 <p>An error has a position, a code and the text it is about.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span>count<span class="o">:</span> <span class="kt">uint32</span><span class="p">,</span> extra<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
@@ -167,7 +210,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return count &#43; extra;
                ^ BODY03 expected UInt32 found Int32 An operand has an incompatible type for this operation.</pre>
-<p><a href="/handbook/errors/">Compiler errors</a> lists all codes. If there is an error anywhere in the given files, nothing is written.</p>
+<p><a href="/handbook/errors/">Compiler errors</a> lists all codes. If there is an error anywhere in the package, nothing is written.</p>
 <h2 id="editors">Editors</h2>
 <p>Tsonic files end in <code>.ts</code>, so an editor shows them as TypeScript. The TypeScript language service does not know the rules of Tsonic and will mark correct code as wrong. Turn off its error checking for these files. There is no Tsonic language server yet.</p>
 

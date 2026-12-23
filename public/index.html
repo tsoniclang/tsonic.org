@@ -145,8 +145,8 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> tx <span class="o">=</span> <span class="k">new</span> <span class="nc">Transaction</span><span class="p">(</span>amount<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>accept<span class="p">)</span> <span class="nf">move</span><span class="p">(</span>tx<span class="p">)</span><span class="p">.</span><span class="nf">commit</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">export function save(amount: int32, accept: boolean): void {
-                                                           ^ FINISH02 Consume the required owner on every path, including failure and cancellation.</pre>
+<pre class="said">}
+^ FINISH02 Consume the required owner on every path, including failure and cancellation.</pre>
 <h2 id="types-can-take-types-that-take-types">Types can take types that take types</h2>
 <p><code>F</code> below is a generic type which has not been given its argument yet. TypeScript has no type parameter of this kind.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -179,8 +179,29 @@
                        ^ CALL06 Generic arguments could not be determined consistently.</pre>
 <h2 id="ordinary-functions-can-run-in-the-compiler">Ordinary functions can run in the compiler</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">float32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> tile<span class="o">:</span> <span class="nc">Tile</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">float32</span><span class="p">,</span> <span class="m">64</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> tile<span class="o">:</span> <span class="nc">Tile</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">float32</span><span class="p">[</span>size<span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> tile<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="lists-and-fixed-arrays">Lists and fixed arrays</h2>
+<p><code>T[]</code> is a list that can grow. <code>T[3]</code> always has three elements, and they are part of the value that contains it. <code>for…of</code> goes over both, and over texts and maps.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    list<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> fixed<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="m">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> value <span class="k">of</span> list<span class="p">)</span> sum <span class="o">+</span><span class="o">=</span> value<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> value <span class="k">of</span> fixed<span class="p">)</span> sum <span class="o">+</span><span class="o">=</span> value<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="objects-without-a-class">Objects without a class</h2>
+<p>An object literal has a type of its own, with exactly the fields that are written. The type of a result can be left out.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">person</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> name<span class="p">,</span> age <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> mira <span class="o">=</span> <span class="nf">person</span><span class="p">(</span><span class="s">&quot;Mira&quot;</span><span class="p">,</span> <span class="m">55</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${mira.name} is ${mira.age}`</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="unions-can-be-tested-by-type">Unions can be tested by type</h2>
 <p><code>is&lt;T&gt;</code> works on any member of a union, including two number types. <code>_</code> stands for any type argument.</p>
@@ -204,6 +225,23 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">kind</span><span class="p">(</span><span class="k">new</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>has</code> asks for fields instead of a name. A <code>switch</code> goes over the members of a union, and the compiler refuses it if one is missing.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cat</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    lives<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>lives<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>lives <span class="o">=</span> lives<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Cat</span> <span class="o">|</span> <span class="p">{</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">switch</span> <span class="p">(</span>value<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="k">is</span><span class="o">&lt;</span><span class="nc">Cat</span><span class="o">&gt;</span><span class="o">:</span>             <span class="k">return</span> <span class="s">&quot;a cat&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> has<span class="o">&lt;</span><span class="p">{</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="o">:</span> <span class="k">return</span> <span class="s">`${value.age} years old`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="kc">null</span><span class="o">:</span>                <span class="k">return</span> <span class="s">&quot;nobody&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>cat<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> cat <span class="o">?</span> <span class="nf">describe</span><span class="p">(</span><span class="k">new</span> <span class="nc">Cat</span><span class="p">(</span><span class="m">9</span><span class="p">)</span><span class="p">)</span> <span class="o">:</span> <span class="nf">describe</span><span class="p">(</span><span class="p">{</span> age<span class="o">:</span> <span class="m">9</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="operators-can-be-defined">Operators can be defined</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Stereo</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    left<span class="o">:</span> <span class="kt">float64</span><span class="p">;</span>
@@ -221,9 +259,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="sharing-is-explicit">Sharing is explicit</h2>
 <p><code>Shared&lt;T&gt;</code> allows several owners. The value is cleaned up when the last one goes. <code>Weak&lt;T&gt;</code> can look at the value without keeping it alive.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Shared</span><span class="p">,</span> <span class="nc">Weak</span><span class="p">,</span> <span class="nc">Atomic</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>source<span class="o">:</span> <span class="nc">Weak</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>source<span class="o">:</span> <span class="nc">Weak</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> live <span class="o">=</span> source<span class="p">.</span><span class="nf">upgrade</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>live <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="o">-</span><span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> live<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -238,9 +274,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>watcher<span class="p">)</span><span class="p">;</span>     <span class="c">// 7, or -1 after the last owner is gone</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>A <code>Mutex&lt;T&gt;</code> owns the value it protects, so the value cannot be reached without the lock. The compiler also rejects a lock held across an <code>await</code>.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Mutex</span><span class="p">,</span> <span class="nc">Task</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">update</span><span class="p">(</span>total<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">using</span> guard <span class="o">=</span> total<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -249,8 +283,12 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">await wait();
 ^ SUSPEND03 A live loan or guard cannot cross this suspension point.</pre>
+<h2 id="libraries-of-the-platform">Libraries of the platform</h2>
+<p>A program can import what its platform has. For JavaScript these are the modules of Node and the packages of npm. The compiler reads their types. Where these say too little about ownership, a file with rules beside the program adds it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="nc">MarkdownIt</span> <span class="k">from</span> <span class="s">&quot;markdown-it&quot;</span><span class="p">;</span></span></span></code></pre></div>
 <h2 id="status">Status</h2>
-<p>Tsonic is under development. The compiler is written in Tsonic and compiles itself. Programs compile to JavaScript modules for Node. .NET and Mojo are coming later.</p>
+<p>Tsonic is under development. The compiler is written in Tsonic and compiles itself. Programs compile to JavaScript modules for Node. Compilers for .NET and Mojo are being written.</p>
 
 <h2 id="contents">Contents of the handbook</h2>
 <nav class="contents" aria-label="Chapters">
@@ -286,6 +324,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -319,7 +360,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>

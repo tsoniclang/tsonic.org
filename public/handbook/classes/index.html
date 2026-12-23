@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,7 +85,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -118,8 +121,8 @@
 </span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">constructor(width: int32) {
-                          ^ FIELD01 Initialize every field on each successful constructor path.</pre>
+<pre class="said">}
+^ FIELD01 Initialize every field on each successful constructor path.</pre>
 <p>Until all fields are set, the object is not complete. The constructor can read the fields that are set, and cannot call a method or pass <code>this</code> to anything.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Rectangle</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -134,10 +137,10 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Rectangle</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">.</span>height<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<pre class="said">constructor(side: int32) {
-                         ^ FIELD01 Initialize every field on each successful constructor path.
-this.height = this.area();
-              ^ FIELD03 The receiver is unavailable or would escape before initialization.</pre>
+<pre class="said">this.height = this.area();
+              ^ FIELD03 The receiver is unavailable or would escape before initialization.
+}
+^ FIELD01 Initialize every field on each successful constructor path.</pre>
 <p>A class without fields does not need a constructor.</p>
 <p>A constructor stores a parameter that is not a simple value by taking it with <code>owned&lt;T&gt;</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Engine</span> <span class="p">{</span>

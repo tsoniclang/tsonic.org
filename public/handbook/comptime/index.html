@@ -49,6 +49,9 @@
 <li><b aria-current="page">Running code in the compiler</b></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,7 +85,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -96,10 +99,8 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span><span class="m">12</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// the output contains 144</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>The function is an ordinary one. It can have loops, variables and calls, and it can also be used when the program runs.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">FixedArray</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/collections&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">,</span> <span class="m">8</span><span class="o">&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> table <span class="o">=</span> <span class="k">new</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">,</span> <span class="m">8</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> table <span class="o">=</span> <span class="k">new</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> value<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> <span class="m">8</span><span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        table<span class="p">[</span>i<span class="p">]</span> <span class="o">=</span> value<span class="p">;</span>
@@ -108,7 +109,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>table<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">const</span> table<span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">,</span> <span class="m">8</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> table<span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span> <span class="o">=</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>i<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> table<span class="p">[</span>i<span class="p">]</span><span class="p">;</span>
@@ -145,9 +146,7 @@
 <p>The work is limited. A loop without an end is reported as an error instead of stopping the compiler.</p>
 <h2 id="knowing-and-running">Knowing and running</h2>
 <p>The compiler also follows simple constants by itself, without <code>comptime</code>: literals, constants made from them, and arithmetic on these. That is why a wrong constant index is found at once.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">FixedArray</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/collections&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> <span class="m">4</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="m">4</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> last<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">2</span> <span class="o">+</span> <span class="m">2</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> row<span class="p">[</span>last<span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>

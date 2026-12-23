@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,7 +85,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -117,6 +120,13 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">area</span><span class="p">(</span><span class="k">new</span> <span class="nc">Square</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p>A bound can also ask for fields. A record or a class fits if it has them as public fields with these types. The body can read them, and cannot change them.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> size<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="p">{</span> width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>shape<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> shape<span class="p">.</span>width <span class="o">+</span> shape<span class="p">.</span>height<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">size</span><span class="p">(</span><span class="p">{</span> width<span class="o">:</span> <span class="m">3</span><span class="p">,</span> height<span class="o">:</span> <span class="m">4</span><span class="p">,</span> name<span class="o">:</span> <span class="s">&quot;door&quot;</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p><code>has&lt;{ width: int32 }&gt;(shape)</code> asks the same for a type parameter without such a bound. Each type that a caller chooses has its own answer.</p>
 <p>A mistake is found where it was made. An error never appears inside a generic function because of the types a caller has chosen.</p>
 <h2 id="values-of-an-unknown-type">Values of an unknown type</h2>
 <p>A <code>T</code> may be a type that cannot be copied. The body takes it as <code>owned&lt;T&gt;</code> and hands it on with <code>move</code>. With <code>&lt;T extends Copyable&gt;</code> the body can also copy it.</p>

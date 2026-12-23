@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,7 +85,7 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -134,6 +137,7 @@
 <h2 id="programs-and-libraries">Programs and libraries</h2>
 <p>A program starts at the exported function <code>main</code> of the module given with <code>--app</code>. It takes nothing and returns nothing.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span></span></span></code></pre></div>
+<p>A program that waits for something returns a <code>Task&lt;void&gt;</code>. It ends when the task has ended. <a href="/handbook/async/#a-program-that-waits">Async functions</a> has an example.</p>
 <p>A library has no start. Its exported functions are called from outside.</p>
 <h2 id="every-file-is-checked">Every file is checked</h2>
 <p>The compiler reports the errors in all files it is given, including functions that nobody calls.</p>
@@ -143,14 +147,27 @@
 <pre class="said">function unused(): int32 { return &#34;one&#34;; }
                                   ^ BODY02 expected Int32 found String The return value does not match the declared result.</pre>
 <h2 id="names-that-are-always-there">Names that are always there</h2>
-<p>The number types and words such as <code>mut</code>, <code>owned</code>, <code>move</code>, <code>copy</code>, <code>is</code> and <code>comptime</code> can be used without an import. They come from the module <code>tsonic/core</code>, and can also be imported from there, under another name if you like.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="kt">int32</span> <span class="k">as</span> <span class="nc">Word</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/core&quot;</span><span class="p">;</span>
+<p>The number types, words such as <code>mut</code>, <code>owned</code>, <code>move</code>, <code>copy</code>, <code>is</code> and <code>comptime</code>, and classes such as <code>Error</code>, <code>Task</code> and <code>Shared</code> belong to the language. They can be used without an import, and there is no module with them. <a href="/handbook/library/">All these names</a> are on one page.</p>
+<p>A name that the file declares or imports comes first. So a program can have its own class <code>Shared</code>, and the other files still mean the one of the language. To use a name of the language beside your own, pass it on under another name:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="c">// names.ts</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="p">{</span> <span class="nc">Shared</span> <span class="k">as</span> <span class="nc">Counted</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Word</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> n<span class="o">:</span> <span class="nc">Word</span> <span class="o">=</span> <span class="m">7</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> n<span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The other standard modules are <code>tsonic/collections</code> and <code>tsonic/resources</code>. See <a href="/handbook/library/">Standard modules</a>.</p>
+</span></span><span class="line"><span class="cl"><span class="c">// main.ts</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Counted</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./names.js&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Shared</span> <span class="p">{</span> count<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>count <span class="o">=</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Counted</span><span class="o">&lt;</span><span class="nc">Shared</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Counted</span><span class="o">&lt;</span><span class="nc">Shared</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Shared</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<h2 id="names-from-a-library-in-every-file">Names from a library in every file</h2>
+<p>A package can choose libraries whose names can be used in all its files without an import. They stand under <code>ambient</code> in its <code>tsonic.json</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span><span class="p">,</span> <span class="nt">&quot;ambient&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js:globals&quot;</span><span class="p">]</span> <span class="p">}</span>
+</span></span></code></pre></div>
+<ul>
+<li>What a file declares or imports comes first, then the names of the language, then these names.</li>
+<li>If two of the libraries have the same name, <code>LINK02</code> is reported where it is used. An import in the file decides.</li>
+<li>An entry with a name of the language, such as <code>Map</code>, is an error in <code>tsonic.json</code>.</li>
+<li>The list is for this package only. A library cannot add names to your program.</li>
+</ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li>There is no <code>export default</code>, <code>export *</code>, <code>import * as</code> or dynamic <code>import()</code>.</li>

@@ -49,6 +49,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -82,53 +85,41 @@
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
 </nav>
 <main>
 <h1 id="external-functions-and-unsafe">External functions and unsafe</h1>
-<p>A Tsonic program reaches files, the screen, text functions and everything else outside the language through external functions. Three things belong to one:</p>
+<p>A Tsonic program reaches files, the screen, text functions and everything else outside the language through external functions. A module that declares some consists of three files, side by side:</p>
 <ol>
-<li>A declaration in Tsonic, which gives its type.</li>
-<li>A contract, which says how it behaves.</li>
-<li>A provider, which is the code that does the work.</li>
+<li><code>native.ts</code> declares the functions, which gives their types.</li>
+<li><code>native.rules.json</code> says how they behave.</li>
+<li><code>native.mjs</code>, the native file, has the code that does the work.</li>
 </ol>
 <p>This page makes one from start to end.</p>
 <h2 id="the-declaration">The declaration</h2>
 <p><code>native.ts</code> declares the function. It has no body.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">abs</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span></span></span></code></pre></div>
-<h2 id="the-provider">The provider</h2>
-<p><code>provider.mjs</code> is an ordinary module of the platform, here Node.</p>
+<h2 id="the-native-file">The native file</h2>
+<p><code>native.mjs</code> is an ordinary module of the platform, here Node. It exports each function under the name of its declaration.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> abs <span class="o">=</span> value <span class="o">=</span><span class="o">&gt;</span> <span class="nc">Math</span><span class="p">.</span><span class="nf">abs</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
 </span></span></code></pre></div>
-<p>Importing it must not do anything that can be noticed. It may prepare private data, and must not open a connection or print.</p>
-<h2 id="the-contract">The contract</h2>
-<p><code>contracts.json</code> describes every declaration of the module.</p>
+<p>It is loaded when the output is loaded, and before the program starts. The output refers to the file where it is, so both have to keep their places to each other.</p>
+<h2 id="the-rules">The rules</h2>
+<p><code>native.rules.json</code> has one field for each function without a body.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&quot;modules&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;source&quot;</span><span class="p">:</span> <span class="s">&quot;native.ts&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;revision&quot;</span><span class="p">:</span> <span class="s">&quot;1&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;text&quot;</span><span class="p">:</span> <span class="s">&quot;export declare function abs(value: int32): int32;\n&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;operations&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;start&quot;</span><span class="p">:</span> <span class="m">0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;failure&quot;</span><span class="p">:</span> <span class="s">&quot;Never&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;affinity&quot;</span><span class="p">:</span> <span class="s">&quot;Independent&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;reentrant&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;obligation&quot;</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;normalWrite&quot;</span><span class="p">:</span> <span class="s">&quot;None&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;failureWrite&quot;</span><span class="p">:</span> <span class="s">&quot;None&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;retained&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;callback&quot;</span><span class="p">:</span> <span class="s">&quot;Never&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;condition&quot;</span><span class="p">:</span> <span class="s">&quot;ExcludeSignedMinimum&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;obligation&quot;</span><span class="p">:</span> <span class="kc">null</span>
-</span></span><span class="line"><span class="cl">      <span class="p">}</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl">  <span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&quot;abs&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;fails&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;any&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;minimum&quot;</span> <span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
+<p>If a name has overloads, each of them has a field of its own, with the types of its inputs: <code>&quot;size(string)&quot;</code> and <code>&quot;size(int32)&quot;</code>. They share one export of the native file.</p>
 <table>
 	<thead>
 			<tr>
@@ -138,68 +129,98 @@
 	</thead>
 	<tbody>
 			<tr>
-					<td><code>text</code></td>
-					<td>The exact text of the source file, with its line ends</td>
+					<td><code>fails</code></td>
+					<td>Whether it can throw</td>
 			</tr>
 			<tr>
-					<td><code>start</code></td>
-					<td>Where the declaration starts in the text, at <code>export</code>. The first character is 0.</td>
+					<td><code>ends</code></td>
+					<td><code>false</code> if it never returns. Its result is then <code>never</code>.</td>
 			</tr>
 			<tr>
-					<td><code>failure</code></td>
-					<td><code>Never</code>, or <code>MayFail</code> if it can throw</td>
-			</tr>
-			<tr>
-					<td><code>affinity</code></td>
-					<td><code>Independent</code>, or <code>CallingThread</code> if it must stay on one thread</td>
-			</tr>
-			<tr>
-					<td><code>reentrant</code></td>
+					<td><code>reenters</code></td>
 					<td>Whether it can call back into the program</td>
 			</tr>
 			<tr>
-					<td><code>normalWrite</code>, <code>failureWrite</code></td>
-					<td>What happens to a <code>mut</code> argument if the function returns or throws: <code>None</code>, <code>Contents</code> or <code>Replace</code></td>
+					<td><code>thread</code></td>
+					<td><code>&quot;any&quot;</code>, or <code>&quot;program&quot;</code> if it must stay on the thread of the program</td>
 			</tr>
 			<tr>
-					<td><code>retained</code></td>
-					<td>Whether it keeps the argument after the call</td>
+					<td><code>requires</code></td>
+					<td>What the caller has to make sure of: <code>&quot;nothing&quot;</code>, or <code>{ &quot;text&quot;: &quot;…&quot; }</code>. See <a href="#unsafe">below</a>.</td>
 			</tr>
 			<tr>
-					<td><code>callback</code></td>
-					<td>When it calls a function argument: <code>Never</code>, <code>DuringCall</code> or <code>Retained</code></td>
+					<td><code>inputs</code></td>
+					<td>A list with one object for each parameter</td>
 			</tr>
 			<tr>
-					<td><code>condition</code></td>
-					<td>What the caller has to make sure of, see <a href="#unsafe">below</a></td>
+					<td><code>result</code></td>
+					<td>A list with one object for each parameter of a function that it returns. See below.</td>
 			</tr>
 	</tbody>
 </table>
-<p>The compiler checks the contract against the type. A function that keeps its argument, for example, must own it.</p>
-<h2 id="the-binding">The binding</h2>
-<p><code>providers.json</code> connects the declaration to the code.</p>
+<p><code>thread</code> and <code>requires</code> must always be there. <code>fails</code>, <code>ends</code> and <code>reenters</code> count as <code>true</code> if they are missing.</p>
+<p>An object in <code>inputs</code> has only the fields that its parameter needs.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>For</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>requires</code></td>
+					<td>a signed integer</td>
+					<td><code>&quot;minimum&quot;</code>: the smallest value of the type is not allowed</td>
+			</tr>
+			<tr>
+					<td><code>escapes</code></td>
+					<td>a borrowed value</td>
+					<td><code>&quot;no&quot;</code>, or <code>&quot;result&quot;</code> if the result refers to it. A result that is a function or a type parameter counts as one that does. It must be there for every parameter that borrows.</td>
+			</tr>
+			<tr>
+					<td><code>writes</code></td>
+					<td><code>mut</code></td>
+					<td>What happens to the argument if the function returns, and if it throws: a list of two of <code>&quot;none&quot;</code>, <code>&quot;contents&quot;</code> and <code>&quot;replace&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>keeps</code></td>
+					<td><code>owned</code></td>
+					<td>Whether it keeps the argument after the call</td>
+			</tr>
+			<tr>
+					<td><code>calls</code></td>
+					<td>a function, also one inside of the argument</td>
+					<td>When it calls the function: a list with some of <code>&quot;during&quot;</code>, <code>&quot;later&quot;</code>, <code>&quot;repeated&quot;</code>, <code>&quot;foreign&quot;</code> and <code>&quot;overlapping&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>accepts</code></td>
+					<td>a function, also one inside of the argument</td>
+					<td>What happens to an error of the function: <code>&quot;native&quot;</code> if the platform handles it, <code>&quot;passes&quot;</code> if it comes out of the external function, <code>&quot;no&quot;</code> if there must not be one</td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td>a text or a truth value</td>
+					<td>The only values that are allowed. The argument is then one of them, written in the program.</td>
+			</tr>
+	</tbody>
+</table>
+<p>If the external function returns a function, the parameters of that one are described in <code>result</code>. It is a list like <code>inputs</code>, and an object in it has only <code>calls</code> and <code>accepts</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&quot;bindings&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;source&quot;</span><span class="p">:</span> <span class="s">&quot;native.ts&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;start&quot;</span><span class="p">:</span> <span class="m">0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;revision&quot;</span><span class="p">:</span> <span class="s">&quot;1&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;specifier&quot;</span><span class="p">:</span> <span class="s">&quot;../provider.mjs&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;symbol&quot;</span><span class="p">:</span> <span class="s">&quot;abs&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;convention&quot;</span><span class="p">:</span> <span class="s">&quot;Values&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;evidence&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;artifact&quot;</span><span class="p">:</span> <span class="s">&quot;provider.mjs, first version&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;dependencyClosure&quot;</span><span class="p">:</span> <span class="s">&quot;none&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;importOnlyRun&quot;</span><span class="p">:</span> <span class="s">&quot;no output, 2026-12-22&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;inert&quot;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&quot;profile&quot;</span><span class="p">:</span> <span class="s">&quot;Node&quot;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl">  <span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&quot;cors&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;result&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span> <span class="nt">&quot;calls&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;during&quot;</span><span class="p">,</span> <span class="s">&quot;later&quot;</span><span class="p">,</span> <span class="s">&quot;repeated&quot;</span><span class="p">,</span> <span class="s">&quot;overlapping&quot;</span><span class="p">]</span><span class="p">,</span> <span class="nt">&quot;accepts&quot;</span><span class="p">:</span> <span class="s">&quot;native&quot;</span> <span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
-<p><code>specifier</code> is seen from the generated module. <code>evidence</code> records who checked that importing the provider does nothing; <code>inert</code> is your statement that this is so. <code>profile</code> is <code>Node</code>, or <code>NodeWorker</code> for output made with <code>--worker</code>.</p>
-<p><code>convention</code> is <code>Values</code> for most functions. A function with a <code>mut</code> parameter needs <code>Locations</code>: the provider then gets two arguments for it, an object and the name or index of the place in it. If the result is <code>mut&lt;T&gt;</code>, the provider returns the object and puts the name into an array, which is an additional last argument.</p>
+<p>This belongs to <code>cors(): (request: Request, response: Response, next: owned&lt;() =&gt; void&gt;) =&gt; void</code>. The parameters are counted in the order of the declaration, also if the result is a list or a union of functions, or if a function returns the next one. A type alias counts as if its type were written in its place. <code>later</code> needs an <code>owned</code> parameter. If the library can get a function where nothing is stated, <code>cors()</code> is <code>LINK10</code>.</p>
+<p>A field that is missing has the value that promises least: the function can fail, it keeps what it owns, and it replaces what it can change. The compiler compares the rules with the types. A function that keeps its argument, for example, must own it.</p>
+<p>A list of functions and an object with a function in a field need <code>calls</code> and <code>accepts</code> as a function does. A function that the argument contains cannot be called on another thread yet. If its calls can overlap, it may not have a <code>mut</code> parameter, and the argument may not be <code>mut</code>.</p>
+<p>The native file has to keep to the types too. It may change only what the declaration lets it change. It does not change an object after it has returned it, unless the declared result is a loan. An object whose declared fields are <code>readonly</code> stays as it is, also after the native file has returned it, because the program can use the object itself in several places.</p>
+<p>For a <code>mut</code> parameter of a number, a text or another value without a place of its own, the function gets two arguments: an object, and the name or index of the place in it. If the result is <code>mut&lt;T&gt;</code>, it returns the object and puts the name into an array, which is an additional last argument.</p>
 <h2 id="unsafe">Unsafe</h2>
-<p>There is no positive <code>int32</code> for the smallest <code>int32</code>, so <code>abs</code> has no correct result for it. The contract says so with <code>ExcludeSignedMinimum</code>. This makes the function unsafe: the caller has to make sure of something that the compiler cannot check in every case.</p>
+<p>There is no positive <code>int32</code> for the smallest <code>int32</code>, so <code>abs</code> has no correct result for it. The rules say so with <code>&quot;minimum&quot;</code>. This makes the function unsafe: the caller has to make sure of something that the compiler cannot check in every case.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> abs <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./native.js&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">magnitude</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
@@ -207,10 +228,27 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">unsafe</span><span class="p">(</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">abs</span><span class="p">(</span>value<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>unsafe(() =&gt; …)</code> is the acknowledgement. It covers this one call and changes nothing else: types, borrows and access are checked as always. It is not a block, and it cannot be put into a variable.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>contracts contracts<span class="p">.</span>json <span class="o">-</span><span class="o">-</span>providers providers<span class="p">.</span>json <span class="o">-</span><span class="o">-</span>out out<span class="o">/</span>app <span class="o">-</span><span class="o">-</span>library magnitude<span class="p">.</span>ts <span class="o">-</span><span class="o">-</span><span class="k">export</span> magnitude native<span class="p">.</span>ts
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;js&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;exports&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;src/magnitude.ts&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;magnitude&quot;</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">const</span> folder <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/js/&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">[</span><span class="p">{</span> module <span class="p">}</span><span class="p">]</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;manifest.json&quot;</span><span class="p">,</span> folder<span class="p">)</span><span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">.</span>entries<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> magnitude <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span>module<span class="p">,</span> folder<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">magnitude</span><span class="p">(</span><span class="o">-</span><span class="m">5</span><span class="p">)</span><span class="p">,</span> <span class="nf">magnitude</span><span class="p">(</span><span class="o">-</span><span class="m">2147483648</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> use<span class="p">.</span>mjs
+</span></span></code></pre></div>
+<pre tabindex="0"><code class="language-text" data-lang="text">5 null
+</code></pre>
 <p><code>magnitude</code> is a safe function. Those who call it need to know nothing about the condition. This is the way to use unsafe code: a small function that checks the condition, and everything else built on that.</p>
-<p>A condition that the compiler has no name for has the value <code>Residual</code> and a text in <code>obligation</code>. An external function without conditions is called like any other function, without <code>unsafe</code>.</p>
+<p>A condition that the compiler has no name for is a text: <code>&quot;requires&quot;: { &quot;text&quot;: &quot;The list is sorted.&quot; }</code>. It belongs to the whole function. An external function without conditions is called like any other function, without <code>unsafe</code>.</p>
 <h2 id="external-types">External types</h2>
 <p>A module can also declare a class that only external functions can make and use.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="nd">@reference</span>
@@ -219,12 +257,49 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">open</span><span class="p">(</span>path<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">File</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">size</span><span class="p">(</span>file<span class="o">:</span> <span class="nc">File</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint64</span><span class="p">;</span></span></span></code></pre></div>
 <p>The program can hold a <code>File</code>, move it and pass it on, but cannot look inside.</p>
+<h2 id="values-without-a-known-type">Values without a known type</h2>
+<p>Some libraries give a value and do not say what it is. Its type is then <code>Unknown</code>. The program asks what is inside:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">setting</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">Unknown</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">store</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> value<span class="o">:</span> <span class="nc">Unknown</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">width</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> value <span class="o">=</span> <span class="nf">setting</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>value<span class="p">.</span><span class="nf">isAbsent</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="m">80</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> value<span class="p">.</span>asNumber<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">80</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<table>
+	<thead>
+			<tr>
+					<th>Member</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>value.asString()</code>, <code>value.asBoolean()</code></td>
+					<td>the value, or <code>null</code> if it is something else</td>
+			</tr>
+			<tr>
+					<td><code>value.asNumber&lt;int32&gt;()</code></td>
+					<td>the number, or <code>null</code> if it is no number or an <code>int32</code> cannot hold it exactly</td>
+			</tr>
+			<tr>
+					<td><code>value.isAbsent()</code></td>
+					<td>whether it is <code>null</code> or <code>undefined</code></td>
+			</tr>
+			<tr>
+					<td><code>Unknown.from(x)</code></td>
+					<td>an <code>Unknown</code> from a text, a truth value, a number or <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Nothing is converted: the text <code>&quot;3&quot;</code> is no number. An <code>Unknown</code> can be held, copied and passed on. It cannot be compared, used in a constant, or given to another thread. An <code>Unknown</code> with nothing inside is not <code>null</code>: <code>value === null</code> is false for it, and <code>value.isAbsent()</code> is true.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li>The compiler never searches for a provider, and never runs one.</li>
-<li>Each overload of an external function needs its own entry in the contract.</li>
+<li>The compiler reads the native file to see what it exports, and never runs it.</li>
+<li>Every function without a body needs rules, also one that the program does not use.</li>
 <li>An external function cannot run <a href="/handbook/comptime/">in the compiler</a>.</li>
-<li>The compiler trusts the contract. A wrong contract, or an <code>unsafe</code> without the check it stands for, can break any promise of the language.</li>
+<li>The compiler trusts the rules. A wrong rule, or an <code>unsafe</code> without the check it stands for, can break any promise of the language.</li>
 </ul>
 
 <p class="step">
