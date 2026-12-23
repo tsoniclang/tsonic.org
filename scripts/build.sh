@@ -5,9 +5,9 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 tsumo="${TSUMO:-$root/../tsumo}"
 
-if [[ ! -f "$tsumo/dist/engine/manifest.json" ]]; then
+if [[ ! -f "$tsumo/out/js/start.mjs" ]]; then
   echo "Tsumo is not built in $tsumo. Run npm run build there, or set TSUMO." >&2
   exit 1
 fi
 
-node "$tsumo/cli/tsumo.mjs" build --source "$root" --destination "$root/public"
+node "$tsumo/out/js/start.mjs" build --source "$root" --destination "$root/public"
