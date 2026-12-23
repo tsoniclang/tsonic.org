@@ -10,7 +10,7 @@ The site is made with [Tsumo](https://github.com/tsoniclang/tsumo). Put the
 repositories `tsonic` and `tsumo` beside this one and build Tsumo first:
 
 ```sh
-cd ../tsumo && npm run build
+cd ../tsumo && npm install && npm run build
 cd ../tsonic.org && npm run build && npm test
 ```
 

@@ -394,7 +394,7 @@ A program can import what its platform has. For JavaScript these are the modules
 
 ```ts sketch
 import { readFileSync } from "node:fs";
-import MarkdownIt from "markdown-it";
+import { MarkdownIt } from "markdown-it";
 ```
 
 ## Status
