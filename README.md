@@ -17,7 +17,7 @@ cd ../tsonic.org && npm run build && npm test
 `TSUMO` names another folder for Tsumo. To see changes while writing:
 
 ```sh
-node ../tsumo/cli/tsumo.mjs server
+node ../tsumo/out/js/start.mjs server
 ```
 
 | File | Contents |
