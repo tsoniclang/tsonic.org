@@ -166,7 +166,12 @@
 <p>If the two lines are exchanged, the program is correct: <code>channel</code> is no longer used when <code>levels.left</code> is written.</p>
 <h2 id="a-place-needs-an-owner-that-stays">A place needs an owner that stays</h2>
 <p>A function cannot return a place in one of its own variables. The variable is gone when the function ends.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">let</span> n <span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="nf">broken</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">broken</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> local <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> local<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">let</span> n <span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="nf">broken</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return local;
        ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre>
 <p>The place has to come from a parameter. If there are several, the type says which. See <a href="/handbook/origins/">Origins</a>.</p>

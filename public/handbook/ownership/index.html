@@ -143,7 +143,7 @@
 </span></span><span class="line"><span class="cl">    account<span class="p">.</span>balance <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">account.balance = 0;
-^ FIELD06 The field does not allow this write.</pre>
+^ FIELD06 The field cannot be changed here. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
 <h2 id="changing">Changing</h2>
 <p>With <code>mut&lt;T&gt;</code> the function works on the caller&rsquo;s value. The call looks like any other call.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">deposit</span><span class="p">(</span>account<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Account</span><span class="o">&gt;</span><span class="p">,</span> amount<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
@@ -161,7 +161,7 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">deposit</span><span class="p">(</span>account<span class="p">,</span> <span class="m">50</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">deposit(account, 50);
-        ^ ACCESS01 This operation needs a writable location.</pre>
+        ^ ACCESS01 This operation changes its value. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
 <p><code>mut</code> works on any place that holds a value: a local variable, a field, or an element of a fixed array. The type can be a plain number.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">double</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int64</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> n <span class="o">=</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
