@@ -179,10 +179,44 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> point<span class="p">.</span>x<span class="p">;</span>           <span class="c">// 11</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>Here <code>x</code> is another name for the field <code>point.x</code>, not a copy. See <a href="/handbook/ownership/">Owning, reading and changing</a>.</p>
+<h2 id="several-names-from-one-value">Several names from one value</h2>
+<p>A pattern on the left gives names to the parts of a value. Braces take fields of a record or a class by their names. Brackets take elements of an array or a list by their positions.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Size</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    height<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    label<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span> <span class="k">this</span><span class="p">.</span>height <span class="o">=</span> height<span class="p">;</span> <span class="k">this</span><span class="p">.</span>label <span class="o">=</span> <span class="kc">null</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">{</span> width<span class="p">,</span> height<span class="o">:</span> rows<span class="p">,</span> label <span class="o">=</span> <span class="s">&quot;none&quot;</span> <span class="p">}</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Size</span><span class="p">(</span><span class="m">4</span><span class="p">,</span> <span class="m">7</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">[</span>first<span class="p">,</span> <span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others<span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">,</span> <span class="m">4</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>label <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;none&quot;</span> <span class="o">|</span><span class="o">|</span> others<span class="p">.</span>count <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span>first <span class="o">+</span> <span class="m">2</span><span class="p">)</span> <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> rows<span class="p">;</span>    <span class="c">// 37</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<ul>
+<li><code>height: rows</code> gives the field <code>height</code> the name <code>rows</code>. A pattern can stand there too: <code>{ size: { width } }</code>.</li>
+<li><code>= &quot;none&quot;</code> is the value if the field is <code>null</code>, or if a list has no element at this position. It is evaluated only then. If the part is always there, a default is an error.</li>
+<li><code>...others</code> is a new list with the remaining elements, or a record with the remaining public fields.</li>
+<li>An empty position in brackets leaves out one element. A list that is too short fails as <code>values[2]</code> does.</li>
+</ul>
+<p>The parts of a place that belongs to something else stay there. Each name gets a copy if the type is copied implicitly, and otherwise a loan for reading. A new value is taken apart, and each name owns its part. To take a variable apart, move it: <code>const { name } = move(user);</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">User</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    age<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>name <span class="o">=</span> name<span class="p">;</span> <span class="k">this</span><span class="p">.</span>age <span class="o">=</span> age<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>user<span class="o">:</span> <span class="nc">User</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">{</span> name<span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others <span class="p">}</span> <span class="o">=</span> user<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">const { name, ...others } = user;
+              ^ PATTERN03 This value cannot be taken apart, because its parts belong together or to something else.</pre>
+<p>A union has to be narrowed first, and a class with <code>@drop</code>, <code>@finish</code> or <code>@reference</code> is never taken apart. Its fields can be read by a pattern while it stays in one piece.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li><code>var</code> does not exist.</li>
-<li>One declaration declares one variable, without destructuring.</li>
+<li>One declaration declares one variable, or the parts of one value.</li>
 <li>Assignment is a statement. <code>a = b = 0</code> and <code>if (x = next())</code> are errors.</li>
 <li>A module has only constants. See <a href="/handbook/modules/">Modules and programs</a>.</li>
 </ul>
