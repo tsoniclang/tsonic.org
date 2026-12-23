@@ -211,6 +211,8 @@
 </span></span><span class="line"><span class="cl">    options<span class="p">.</span>semi <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">format</span><span class="p">(</span>source<span class="p">,</span> options<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h3 id="classes-with-type-parameters">Classes with type parameters</h3>
+<p>The name of such a class means the class with its default types, and <code>Unknown</code> where a parameter has no default: <code>new EventEmitter()</code> with <code>eventemitter3</code>. If the package itself writes the class with other types, that choice is a class of its own, named after them: <code>Box&lt;string&gt;</code> is <code>Box_string</code>, and a program can import this name.</p>
 <h3 id="results-that-come-later">Results that come later</h3>
 <p>A function whose result is a value or a promise for it gives a <code>Task</code>: <code>const html = await parse(text);</code> with <code>parse</code> from <code>marked</code>.</p>
 <p>Some packages return a promise that has methods of its own. Such an object keeps its methods, and <code>asBase()</code> gives the task:</p>
@@ -232,8 +234,8 @@
 	</thead>
 	<tbody>
 			<tr>
-					<td>Classes and interfaces with type parameters</td>
-					<td>express, axios, rxjs</td>
+					<td>Classes and functions whose types the program would have to choose. <code>new Box&lt;string&gt;()</code> is <code>SIG03</code>.</td>
+					<td>fastify, koa, axios, rxjs</td>
 			</tr>
 			<tr>
 					<td>Objects that can be called and also have members</td>
@@ -249,7 +251,7 @@
 			</tr>
 	</tbody>
 </table>
-<p>The use of such a name is <code>LINK10</code> with the reason:</p>
+<p>In most cases the finding is <code>LINK10</code> with the reason:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> e <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;express&quot;</span><span class="p">;</span></span></span></code></pre></div>
 <pre tabindex="0"><code class="language-text" data-lang="text">src/main.ts:1:10 LINK10 &quot;e&quot; The library has this, but it cannot be used from Tsonic, or this call could mean a form of it that cannot be used. the result is a function with several signatures
 </code></pre>
