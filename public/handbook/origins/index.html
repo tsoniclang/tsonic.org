@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -104,7 +105,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> a<span class="p">.</span>online <span class="o">?</span> a <span class="o">:</span> b<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">export function choose(a: Camera, b: Camera): borrow&lt;Camera&gt; {
-                                              ^ ORIGIN01 The result needs a valid, unambiguous origin declaration.</pre>
+                                              ^ ORIGIN01 It has to be clear from which input something borrowed comes. It can come from more than one input. Write origins&lt;T, a | b&gt;, or borrow&lt;T, a&gt; and mut&lt;T, a&gt;, with the names of the inputs that it comes from.</pre>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Camera</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    online<span class="o">:</span> <span class="kt">boolean</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>online<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>online <span class="o">=</span> online<span class="p">;</span> <span class="p">}</span>
@@ -120,6 +121,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">choose</span><span class="p">(</span>front<span class="p">,</span> back<span class="p">)</span><span class="p">.</span>online<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>borrow&lt;Camera, a | b&gt;</code> means: a camera to read, which is <code>a</code> or <code>b</code>. The names are those of the parameters.</p>
+<p>The same is asked of a field that borrows, if the constructor has several inputs, and of the type of a function. A string or a number that is not <code>owned</code> is lent as well and counts as an input.</p>
 <h2 id="why-it-is-written-down">Why it is written down</h2>
 <p>The origin is a promise to the caller. After the call, both cameras count as in use for as long as the result is used, because either could be the result.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>

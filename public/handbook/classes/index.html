@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -189,7 +190,7 @@
 <p><code>this</code> is not an argument of the call. The calls look as usual.</p>
 <p>A method always belongs to an object. <code>const f = counter.value</code> is an error; write <code>() =&gt; counter.value()</code>.</p>
 <h2 id="access">Access</h2>
-<p>Members are public. <code>private</code> limits a member to the class, including other objects of the same class. <code>readonly</code> allows a field to be set only in the constructor.</p>
+<p>Members are public. <code>private</code> limits a member to the class, including other objects of the same class. <code>readonly</code> allows a field to be set only in the constructor. What is in the field cannot be changed later either: a method can read a <code>readonly</code> list or map, and cannot add to it. Leave <code>readonly</code> out for such a field.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>x <span class="o">=</span> x<span class="p">;</span> <span class="p">}</span>
@@ -201,7 +202,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> point<span class="p">.</span>x<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">point.x = 2;
-^ FIELD06 The field does not allow this write.</pre>
+^ FIELD06 The field cannot be changed here. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
 <p>A <code>private constructor</code> means that only the static functions of the class can make objects. This is a way to guarantee that every object is valid.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Percent</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> value<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>

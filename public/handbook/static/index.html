@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -117,7 +118,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> bad <span class="o">=</span> <span class="nf">product</span><span class="p">(</span>b<span class="p">,</span> a<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const bad = product(b, a);
-                       ^ CALL06 Generic arguments could not be determined consistently.</pre>
+                       ^ CALL06 The type arguments cannot be worked out from this call, or two inputs contradict each other.</pre>
 <p>The sizes are found from the arguments. Nothing is checked when the program runs, because nothing is left to check.</p>
 <h2 id="what-can-be-given">What can be given</h2>
 <p>A literal, a constant, or another such parameter.</p>
@@ -139,7 +140,14 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="booleans">Booleans</h2>
 <p>A boolean parameter makes two versions of a type or function. A test on it is decided by the compiler, and the other branch is not in the output.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">other</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> next<span class="o">&lt;</span><span class="kc">false</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> next<span class="o">&lt;</span><span class="nc">Fast</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nc">Fast</span><span class="p">)</span> <span class="k">return</span> n <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">+</span> <span class="m">11</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> next<span class="o">&lt;</span><span class="kc">true</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">other</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> next<span class="o">&lt;</span><span class="kc">false</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <p>Both branches still have to be correct code.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>

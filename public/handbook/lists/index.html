@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -108,7 +109,19 @@
 </span></span><span class="line"><span class="cl">    row<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="m">30</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">row.add(30);
-    ^ FIELD04 This receiver has no such member.</pre>
+    ^ FIELD04 &#34;add&#34; found int32[2] There is no member with this name. The size of an array is fixed. A list has this member, and it has the type string[], as in const names: string[] = [];</pre>
+<p><code>count</code> is missing in the same way: <code>[&quot;p&quot;].count</code> is <code>FIELD04</code>, because the size of an array is part of its type.</p>
+<p>In an array of arrays all rows have the same length. If they differ, the same type is needed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> lines <span class="o">=</span> <span class="p">[</span><span class="p">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span> <span class="s">&quot;b&quot;</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="s">&quot;c&quot;</span><span class="p">]</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> lines<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">const lines = [[&#34;a&#34;, &#34;b&#34;], [&#34;c&#34;]];
+                           ^ CALL02 expected 2 found 1 No signature accepts this number of arguments, or an array has another number of elements.</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> lines<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span> <span class="s">&quot;b&quot;</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="s">&quot;c&quot;</span><span class="p">]</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> lines<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="operations">Operations</h2>
 <table>
 	<thead>
@@ -164,6 +177,32 @@
 </span></span><span class="line"><span class="cl">    names<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;c&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">count</span><span class="p">(</span>names<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A list is not copied by itself, also not by <code>return</code>. A function that makes a list gives it away with <code>move</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">evens</span><span class="p">(</span>values<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> result<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> n <span class="k">of</span> values<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>n <span class="o">%</span> <span class="m">2</span> <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> result<span class="p">.</span><span class="nf">add</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>result<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="taking-the-values-out">Taking the values out</h2>
+<p>A loop over a list lends its values. To own them, take them out with <code>pop</code> until it gives <code>null</code>. The last value comes first.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Job</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>name <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">run</span><span class="p">(</span>job<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Job</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> job<span class="p">.</span>name<span class="p">.</span>byteCount<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> jobs<span class="o">:</span> <span class="nc">Job</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    jobs<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="k">new</span> <span class="nc">Job</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    jobs<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="k">new</span> <span class="nc">Job</span><span class="p">(</span><span class="s">&quot;bc&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> job <span class="o">=</span> jobs<span class="p">.</span><span class="nf">pop</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>job <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        sum <span class="o">+</span><span class="o">=</span> <span class="nf">run</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>job<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="loans-end-when-the-list-changes">Loans end when the list changes</h2>
 <p>A list can move its values when it grows. So a loan of a value cannot be used after that.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>s<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -175,12 +214,12 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">read(first);
      ^ LOAN02 This access conflicts with a loan that is still live.</pre>
-<p>The list is lent before the inputs are read, as for every method. Read what comes from the list first.</p>
+<p>The list is lent before the inputs are read, as for <a href="/handbook/ownership/#inside-one-statement">every method</a>. Read what comes from the list first: <code>const count = row.count; row.add(count);</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    row<span class="p">.</span><span class="nf">add</span><span class="p">(</span>row<span class="p">.</span>count<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">row.add(row.count);
-        ^ ACCESS03 Overlapping accesses require incompatible permissions.</pre>
+        ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away. Get this value in a statement before, and put it into a const.</pre>
 <h2 id="release">Release</h2>
 <p>The values of a list are released with it, the last one first. <code>clear</code> and a smaller <code>resize</code> use the same order. A value that is replaced by <code>a[i] = value</code> is released at that moment.</p>
 <p>Values that must be <a href="/handbook/finish/">finished</a> cannot be in a list.</p>
@@ -197,6 +236,42 @@
 </span></span><span class="line"><span class="cl">    root<span class="p">.</span>children<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> root<span class="p">.</span>children<span class="p">.</span>count<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="going-down-a-tree">Going down a tree</h2>
+<p>A variable cannot go from node to node. A borrow stays at the place where it was made.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">depth</span><span class="p">(</span>root<span class="o">:</span> <span class="nc">Node</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> depth<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> at<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">Node</span><span class="o">&gt;</span> <span class="o">=</span> root<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span>at<span class="p">.</span>children<span class="p">.</span>count <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        at <span class="o">=</span> at<span class="p">.</span>children<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        depth <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> depth<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">at = at.children[0];
+^ ACCESS01 This operation changes its value. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only. A borrow stays at its place and cannot be set to another one. Write a new const, or a function that calls itself with the next place.</pre>
+<p>A function that calls itself with the next node does it. This works for reading and, with <code>mut&lt;Node&gt;</code>, for changing.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Node</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    children<span class="o">:</span> <span class="nc">Node</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>children <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">depth</span><span class="p">(</span>node<span class="o">:</span> <span class="nc">Node</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> node<span class="p">.</span>children<span class="p">.</span>count <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span> <span class="o">?</span> <span class="m">1</span> <span class="o">:</span> <span class="nf">depth</span><span class="p">(</span>node<span class="p">.</span>children<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">)</span> <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">extend</span><span class="p">(</span>node<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Node</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>node<span class="p">.</span>children<span class="p">.</span>count <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> node<span class="p">.</span>children<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span> <span class="nf">extend</span><span class="p">(</span>node<span class="p">.</span>children<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> root <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">extend</span><span class="p">(</span>root<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">extend</span><span class="p">(</span>root<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">depth</span><span class="p">(</span>root<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The other way is one list with all nodes. A node then holds the positions of others, and a variable with a position can go from node to node.</p>
+
 <p class="step">
 Previous: <a href="/handbook/arrays/">Fixed arrays and checked indexes</a><br>
 Next: <a href="/handbook/slices/">Parts of arrays and lists</a><br>

@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -125,7 +126,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>accept<span class="p">)</span> <span class="nf">move</span><span class="p">(</span>tx<span class="p">)</span><span class="p">.</span><span class="nf">commit</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">}
-^ FINISH02 Consume the required owner on every path, including failure and cancellation.</pre>
+^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre>
 <h2 id="errors-count-as-paths">Errors count as paths</h2>
 <p>If something between the start and the end can throw, the transaction would be left open. The compiler reports that too.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">save</span><span class="p">(</span>amount<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
@@ -134,7 +135,7 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">move</span><span class="p">(</span>tx<span class="p">)</span><span class="p">.</span><span class="nf">commit</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">check(amount);            // can throw
-^ FINISH02 Consume the required owner on every path, including failure and cancellation.</pre>
+^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre>
 <p>Check first and open the transaction afterwards, or catch the error and roll back.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>amount<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> tx <span class="o">=</span> <span class="k">new</span> <span class="nc">Transaction</span><span class="p">(</span>amount<span class="p">)</span><span class="p">;</span>

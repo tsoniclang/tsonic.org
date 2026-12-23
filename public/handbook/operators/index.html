@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -146,7 +147,7 @@
 			</tr>
 	</tbody>
 </table>
-<p><code>a += b</code> is <code>a = a + b</code>, but <code>a</code> is worked out only once. The same goes for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code> and <code>&gt;&gt;=</code>.</p>
+<p><code>a += b</code> is <code>a = a + b</code>, but the place <code>a</code> is worked out only once, before <code>b</code>. It is in use for changing from then on, so <code>b</code> cannot read it: <code>x += x</code>, <code>row[0] += row[1]</code> and <code>p.x += p.sum()</code> are refused with <code>ACCESS03</code>. Write <code>x = x + x</code>, or put the right side into a <code>const</code> first. The same goes for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code> and <code>&gt;&gt;=</code>.</p>
 <p><a href="/handbook/numbers/">Numbers</a> describes overflow and division.</p>
 <h2 id="your-own">Your own</h2>
 <p>A class can define <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>%</code>. The operator is a static function with a special name.</p>
@@ -174,7 +175,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">3</span> <span class="o">*</span> v<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return 3 * v;
-       ^ CALL03 expected Nominal found Integer The argument does not match its parameter.</pre>
+       ^ CALL03 expected Vector found Integer The argument does not match its parameter.</pre>
 <p>An operator reads its two sides. It does not take or change them, so an operand can be used again.</p>
 <p><code>v += w</code> works if <code>v + w</code> gives a <code>Vector</code>.</p>
 <h2 id="sizes-in-operators">Sizes in operators</h2>
@@ -191,7 +192,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> c <span class="o">=</span> a <span class="o">*</span> b<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const c = a * b;
-              ^ CALL06 Generic arguments could not be determined consistently.</pre>
+              ^ CALL06 The type arguments cannot be worked out from this call, or two inputs contradict each other.</pre>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li>Only the five arithmetic operators can be defined. <code>===</code>, <code>&lt;</code>, <code>[]</code> and the others cannot.</li>

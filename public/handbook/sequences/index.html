@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -133,8 +134,12 @@
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> range<span class="p">.</span>end<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="k">yield</span> i<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">export function* count(range: Range): Sequence&lt;uint32&gt; {
-                       ^ SUSPEND01 Check the suspended function&#39;s result type and input ownership.</pre>
-<p>With <code>range: owned&lt;Range&gt;</code> it is correct. The values are owned too: a sequence cannot yield a borrow.</p>
+                       ^ SUSPEND01 The result or an input does not fit a function that waits or yields. A generator runs after its call, so it cannot borrow an input. Write owned&lt;T&gt; for it.</pre>
+<p>With <code>range: owned&lt;Range&gt;</code> it is correct. A text needs it too:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span><span class="o">*</span> <span class="nf">lines</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">,</span> count<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Sequence</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span> i <span class="o">&lt;</span><span class="o">=</span> count<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="k">yield</span> <span class="s">`${name}${i}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The values are owned as well: a sequence cannot yield a borrow.</p>
 <h2 id="stopping-early">Stopping early</h2>
 <p>If the reader stops, the function ends at the <code>yield</code> where it waits. Its objects are cleaned up and its <code>finally</code> blocks run. These blocks cannot <code>yield</code> again.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span><span class="o">*</span> <span class="nf">broken</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Sequence</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -157,7 +162,7 @@
 
 <p class="step">
 Previous: <a href="/handbook/async/">Async functions</a><br>
-Next: <a href="/handbook/external/">External functions and unsafe</a><br>
+Next: <a href="/handbook/packages/">Packages from npm</a><br>
 <a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/sequences.md">Source of this page</a>
 </p>
 </main>

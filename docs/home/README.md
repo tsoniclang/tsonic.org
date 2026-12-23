@@ -84,7 +84,7 @@ export function example(): void {
 
 ```errors
 exchange(pixel.red, pixel.red);
-                    ^ ACCESS03 Overlapping accesses require incompatible permissions.
+                    ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away.
 ```
 
 ## Values have one owner
@@ -188,7 +188,7 @@ export function save(amount: int32, accept: boolean): void {
 
 ```errors
 }
-^ FINISH02 Consume the required owner on every path, including failure and cancellation.
+^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.
 ```
 
 ## Types can take types that take types
@@ -231,7 +231,7 @@ export function example(): void {
 
 ```errors
 const bad = product(b, a);
-                       ^ CALL06 Generic arguments could not be determined consistently.
+                       ^ CALL06 The type arguments cannot be worked out from this call, or two inputs contradict each other.
 ```
 
 ## Ordinary functions can run in the compiler
@@ -385,7 +385,7 @@ export async function update(total: owned<Mutex<int32>>): Task<int32> {
 
 ```errors
 await wait();
-^ SUSPEND03 A live loan or guard cannot cross this suspension point.
+^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.
 ```
 
 ## Libraries of the platform

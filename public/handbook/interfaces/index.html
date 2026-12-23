@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -123,7 +124,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">measure</span><span class="p">(</span><span class="k">new</span> <span class="nc">Square</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// Square does not say that it is a Shape</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return measure(new Square());    // Square does not say that it is a Shape
-               ^ CALL03 expected Interface found Nominal The argument does not match its parameter.</pre>
+               ^ CALL03 expected Shape found Square The argument does not match its parameter.</pre>
 <h2 id="two-ways-to-use-one">Two ways to use one</h2>
 <p><strong>As a type.</strong> A value of type <code>Shape</code> can be an object of any class that implements it. Which <code>area</code> is called is decided when the program runs. A list, a field or a result can hold different classes.</p>
 <p><strong>As a bound.</strong> With <code>&lt;T extends Shape&gt;</code> the compiler knows the class at every call, and calls its method directly.</p>
@@ -134,6 +135,18 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>Use the type when classes are mixed, and the bound otherwise. The bound also lets a function return the same class that it was given.</p>
 <p>An interface type is never chosen for you. <code>const s = new Square(3)</code> is a <code>Square</code>. Write <code>const s: Shape = new Square(3)</code> to forget the class.</p>
+<h2 id="a-function-that-makes-one">A function that makes one</h2>
+<p>A value of an interface type can hold a borrow, because some class that implements the interface could. So the result of a function depends on the inputs that are lent to it. With one such input the compiler fills this in, and the input counts as in use for as long as the result is. With several it asks for <a href="/handbook/origins/"><code>origins&lt;Shape, …&gt;</code></a>.</p>
+<p>If the result has nothing to do with the inputs, take them as <code>owned</code>. Strings are copied for it, and nobody has to write more at the call.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">make</span><span class="p">(</span>kind<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">,</span> size<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Shape</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>kind <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;square&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Square</span><span class="p">(</span>size<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">new</span> <span class="nc">Bar</span><span class="p">(</span>size<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> shapes<span class="o">:</span> <span class="nc">Shape</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nf">make</span><span class="p">(</span><span class="s">&quot;square&quot;</span><span class="p">,</span> <span class="m">4</span><span class="p">)</span><span class="p">,</span> <span class="nf">make</span><span class="p">(</span><span class="s">&quot;bar&quot;</span><span class="p">,</span> <span class="m">5</span><span class="p">)</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">[</span>shapes<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> shapes<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="methods-that-change-the-object">Methods that change the object</h2>
 <p>An interface says what a method does with <code>this</code>, as a class does.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Counter</span> <span class="p">{</span>

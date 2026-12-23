@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -116,7 +117,8 @@
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">}
-^ BODY01 expected Int32 found Fallthrough A reachable path ends without returning a value.</pre>
+^ BODY01 expected int32 found Fallthrough A reachable path ends without returning a value.</pre>
+<p>A list, a map or an object in a local variable is given back with <code>return move(list);</code>. See <a href="/handbook/ownership/#giving-a-result-back">Giving a result back</a>.</p>
 <h2 id="the-type-of-the-result">The type of the result</h2>
 <p>A function that is not exported can leave out the type of its result. It is then the type of the values that the function returns. If they have different types, it is the union of them.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">load</span><span class="p">(</span>full<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span> <span class="p">{</span>
@@ -170,7 +172,10 @@
 </table>
 <p>This is the main idea of the language and has <a href="/handbook/ownership/">its own chapter</a>.</p>
 <p>Every call gives every argument. There are no optional, default or rest parameters. Two functions with the same name can do this job; see <a href="/handbook/overloads/">Overloads</a>.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">area</span><span class="p">(</span>side<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">rectangle</span><span class="p">(</span>side<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">rectangle</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> width <span class="o">*</span> height<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">rectangle</span><span class="p">(</span>side<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">rectangle</span><span class="p">(</span>side<span class="p">,</span> side<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">area</span><span class="p">(</span>side<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">rectangle</span><span class="p">(</span>side<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <h2 id="the-order-of-evaluation">The order of evaluation</h2>
 <p>Arguments are evaluated from left to right, each one once. The same is true of the parts of any expression.</p>
 <h2 id="arrow-functions">Arrow functions</h2>
@@ -189,9 +194,26 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const triple = n =&gt; n * 3;
                ^ ARROW01 Provide a compatible callable type for this arrow function.</pre>
+<p>An arrow function can leave out the last inputs that its place gives it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sum</span><span class="p">(</span>numbers<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> value<span class="o">:</span> <span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> index<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> numbers<span class="p">.</span>count<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> total <span class="o">+</span><span class="o">=</span> <span class="nf">value</span><span class="p">(</span>numbers<span class="p">[</span>i<span class="p">]</span><span class="p">,</span> i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> total<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span><span class="p">[</span><span class="m">4</span><span class="p">,</span> <span class="m">5</span><span class="p">,</span> <span class="m">6</span><span class="p">]</span><span class="p">,</span> n <span class="o">=</span><span class="o">&gt;</span> n<span class="p">)</span> <span class="o">+</span> <span class="nf">sum</span><span class="p">(</span><span class="p">[</span><span class="m">4</span><span class="p">,</span> <span class="m">5</span><span class="p">,</span> <span class="m">6</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span>n<span class="p">,</span> i<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> n <span class="o">+</span> <span class="kt">int32</span><span class="p">(</span>i<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A value that is left out is released at the end of the function, as if it had a name. Only an arrow function that stands there can do this. A function that is passed by its name needs the same inputs as its place: write <code>n =&gt; parse(n)</code> instead of <code>parse</code>.</p>
 <p>An arrow function can use the variables around it. What it may do with them is described in <a href="/handbook/closures/">Closures</a>.</p>
 <p>A function can be passed by its name.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">square</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">twice</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> change<span class="o">:</span> <span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">change</span><span class="p">(</span><span class="nf">change</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">twice</span><span class="p">(</span><span class="m">2</span><span class="p">,</span> square<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="return-on-the-same-line">Return on the same line</h2>

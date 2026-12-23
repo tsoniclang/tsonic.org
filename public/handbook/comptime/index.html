@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -138,12 +139,12 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">read</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// n is known only when the program runs</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return comptime(read(n));    // n is known only when the program runs
-       ^ CONST03 This operation or result is unavailable during compile-time evaluation.</pre>
+       ^ CONST03 This cannot be worked out while the program is compiled, or the result cannot be a constant. It uses a value that is known only when the program runs.</pre>
 <ul>
 <li>It cannot use parameters of the function around it, or variables that can change.</li>
 <li>It cannot call external functions: no files, no clock, no network.</li>
 <li>It cannot use <code>await</code> or <code>yield</code>.</li>
-<li>The result must be plain data: numbers, booleans, strings, <code>null</code>, fixed arrays, and classes made of these. A closure, a borrow, a <code>@reference</code> object or a value with <code>@drop</code> cannot be a result.</li>
+<li>The result must be plain data: numbers, booleans, strings, <code>null</code>, arrays, lists, and classes made of these. A closure, a borrow, a <code>@reference</code> object or a value with <code>@drop</code> cannot be a result.</li>
 </ul>
 <p>The work is limited. A loop without an end is reported as an error instead of stopping the compiler.</p>
 <h2 id="knowing-and-running">Knowing and running</h2>

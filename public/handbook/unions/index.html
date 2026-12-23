@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -120,7 +121,11 @@
 <p><code>is&lt;T&gt;(value)</code> asks which member it is. The compiler remembers the answer: in the first <code>return</code> the shape is a <code>Circle</code>, and in the second only <code>Rectangle</code> is left.</p>
 <h2 id="what-can-be-in-a-union">What can be in a union</h2>
 <p>Any types: classes, numbers, strings, functions, <code>null</code>. Members do not need a common field such as <code>kind</code>. The value itself knows which member it is, so two number types can be told apart even if they hold the same number.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">kind</span><span class="p">(</span>whole<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">test</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">is</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span>value<span class="p">)</span> <span class="o">?</span> <span class="m">1</span> <span class="o">:</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">kind</span><span class="p">(</span>whole<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>whole<span class="p">)</span> <span class="k">return</span> <span class="nf">test</span><span class="p">(</span><span class="kt">int32</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">test</span><span class="p">(</span><span class="kt">float64</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
@@ -134,7 +139,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> shape<span class="p">.</span>width<span class="p">;</span>       <span class="c">// a Point has no width</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return shape.width;       // a Point has no width
-             ^ FIELD04 This receiver has no such member.</pre>
+             ^ FIELD04 &#34;width&#34; found Rectangle | Point There is no member with this name. Find out with is&lt;T&gt;(value) or a switch which of the types it is. Then the value has the members of that one.</pre>
 <p>This is the way to write what other languages do with an enumeration. A case without data is a class without fields.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Low</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Middle</span> <span class="p">{</span><span class="p">}</span>
@@ -197,7 +202,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> pet<span class="p">.</span><span class="nf">sound</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return pet.sound();
-           ^ FIELD04 This receiver has no such member.</pre>
+           ^ FIELD04 &#34;sound&#34; found Cat | Dog There is no member with this name. Find out with is&lt;T&gt;(value) or a switch which of the types it is. Then the value has the members of that one.</pre>
 <h2 id="how-long-a-test-holds">How long a test holds</h2>
 <p>The result of a test belongs to a place: a variable, or a field of one. It holds until something may have changed that place.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Reading</span> <span class="p">{</span>

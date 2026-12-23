@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -176,7 +177,7 @@
 			</tr>
 			<tr>
 					<td><code>SYN06</code></td>
-					<td>This syntax is unsupported in this position.</td>
+					<td>This is not part of the language here.</td>
 			</tr>
 			<tr>
 					<td><code>SYN07</code></td>
@@ -293,7 +294,7 @@
 			</tr>
 			<tr>
 					<td><code>ENTRY02</code></td>
-					<td>The application entry must return void or Task<void>.</td>
+					<td>The application entry must return <code>void</code> or <code>Task&lt;void&gt;</code>.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY03</code></td>
@@ -421,7 +422,7 @@
 			</tr>
 			<tr>
 					<td><code>BODY02</code></td>
-					<td>The return value does not match the declared result.</td>
+					<td>The value does not have the type that this place asks for.</td>
 			</tr>
 			<tr>
 					<td><code>BODY03</code></td>
@@ -429,11 +430,11 @@
 			</tr>
 			<tr>
 					<td><code>BODY04</code></td>
-					<td>This use requires an implicit copy that the value does not support.</td>
+					<td>This place needs a value of its own, and a value of this type is not copied by itself.</td>
 			</tr>
 			<tr>
 					<td><code>BODY05</code></td>
-					<td>Select a concrete callable before using it as a value.</td>
+					<td>This name cannot be a value here. Call the function, write new for a class, or name what the module contains.</td>
 			</tr>
 			<tr>
 					<td><code>CALL01</code></td>
@@ -457,7 +458,7 @@
 			</tr>
 			<tr>
 					<td><code>CALL06</code></td>
-					<td>Generic arguments could not be determined consistently.</td>
+					<td>The type arguments cannot be worked out from this call, or two inputs contradict each other.</td>
 			</tr>
 			<tr>
 					<td><code>NUM01</code></td>
@@ -501,7 +502,7 @@
 			</tr>
 			<tr>
 					<td><code>RECORD02</code></td>
-					<td>No member of the expected union fits the literal, or more than one does.</td>
+					<td>No member of the expected union fits the literal, or more than one does. If several fit, give a value its type, as in <code>{ n: int32(1) }</code>.</td>
 			</tr>
 			<tr>
 					<td><code>PATTERN01</code></td>
@@ -581,7 +582,7 @@
 			</tr>
 			<tr>
 					<td><code>CONST03</code></td>
-					<td>This operation or result is unavailable during compile-time evaluation.</td>
+					<td>This cannot be worked out while the program is compiled, or the result cannot be a constant.</td>
 			</tr>
 			<tr>
 					<td><code>CONST04</code></td>
@@ -613,7 +614,7 @@
 			</tr>
 			<tr>
 					<td><code>FIELD04</code></td>
-					<td>This receiver has no such member.</td>
+					<td>There is no member with this name.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD05</code></td>
@@ -621,7 +622,7 @@
 			</tr>
 			<tr>
 					<td><code>FIELD06</code></td>
-					<td>The field does not allow this write.</td>
+					<td>The field cannot be changed here. The variable needs <code>let</code>, or the input <code>mut&lt;T&gt;</code>, and nothing on the way may be read-only.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL01</code></td>
@@ -629,7 +630,7 @@
 			</tr>
 			<tr>
 					<td><code>LOCAL02</code></td>
-					<td>This binding cannot be assigned here.</td>
+					<td>This name cannot be assigned. A variable that changes needs <code>let</code>.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL03</code></td>
@@ -649,7 +650,7 @@
 	<tbody>
 			<tr>
 					<td><code>ACCESS01</code></td>
-					<td>This operation needs a writable location.</td>
+					<td>This operation changes its value. The variable needs <code>let</code>, or the input <code>mut&lt;T&gt;</code>, and nothing on the way may be read-only.</td>
 			</tr>
 			<tr>
 					<td><code>ACCESS02</code></td>
@@ -657,7 +658,7 @@
 			</tr>
 			<tr>
 					<td><code>ACCESS03</code></td>
-					<td>Overlapping accesses require incompatible permissions.</td>
+					<td>Two parts of this statement use the same value, and one of them changes it or takes it away.</td>
 			</tr>
 			<tr>
 					<td><code>CAP01</code></td>
@@ -693,7 +694,7 @@
 			</tr>
 			<tr>
 					<td><code>ORIGIN01</code></td>
-					<td>The result needs a valid, unambiguous origin declaration.</td>
+					<td>It has to be clear from which input something borrowed comes.</td>
 			</tr>
 			<tr>
 					<td><code>ORIGIN02</code></td>
@@ -701,7 +702,7 @@
 			</tr>
 			<tr>
 					<td><code>LOAN01</code></td>
-					<td>The location does not grant the required loan or implicit copy.</td>
+					<td>This cannot be lent here, or the loan does not allow what is done with it.</td>
 			</tr>
 			<tr>
 					<td><code>LOAN02</code></td>
@@ -753,7 +754,7 @@
 			</tr>
 			<tr>
 					<td><code>FINISH02</code></td>
-					<td>Consume the required owner on every path, including failure and cancellation.</td>
+					<td>A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</td>
 			</tr>
 			<tr>
 					<td><code>FINISH03</code></td>
@@ -777,7 +778,7 @@
 			</tr>
 			<tr>
 					<td><code>SUSPEND01</code></td>
-					<td>Check the suspended function&rsquo;s result type and input ownership.</td>
+					<td>The result or an input does not fit a function that waits or yields.</td>
 			</tr>
 			<tr>
 					<td><code>SUSPEND02</code></td>
@@ -785,7 +786,7 @@
 			</tr>
 			<tr>
 					<td><code>SUSPEND03</code></td>
-					<td>A live loan or guard cannot cross this suspension point.</td>
+					<td>Something that is borrowed or locked here cannot stay so while the function waits.</td>
 			</tr>
 			<tr>
 					<td><code>SEND01</code></td>

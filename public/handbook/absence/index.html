@@ -81,6 +81,7 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
@@ -105,7 +106,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">/</span> <span class="m">2</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">if (n % 2 !== 0) return null;
-                        ^ BODY02 expected Int32 found Absence The return value does not match the declared result.</pre>
+                        ^ BODY02 expected int32 found null The value does not have the type that this place asks for.</pre>
 <h2 id="testing">Testing</h2>
 <p>Compare with <code>null</code>. After the test the compiler knows which case you are in.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">next</span><span class="p">(</span>last<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
@@ -117,7 +118,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> last <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return last &#43; 1;
-       ^ BODY03 expected Numeric found Union An operand has an incompatible type for this operation.</pre>
+       ^ BODY03 expected Numeric found int32 | null An operand has an incompatible type for this operation. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre>
 <p>There is no <code>!</code> to skip the test and no optional chaining with <code>?.</code>.</p>
 <h2 id="fallback">Fallback</h2>
 <p><code>a ?? b</code> is <code>a</code>, or <code>b</code> if <code>a</code> is missing. <code>b</code> is only evaluated if it is needed.</p>
@@ -160,7 +161,9 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> slot<span class="p">.</span>value <span class="o">+</span> <span class="m">1</span><span class="p">;</span>    <span class="c">// clear may have removed it</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return slot.value &#43; 1;    // clear may have removed it
-       ^ BODY03 expected Numeric found Union An operand has an incompatible type for this operation.</pre>
+       ^ BODY03 expected Numeric found int32 | null An operand has an incompatible type for this operation. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre>
+<h2 id="lent-values-are-never-missing">Lent values are never missing</h2>
+<p><code>borrow&lt;T&gt;</code> and <code>mut&lt;T&gt;</code> cannot be part of a union, so a function cannot lend something or <code>null</code>. See <a href="/handbook/places/#a-place-that-may-be-missing">A place that may be missing</a>.</p>
 <h2 id="missing-is-not-the-same-as-empty-or-moved">Missing is not the same as empty or moved</h2>
 <ul>
 <li>A variable without a value yet is not <code>null</code>. Reading it is an error.</li>
