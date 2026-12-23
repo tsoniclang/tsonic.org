@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -131,8 +133,8 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">size</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> value <span class="o">?</span><span class="o">?</span> <span class="m">4</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<h2 id="objects-come-from-classes">Objects come from classes</h2>
-<p>There are no object literals. Every object is made by a class, and two classes with the same fields are still two different types.</p>
+<h2 id="two-classes-are-two-types">Two classes are two types</h2>
+<p>An object literal such as <code>{ name: &quot;Mira&quot;, age: 55 }</code> works as you expect, and its type is <a href="/handbook/records/">its fields</a>. A class is different: two classes with the same fields are still two different types.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Metres</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">float64</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">float64</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>value <span class="o">=</span> value<span class="p">;</span> <span class="p">}</span>
@@ -150,7 +152,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">climb(new Feet(30.0));
       ^ CALL03 expected Nominal found Nominal The argument does not match its parameter.</pre>
-<p>A class implements an interface only if it says so. Having the right methods is not enough.</p>
+<p>A class implements an interface only if it says so. Having the right methods is not enough. To ask for fields instead of a type, use <a href="/handbook/records/#asking-for-fields"><code>has</code></a>.</p>
 <h2 id="assignment-does-not-share">Assignment does not share</h2>
 <p>In TypeScript, <code>b = a</code> gives you two names for one object. In Tsonic a class is a value. If the class allows it, assignment makes a copy. If not, you must say what you want.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="p">{</span>
@@ -234,8 +236,8 @@
 					<td><code>===</code> and <code>!==</code></td>
 			</tr>
 			<tr>
-					<td>Object literals, spread, destructuring</td>
-					<td>Classes with constructors</td>
+					<td>Spread, destructuring</td>
+					<td>Name the fields one by one</td>
 			</tr>
 			<tr>
 					<td>Class inheritance (<code>extends</code>)</td>
@@ -260,10 +262,6 @@
 			<tr>
 					<td>Default exports, dynamic <code>import()</code></td>
 					<td>Named exports</td>
-			</tr>
-			<tr>
-					<td>Regular expression literals</td>
-					<td>No replacement yet</td>
 			</tr>
 	</tbody>
 </table>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects without a class - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/install/">Installing and running</a></li>
+<li><a href="/handbook/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/modules/">Modules and programs</a></li>
+<li><a href="/handbook/variables/">Variables</a></li>
+<li><a href="/handbook/numbers/">Numbers</a></li>
+<li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/absence/">null and undefined</a></li>
+<li><a href="/handbook/functions/">Functions</a></li>
+<li><a href="/handbook/control/">Control flow</a></li>
+<li><a href="/handbook/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><b aria-current="page">Objects without a class</b></li>
+<li><a href="/handbook/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/patterns/">Type patterns</a></li>
+<li><a href="/handbook/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/generics/">Generics</a></li>
+<li><a href="/handbook/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/overloads/">Overloads</a></li>
+<li><a href="/handbook/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/copying/">Copying and identity</a></li>
+<li><a href="/handbook/places/">Returning a place</a></li>
+<li><a href="/handbook/origins/">Origins</a></li>
+<li><a href="/handbook/views/">Storing a borrow</a></li>
+<li><a href="/handbook/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/failure/">Errors</a></li>
+<li><a href="/handbook/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/async/">Async functions</a></li>
+<li><a href="/handbook/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/types/">List of types</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
+<li><a href="/handbook/errors/">Compiler errors</a></li>
+<li><a href="/handbook/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="objects-without-a-class">Objects without a class</h1>
+<p>An object literal makes a value with exactly the fields that are written. Its type is a <strong>record</strong>: the names of the fields and their types.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> person <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">55</span> <span class="p">}</span><span class="p">;</span>     <span class="c">// { name: string, age: int32 }</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${person.name} is ${person.age}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="record-types">Record types</h2>
+<p><code>type</code> gives a record type a name. It makes no new type: two record types are the same if they have the same fields with the same types, in any order and in any module.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Point</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sum</span><span class="p">(</span>point<span class="o">:</span> <span class="nc">Point</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> point<span class="p">.</span>x <span class="o">+</span> point<span class="p">.</span>y<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> x<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span><span class="p">{</span> y<span class="o">:</span> <span class="m">4</span><span class="p">,</span> x <span class="p">}</span><span class="p">)</span><span class="p">;</span>      <span class="c">// `x` is short for `x: x`</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A field more, a field less, or another type of a field makes another type. A literal has to have exactly the fields that are expected.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Point</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Point</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">1</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return { x: 1 };
+       ^ RECORD01 &#34;y&#34; The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</pre>
+<p>Without an expected type each value has the type that it has alone: <code>55</code> is an <code>int32</code>. <code>{ size: uint8(5) }</code> says something else.</p>
+<h2 id="a-record-is-a-value">A record is a value</h2>
+<p>A record has one owner, like an object of a class. It is copied by assignment if all its fields are, and has to be moved or copied by name otherwise. It changes only through <code>let</code> or <code>mut</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> a <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">1</span><span class="p">,</span> y<span class="o">:</span> <span class="m">2</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> b <span class="o">=</span> a<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    b<span class="p">.</span>x <span class="o">=</span> <span class="m">10</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> a<span class="p">.</span>x<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A record has no methods, implements no <a href="/handbook/interfaces/">interface</a> and cannot be compared with <code>===</code>. Use a class if values need any of these, or if two types with the same fields must not be mixed up.</p>
+<h2 id="asking-for-fields">Asking for fields</h2>
+<p><code>is&lt;T&gt;</code> asks for one exact member of a union. <code>has&lt;{ … }&gt;</code> asks for every member that has at least these public fields with these types, whether it is a record or a class.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cat</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    age<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    lives<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>age<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> lives<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>age <span class="o">=</span> age<span class="p">;</span> <span class="k">this</span><span class="p">.</span>lives <span class="o">=</span> lives<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">ageOf</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Cat</span> <span class="o">|</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>has<span class="o">&lt;</span><span class="p">{</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>value<span class="p">)</span><span class="p">)</span> <span class="k">return</span> value<span class="p">.</span>age<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span> <span class="nf">ageOf</span><span class="p">(</span><span class="k">new</span> <span class="nc">Cat</span><span class="p">(</span><span class="m">9</span><span class="p">,</span> <span class="m">7</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="k">return</span> <span class="nf">ageOf</span><span class="p">(</span><span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">30</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">ageOf</span><span class="p">(</span><span class="s">&quot;nobody&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The compiler knows which members fit. While the program runs, nothing looks for fields. A question whose answer is already known is an error, because the name or the type in it is wrong, or the question is not needed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>value<span class="o">:</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> has<span class="o">&lt;</span><span class="p">{</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return has&lt;{ y: int32 }&gt;(value);
+           ^ SHAPE01 &#34;Never&#34; The answer of this has is known: no member of the value has these fields, or every member has them.</pre>
+<h2 id="fields-as-a-bound">Fields as a bound</h2>
+<p>A type parameter can ask for fields. Records and classes fit if they have them.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cat</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>name <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> label<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">copy</span><span class="p">(</span>value<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> cat <span class="o">=</span> <span class="k">new</span> <span class="nc">Cat</span><span class="p">(</span><span class="s">&quot;Tom&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${label({ name: &quot;Mira&quot;, age: 55 })}, ${label(cat)}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The function can read these fields. It cannot change them or move them out.</p>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>There is no empty record, and no optional or <code>readonly</code> field. A field that may have no value has a type with <code>null</code>.</li>
+<li><code>...other</code>, computed names and names in quotes are not possible in a literal.</li>
+<li>A record type cannot contain itself, not even through a list. Use a class for that.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/classes/">Classes</a><br>
+Next: <a href="/handbook/unions/">Unions and narrowing</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/records.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>
