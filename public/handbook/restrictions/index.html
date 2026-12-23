@@ -110,19 +110,23 @@
 					<td>Every operation is chosen by the compiler from the type</td>
 			</tr>
 			<tr>
-					<td><code>as</code> and <code>!</code></td>
+					<td><code>as</code>, <code>!</code>, and a function with the result <code>x is T</code></td>
 					<td>A type is never claimed without proof. Test with <code>is&lt;T&gt;</code> or compare with <code>null</code>.</td>
 			</tr>
 			<tr>
-					<td>Prototypes, adding or removing fields</td>
+					<td>Prototypes, adding fields, <code>delete</code></td>
 					<td>A class has exactly the fields it declares</td>
 			</tr>
 			<tr>
-					<td><code>Object.freeze</code>, property descriptors, <code>Proxy</code></td>
+					<td><code>Object.freeze</code>, property descriptors, <code>Symbol</code>, <code>Proxy</code></td>
 					<td>As above</td>
 			</tr>
 			<tr>
-					<td><code>typeof</code>, <code>instanceof</code>, <code>in</code>, reflection</td>
+					<td><code>JSON</code></td>
+					<td>It looks for fields while the program runs</td>
+			</tr>
+			<tr>
+					<td><code>typeof</code>, <code>instanceof</code>, <code>in</code>, <code>for...in</code>, reflection</td>
 					<td>Use <code>is&lt;T&gt;</code> on a union</td>
 			</tr>
 			<tr>
@@ -142,8 +146,8 @@
 					<td>Importing a module does nothing</td>
 			</tr>
 			<tr>
-					<td>Declaration merging, global augmentation</td>
-					<td>A name is declared once</td>
+					<td>Declaration merging, <code>namespace</code>, global augmentation</td>
+					<td>A name is declared once, in a module</td>
 			</tr>
 			<tr>
 					<td><code>arguments</code>, <code>call</code>, <code>apply</code>, <code>bind</code></td>
@@ -177,12 +181,28 @@
 					<td>Both words mean <a href="/handbook/absence/">no value</a></td>
 			</tr>
 			<tr>
+					<td><code>a?.b</code></td>
+					<td><a href="/handbook/absence/">Compare with <code>null</code></a></td>
+			</tr>
+			<tr>
 					<td>Structural typing</td>
 					<td>Two classes are different types, and a class names the <a href="/handbook/interfaces/">interfaces</a> it implements. <a href="/handbook/records/#asking-for-fields"><code>has</code></a> asks for fields, and so does a <a href="/handbook/records/#fields-as-a-bound">bound</a>.</td>
 			</tr>
 			<tr>
+					<td><code>keyof</code>, <code>A &amp; B</code>, <code>satisfies</code></td>
+					<td>Name the type. A <a href="/handbook/records/#fields-as-a-bound">bound</a> asks for fields.</td>
+			</tr>
+			<tr>
+					<td>Index signatures, as in <code>{ [name: string]: T }</code></td>
+					<td><a href="/handbook/maps/"><code>Map&lt;string, T&gt;</code></a></td>
+			</tr>
+			<tr>
 					<td>Class inheritance, <code>abstract</code>, <code>protected</code></td>
 					<td>Interfaces, and fields that hold other objects</td>
+			</tr>
+			<tr>
+					<td><code>#name</code></td>
+					<td><code>private</code></td>
 			</tr>
 			<tr>
 					<td>Parameters that declare fields, as in <code>constructor(private x: T)</code></td>
@@ -201,7 +221,7 @@
 					<td>Methods, or a function that <a href="/handbook/places/">returns a place</a></td>
 			</tr>
 			<tr>
-					<td>Optional and default parameters</td>
+					<td>Optional, default and rest parameters</td>
 					<td><a href="/handbook/overloads/">Overloads</a></td>
 			</tr>
 			<tr>
@@ -215,6 +235,18 @@
 			<tr>
 					<td>Conditional and mapped types</td>
 					<td>Generics, overloads, <a href="/handbook/hkt/">type functions</a> and <a href="/handbook/comptime/"><code>comptime</code></a></td>
+			</tr>
+			<tr>
+					<td><code>push</code>, <code>map</code> and other methods of arrays</td>
+					<td>The <a href="/handbook/lists/#operations">operations of a list</a>, and loops</td>
+			</tr>
+			<tr>
+					<td>Function expressions, functions and classes inside a function</td>
+					<td><a href="/handbook/functions/#arrow-functions">Arrow functions</a>, and declarations of the module</td>
+			</tr>
+			<tr>
+					<td><code>throw</code> with something that is not an error</td>
+					<td><code>throw new Error(text)</code>. See <a href="/handbook/failure/">Errors</a>.</td>
 			</tr>
 			<tr>
 					<td>Assigning an object to share it</td>
@@ -236,27 +268,35 @@
 					<td><code>while</code></td>
 			</tr>
 			<tr>
+					<td>Labels</td>
+					<td>A function with <code>return</code></td>
+			</tr>
+			<tr>
 					<td><code>switch</code> over numbers and texts</td>
 					<td><code>if</code></td>
 			</tr>
 			<tr>
-					<td>Spread</td>
-					<td>Name the fields one by one</td>
+					<td>Spread, as in <code>[...a]</code>, <code>{ ...a }</code> and <code>f(...a)</code></td>
+					<td>Name the parts one by one. <a href="/handbook/variables/#several-names-from-one-value">Patterns</a> have <code>...others</code>.</td>
 			</tr>
 			<tr>
-					<td>Patterns in assignments and in constants of a module</td>
-					<td>Name the parts one by one</td>
+					<td>Computed names and methods in an object literal</td>
+					<td>Written names, and fields that hold a function</td>
 			</tr>
 			<tr>
 					<td><code>++</code> and <code>--</code></td>
 					<td><code>i += 1</code></td>
 			</tr>
 			<tr>
+					<td>An assignment as a value, the comma operator, <code>void</code></td>
+					<td>Statements of their own</td>
+			</tr>
+			<tr>
 					<td>Exponent <code>**</code>, unsigned shift <code>&gt;&gt;&gt;</code>, <code>??=</code>, <code>&amp;&amp;=</code>, <code>||=</code></td>
 					<td>Write the operation in full</td>
 			</tr>
 			<tr>
-					<td>Default exports, <code>export *</code></td>
+					<td>Default exports, <code>export *</code>, an import without names</td>
 					<td>Named exports and imports</td>
 			</tr>
 			<tr>
@@ -264,8 +304,20 @@
 					<td>Constants of the module</td>
 			</tr>
 			<tr>
-					<td>Arrow functions with <code>*</code></td>
+					<td>Arrow functions with type parameters</td>
 					<td>Functions and methods</td>
+			</tr>
+			<tr>
+					<td>An arrow function with fewer inputs than its place asks for</td>
+					<td>Name all inputs</td>
+			</tr>
+			<tr>
+					<td>Defaults of type parameters</td>
+					<td>Write the type</td>
+			</tr>
+			<tr>
+					<td>Tagged templates, decorators of your own</td>
+					<td>Functions</td>
 			</tr>
 			<tr>
 					<td>Defining <code>===</code>, <code>&lt;</code> and other operators</td>

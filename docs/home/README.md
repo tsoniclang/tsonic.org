@@ -399,4 +399,4 @@ import MarkdownIt from "markdown-it";
 
 ## Status
 
-Tsonic is under development. The compiler is written in Tsonic and compiles itself. Programs compile to JavaScript modules for Node. Compilers for .NET and Mojo are being written.
+Tsonic is under development. The compiler is written in Tsonic and compiles itself. Programs compile to JavaScript modules for Node. Targets for .NET and Mojo come later.

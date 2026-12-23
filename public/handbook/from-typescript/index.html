@@ -203,10 +203,35 @@
 </span></span><span class="line"><span class="cl">    settings<span class="p">.</span><span class="nf">mute</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> settings<span class="p">.</span>volume<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="several-names-from-one-value">Several names from one value</h2>
+<p>Destructuring works for declarations, inputs, loops and assignments. A part that cannot be copied is lent, and not shared.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">area</span><span class="p">(</span><span class="p">{</span> width<span class="p">,</span> height <span class="p">}</span><span class="o">:</span> <span class="p">{</span> width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> width <span class="o">*</span> height<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">[</span>first<span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others<span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">area</span><span class="p">(</span><span class="p">{</span> width<span class="o">:</span> <span class="m">10</span><span class="p">,</span> height<span class="o">:</span> <span class="m">4</span> <span class="p">}</span><span class="p">)</span> <span class="o">+</span> first <span class="o">+</span> <span class="kt">int32</span><span class="p">(</span>others<span class="p">.</span>count<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>See <a href="/handbook/variables/#several-names-from-one-value">Several names from one value</a>.</p>
+<h2 id="the-type-of-a-result-can-be-left-out">The type of a result can be left out</h2>
+<p>A function that is not exported gets the type of its result from its body, as in TypeScript. An exported function has to write it. See <a href="/handbook/functions/#the-type-of-the-result">The type of the result</a>.</p>
 <h2 id="is-replaces-typeof-and-instanceof"><code>is</code> replaces <code>typeof</code> and <code>instanceof</code></h2>
 <p><code>is&lt;T&gt;(value)</code> tests which member of a union you have. It works for every type, including two kinds of number, and it narrows the value the way <code>typeof</code> does.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">percent</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<p>There are no <code>as</code> casts and there is no <code>!</code> operator.</p>
+<p>A <code>switch</code> goes over the members of a union. The compiler refuses it if a member is missing.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kind</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">switch</span> <span class="p">(</span>value<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="k">is</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">:</span>  <span class="k">return</span> <span class="s">&quot;a number&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="k">is</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="o">:</span> <span class="k">return</span> <span class="s">&quot;a text&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="kc">null</span><span class="o">:</span>       <span class="k">return</span> <span class="s">&quot;nothing&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">kind</span><span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span> <span class="o">?</span> <span class="m">5</span> <span class="o">:</span> <span class="kc">null</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>See <a href="/handbook/unions/#all-cases">Unions and narrowing</a>. There are no <code>as</code> casts and there is no <code>!</code> operator.</p>
 <h2 id="importing-a-module-runs-nothing">Importing a module runs nothing</h2>
 <p>A module contains declarations and constants. It has no statements of its own, so the order of imports cannot matter. A program starts at an exported function called <code>main</code>.</p>
 <h2 id="what-is-missing">What is missing</h2>
@@ -232,11 +257,15 @@
 					<td><code>let</code> and <code>const</code></td>
 			</tr>
 			<tr>
+					<td><code>a?.b</code></td>
+					<td>Compare <code>a</code> with <code>null</code> first</td>
+			</tr>
+			<tr>
 					<td><code>==</code>, <code>!=</code></td>
 					<td><code>===</code> and <code>!==</code></td>
 			</tr>
 			<tr>
-					<td>Spread</td>
+					<td>Spread, as in <code>[...a]</code> and <code>{ ...a }</code></td>
 					<td>Name the parts one by one</td>
 			</tr>
 			<tr>
@@ -246,6 +275,10 @@
 			<tr>
 					<td>Optional, default and rest parameters</td>
 					<td>Overloads</td>
+			</tr>
+			<tr>
+					<td><code>{ [name: string]: T }</code></td>
+					<td><code>Map&lt;string, T&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Getters and setters</td>
@@ -265,6 +298,7 @@
 			</tr>
 	</tbody>
 </table>
+<p><a href="/handbook/restrictions/">Everything Tsonic leaves out</a> has the complete list.</p>
 
 <p class="step">
 

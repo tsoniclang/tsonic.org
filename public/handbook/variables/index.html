@@ -214,6 +214,17 @@
 <pre class="said">const { name, ...others } = user;
               ^ PATTERN03 This value cannot be taken apart, because its parts belong together or to something else.</pre>
 <p>A union has to be narrowed first, and a class with <code>@drop</code>, <code>@finish</code> or <code>@reference</code> is never taken apart. Its fields can be read by a pattern while it stays in one piece.</p>
+<h3 id="values-for-variables-that-exist">Values for variables that exist</h3>
+<p>An assignment can have a pattern on the left too. A pattern with braces stands in parentheses, because a statement that begins with <code>{</code> is a block.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> a <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> b <span class="o">=</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span>a<span class="p">,</span> b<span class="p">]</span> <span class="o">=</span> <span class="p">[</span>b<span class="p">,</span> a<span class="p">]</span><span class="p">;</span>                      <span class="c">// 2 and 1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">(</span><span class="p">{</span> x<span class="o">:</span> row<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">,</span> y<span class="o">:</span> row<span class="p">[</span><span class="m">1</span><span class="p">]</span> <span class="p">}</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">3</span><span class="p">,</span> y<span class="o">:</span> <span class="m">4</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> a <span class="o">*</span> <span class="m">1000</span> <span class="o">+</span> b <span class="o">*</span> <span class="m">100</span> <span class="o">+</span> row<span class="p">[</span><span class="m">0</span><span class="p">]</span> <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> row<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>All parts are there before the first variable gets one. Then the places on the left are evaluated and written from left to right. A part that is not copied implicitly has to be moved: <code>[a, b] = [move(b), move(a)]</code>.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li><code>var</code> does not exist.</li>
