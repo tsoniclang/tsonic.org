@@ -108,7 +108,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">label</span><span class="p">(</span><span class="nf">dayjs</span><span class="p">(</span><span class="s">&quot;2026-12-24&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The package has to stand in the <code>package.json</code> of your own package, which <code>npm install</code> does. If a package has no types itself, install those from <code>@types</code> too, such as <code>@types/ms</code> for <code>ms</code>.</p>
+<p>The package has to stand in the <code>package.json</code> of your own package, which <code>npm install</code> does. If a package has no types itself, install those from <code>@types</code> too, such as <code>@types/semver</code> for <code>semver</code>. The types of many packages need <code>@types/node</code> as well.</p>
 <p>A program that imports such a package can only be built for JavaScript.</p>
 <h2 id="modules-of-node">Modules of Node</h2>
 <p>There are two ways to get <code>node:fs</code>, <code>node:path</code> and the others.</p>
@@ -132,7 +132,7 @@
 </table>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>js
 </span></span></code></pre></div>
-<p>If <code>@tsonic/node-js</code> is installed, all names with <code>node:</code> come from it. A module that it does not have, such as <code>node:zlib</code>, is then <code>LINK07</code>. For such a module, use <code>@types/node</code> in a program without <code>@tsonic/node-js</code>.</p>
+<p>If <code>@tsonic/node-js</code> is installed, all names with <code>node:</code> come from it. A module that it does not have, such as <code>node:zlib</code>, is then <code>LINK07</code>. For such a module, use <code>@types/node</code> in a program without <code>@tsonic/node-js</code>. Both can be installed together, because other packages use <code>@types/node</code> for their types.</p>
 <p><code>console</code>, <code>Math</code> and <code>Date</code> are in the library <code>@tsonic/globals-js</code>. Its module is called <code>js:globals</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js
 </span></span></code></pre></div>
@@ -148,14 +148,6 @@
 <li>It has the name of its declaration in the types of the package. For <code>export default function greet()</code> that is <code>greet</code>.</li>
 <li>If the declaration has no name, or another export has this name already, it is the last part of the name in the import, with <code>_</code> for each character that a name cannot have: <code>cool_words</code> for <code>@scope/cool-words</code>.</li>
 </ol>
-<h2 id="values">Values</h2>
-<p>Tsonic does not know when a value in a package changes. So an exported value is read with a call, which gives the value at this moment.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">EOL</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:os&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> argv <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:process&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${argv().count}${EOL()}`</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="what-the-types-become">What the types become</h2>
 <table>
 	<thead>
@@ -182,7 +174,7 @@
 					<td><code>Slice&lt;uint8&gt;</code> as an input, <code>uint8[]</code> as a result</td>
 			</tr>
 			<tr>
-					<td><code>Promise&lt;T&gt;</code></td>
+					<td><code>Promise&lt;T&gt;</code>, <code>T | Promise&lt;T&gt;</code> as a result</td>
 					<td><a href="/handbook/async/"><code>Task&lt;T&gt;</code></a></td>
 			</tr>
 			<tr>
@@ -199,17 +191,136 @@
 			</tr>
 	</tbody>
 </table>
-<p>Options are an object of a class of the package. Fields that are not set are not passed.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="o">*</span> <span class="k">as</span> fs <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">clean</span><span class="p">(</span>folder<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> options <span class="o">=</span> <span class="k">new</span> fs<span class="p">.</span><span class="nc">RmOptions</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    options<span class="p">.</span>recursive <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    options<span class="p">.</span>force <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    fs<span class="p">.</span><span class="nf">rmSync</span><span class="p">(</span>folder<span class="p">,</span> options<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>A type without a name in the package is called after its place, such as <code>readFileSync_options</code> for the input <code>options</code> of <code>readFileSync</code>.</p>
-<p>Some things have no form in Tsonic, for example an object with any keys. The compiler leaves them out. An import or a use of such a name is an error that gives the reason, and the rest of the package can be used.</p>
+<h3 id="values-and-fields">Values and fields</h3>
+<p>An exported value and a field of an object of the package are read with a call. It gives the value at this moment, because the package can change it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> fetch <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node-fetch&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">EOL</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:os&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">status</span><span class="p">(</span>url<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> response <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>url<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${response.status()}${EOL()}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h3 id="options">Options</h3>
+<p>Options are an object of a class of the package. Its fields are set as usual. Those that are not set are not passed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> format<span class="p">,</span> <span class="nc">Options</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;prettier&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">tidy</span><span class="p">(</span>source<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> options <span class="o">=</span> <span class="k">new</span> <span class="nc">Options</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    options<span class="p">.</span>parser <span class="o">=</span> <span class="s">&quot;babel&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    options<span class="p">.</span>semi <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">format</span><span class="p">(</span>source<span class="p">,</span> options<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h3 id="results-that-come-later">Results that come later</h3>
+<p>A function whose result is a value or a promise for it gives a <code>Task</code>: <code>const html = await parse(text);</code> with <code>parse</code> from <code>marked</code>.</p>
+<p>Some packages return a promise that has methods of its own. Such an object keeps its methods, and <code>asBase()</code> gives the task:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> got <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;got&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">page</span><span class="p">(</span>url<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">got</span><span class="p">(</span>url<span class="p">)</span><span class="p">.</span><span class="nf">text</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="nf">asBase</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h3 id="values-of-any-kind">Values of any kind</h3>
+<p>Where a package takes <code>any</code> or <code>unknown</code>, <code>Unknown.from</code> makes the argument from a text, a truth value, a number or <code>null</code>: <code>stringify(Unknown.from(&quot;x&quot;))</code> with <code>stringify</code> from <code>yaml</code>.</p>
+<h2 id="what-cannot-be-used-directly">What cannot be used directly</h2>
+<p>These things cannot be used directly:</p>
+<table>
+	<thead>
+			<tr>
+					<th>In the package</th>
+					<th>For example in</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Classes and interfaces with type parameters</td>
+					<td>express, axios, rxjs</td>
+			</tr>
+			<tr>
+					<td>Objects that can be called and also have members</td>
+					<td>chalk, yargs</td>
+			</tr>
+			<tr>
+					<td>Options with a list, a function or other options in a field</td>
+					<td>react, esbuild</td>
+			</tr>
+			<tr>
+					<td>A text with a pattern, such as <code>`${number} days`</code></td>
+					<td>ms</td>
+			</tr>
+	</tbody>
+</table>
+<p>The use of such a name is <code>LINK10</code> with the reason:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> e <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;express&quot;</span><span class="p">;</span></span></span></code></pre></div>
+<pre tabindex="0"><code class="language-text" data-lang="text">src/main.ts:1:10 LINK10 &quot;e&quot; The library has this, but it cannot be used from Tsonic, or this call could mean a form of it that cannot be used. the result is a function with several signatures
+</code></pre>
+<p>If an object can be called and also has members, the call can work and the members are missing. <code>chalk().blue(&quot;Hello&quot;)</code> is <code>FIELD04</code>.</p>
+<p>The rest of the package can be used. For what is missing, write a native file.</p>
+<h2 id="a-native-file-for-a-package">A native file for a package</h2>
+<p>A <a href="/handbook/external/">native file</a> is a module in JavaScript that belongs to a module of the program. It calls the package and gives the program only the functions that it needs. This example does it for express.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install express
+</span></span></code></pre></div>
+<p><code>native.ts</code> declares two classes for the objects of express, and four functions. The program can hold these objects and pass them on, but it cannot look inside.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="nd">@reference</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">App</span> <span class="p">{</span> <span class="k">private</span> <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span><span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nd">@reference</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Reply</span> <span class="p">{</span> <span class="k">private</span> <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span><span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">app</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">App</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="k">get</span><span class="p">(</span>app<span class="o">:</span> <span class="nc">App</span><span class="p">,</span> path<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> answer<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> reply<span class="o">:</span> <span class="nc">Reply</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>reply<span class="o">:</span> <span class="nc">Reply</span><span class="p">,</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">listen</span><span class="p">(</span>app<span class="o">:</span> <span class="nc">App</span><span class="p">,</span> port<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span></span></span></code></pre></div>
+<p><code>native.mjs</code> does the work. The program needs only the <code>id</code> of a request, so <code>get</code> passes that and not the request.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> express <span class="k">from</span> <span class="s">&quot;express&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> app <span class="o">=</span> <span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">express</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> <span class="k">get</span> <span class="o">=</span> <span class="p">(</span>app<span class="p">,</span> path<span class="p">,</span> answer<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    app<span class="p">.</span><span class="k">get</span><span class="p">(</span>path<span class="p">,</span> <span class="p">(</span>request<span class="p">,</span> response<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">answer</span><span class="p">(</span>request<span class="p">.</span>params<span class="p">.</span>id <span class="o">?</span><span class="o">?</span> <span class="s">&quot;&quot;</span><span class="p">,</span> response<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> send <span class="o">=</span> <span class="p">(</span>reply<span class="p">,</span> text<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> reply<span class="p">.</span><span class="nf">send</span><span class="p">(</span>text<span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> listen <span class="o">=</span> <span class="p">(</span>app<span class="p">,</span> port<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> app<span class="p">.</span><span class="nf">listen</span><span class="p">(</span>port<span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">;</span>
+</span></span></code></pre></div>
+<p><code>native.rules.json</code> says how the functions behave. The compiler cannot find this out and trusts it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;app&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span> <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;get&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;escapes&quot;</span><span class="p">:</span> <span class="s">&quot;no&quot;</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span> <span class="nt">&quot;calls&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;later&quot;</span><span class="p">,</span> <span class="s">&quot;repeated&quot;</span><span class="p">]</span><span class="p">,</span> <span class="nt">&quot;accepts&quot;</span><span class="p">:</span> <span class="s">&quot;native&quot;</span> <span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;send&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;escapes&quot;</span><span class="p">:</span> <span class="s">&quot;no&quot;</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;listen&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;escapes&quot;</span><span class="p">:</span> <span class="s">&quot;no&quot;</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<ul>
+<li><code>&quot;reenters&quot;: false</code>: the function does not call back into the program before it returns. <code>get</code> only stores <code>answer</code>.</li>
+<li><code>&quot;thread&quot;: &quot;program&quot;</code>: the function must be called on the thread of the program, because express belongs to it.</li>
+<li><code>&quot;requires&quot;: &quot;nothing&quot;</code>: the caller has to make sure of nothing, so no call needs <code>unsafe</code>.</li>
+<li><code>inputs</code> has one object for each parameter. For a text or a number, <code>{}</code> is enough.</li>
+<li><code>&quot;escapes&quot;: &quot;no&quot;</code>: the function borrows the object and its result does not refer to it.</li>
+<li><code>&quot;calls&quot;: [&quot;later&quot;, &quot;repeated&quot;]</code>: express calls <code>answer</code> after <code>get</code> has returned, and once for each request. So <code>answer</code> is <code>owned</code>.</li>
+<li><code>&quot;accepts&quot;: &quot;native&quot;</code>: express handles an error that <code>answer</code> throws.</li>
+<li><code>fails</code> is missing. So the compiler assumes that each function can throw.</li>
+</ul>
+<p><a href="/handbook/external/#the-rules">External functions</a> has the table of all rules.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> app<span class="p">,</span> <span class="k">get</span><span class="p">,</span> listen<span class="p">,</span> send <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./native.ts&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> server <span class="o">=</span> <span class="nf">app</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">get</span><span class="p">(</span>server<span class="p">,</span> <span class="s">&quot;/users/:id&quot;</span><span class="p">,</span> <span class="p">(</span>id<span class="p">,</span> reply<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">send</span><span class="p">(</span>reply<span class="p">,</span> <span class="s">`User ${id}`</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">listen</span><span class="p">(</span>server<span class="p">,</span> <span class="m">3000</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
+</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+<p><code>http://localhost:3000/users/7</code> now answers <code>User 7</code>.</p>
 
 <p class="step">
 Previous: <a href="/handbook/sequences/">Sequences</a><br>
