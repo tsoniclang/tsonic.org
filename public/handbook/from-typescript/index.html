@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -191,16 +193,17 @@
 <p>Write <code>return move(list);</code>. Numbers, booleans and strings are copied, and <code>return new Settings(3);</code> has nothing to move. The reason is in <a href="/handbook/ownership/#giving-a-result-back">Giving a result back</a>.</p>
 <h2 id="brackets-make-an-array">Brackets make an array</h2>
 <p><code>[1, 2]</code> is an array with a fixed size. It is a list only where the type asks for one, so a list that grows starts with its type: <code>let list: int32[] = [];</code>. See <a href="/handbook/lists/">Lists</a>.</p>
-<h2 id="a-call-cannot-change-what-its-inputs-read">A call cannot change what its inputs read</h2>
-<p>In <code>list.remove(list.count - 1)</code> the call has the list for changing before the input is worked out. So the input cannot read it. The compiler refuses this with <code>ACCESS03</code>. Read the value first.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">drop</span><span class="p">(</span>list<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> last <span class="o">=</span> list<span class="p">.</span>count <span class="o">-</span> <span class="m">1</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> list<span class="p">.</span><span class="nf">remove</span><span class="p">(</span>last<span class="p">)</span><span class="p">;</span>
+<h2 id="an-input-cannot-change-what-the-call-changes">An input cannot change what the call changes</h2>
+<p><code>list.remove(list.count - 1)</code> works as in TypeScript: the count is read, and then the call changes the list. But an input cannot change the list itself, as in <code>list.add(list.pop() ?? 0)</code>. The compiler refuses this with <code>ACCESS03</code>. Take the value out in a statement before.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">double</span><span class="p">(</span>list<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> last <span class="o">=</span> list<span class="p">.</span><span class="nf">pop</span><span class="p">(</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>last <span class="o">*</span> <span class="m">2</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">drop</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">double</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> list<span class="p">[</span><span class="m">2</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>See <a href="/handbook/ownership/#one-change-at-a-time">One change at a time</a>.</p>
 <h2 id="parameters-are-read-only">Parameters are read-only</h2>
@@ -313,6 +316,10 @@
 			<tr>
 					<td>Getters and setters</td>
 					<td>Methods</td>
+			</tr>
+			<tr>
+					<td><code>T extends A | B</code> with any types</td>
+					<td><a href="/handbook/generics/#numbers-of-several-types">Numeric types only</a>, and <code>T</code> is one of them, never the union</td>
 			</tr>
 			<tr>
 					<td>Conditional and mapped types</td>

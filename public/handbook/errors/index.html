@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -254,7 +256,7 @@
 			</tr>
 			<tr>
 					<td><code>LINK02</code></td>
-					<td>More than one source matches this module path, or this name in the ambient modules. Import the name from the module that you want. In <code>tsonic.json</code>: an ambient module cannot have a name of the language.</td>
+					<td>More than one source matches this module path, or this name in the ambient modules. For a path, two <a href="/handbook/modules/">installed libraries</a> have the name: remove one. For a name, import it from the module that you want. In <code>tsonic.json</code>: an ambient module cannot have a name of the language.</td>
 			</tr>
 			<tr>
 					<td><code>LINK03</code></td>
@@ -274,7 +276,7 @@
 			</tr>
 			<tr>
 					<td><code>LINK07</code></td>
-					<td>No installed library and no library of the target has this name. The place can be an entry of <code>ambient</code> in <code>tsonic.json</code>.</td>
+					<td>No installed library and no library of the target has this name. The place can be an entry of <code>ambient</code> in <code>tsonic.json</code>. It is also reported for a module that <a href="/handbook/modules/#modules-that-only-the-package-can-import">only its own package can import</a>.</td>
 			</tr>
 			<tr>
 					<td><code>LINK08</code></td>
@@ -553,6 +555,10 @@
 					<td>A <code>switch</code> needs a variable or a field. Store the value in a <code>const</code> first.</td>
 			</tr>
 			<tr>
+					<td><code>TEXT01</code></td>
+					<td><code>.code</code> needs a text with exactly one character that is known here, as in <code>&quot;a&quot;.code</code>.</td>
+			</tr>
+			<tr>
 					<td><code>MAP01</code></td>
 					<td>A key is a string, a boolean or an integer.</td>
 			</tr>
@@ -587,6 +593,58 @@
 			<tr>
 					<td><code>CONST04</code></td>
 					<td>A required compile-time evaluation failed.</td>
+			</tr>
+			<tr>
+					<td><code>CODE01</code></td>
+					<td><code>code</code> needs a function type and one argument with the text and the types, as in <code>code&lt;(x: User) =&gt; string&gt;({ text, types: [] })</code>. It is no value.</td>
+			</tr>
+			<tr>
+					<td><code>CODE02</code></td>
+					<td>The text of this <code>code</code> is not one plain arrow. Nothing stands around it, and it has no second arrow in it.</td>
+			</tr>
+			<tr>
+					<td><code>CODE03</code></td>
+					<td>What runs in the compiler comes to a <code>code</code>, which has no function yet. No constant, <code>comptime</code>, size or text can call a function that <code>code</code> makes.</td>
+			</tr>
+			<tr>
+					<td><code>CODE04</code></td>
+					<td><code>comptime</code>, <code>ast</code> and <code>code</code> cannot stand in the text of a <code>code</code>. Do that work in the function that writes the text.</td>
+			</tr>
+			<tr>
+					<td><code>CODE05</code></td>
+					<td>The names in <code>&lt;</code> and <code>&gt;</code> do not fit the types of this <code>code</code>: there is one for each type, each once, and none that is known at this place already.</td>
+			</tr>
+			<tr>
+					<td><code>CODE06</code></td>
+					<td>The package was not asked for this name, because no source has it. Use the name in a function of the module, and call this function in the text.</td>
+			</tr>
+			<tr>
+					<td><code>CODE07</code></td>
+					<td>The arrow in the text does not fit the function type of this <code>code</code>: the number of inputs, a type or the result.</td>
+			</tr>
+			<tr>
+					<td><code>AST01</code></td>
+					<td>This can stand only where the compiler runs code: in <code>comptime</code>, in <code>code</code>, in a constant of a module, or in a function whose parameters or result have a type of an AST.</td>
+			</tr>
+			<tr>
+					<td><code>AST02</code></td>
+					<td>An AST cannot show this type. The message says why, and how <code>ast</code> came to it.</td>
+			</tr>
+			<tr>
+					<td><code>AST03</code></td>
+					<td>An <code>ast</code> parameter takes an arrow that is written at the call and has one expression.</td>
+			</tr>
+			<tr>
+					<td><code>AST04</code></td>
+					<td>The code for an <code>ast</code> parameter cannot have this. It knows only the inputs of the arrow, and only the operations that an AST has.</td>
+			</tr>
+			<tr>
+					<td><code>AST05</code></td>
+					<td>An <code>ast</code> parameter cannot stand here, or the function cannot be used in this way because it has one.</td>
+			</tr>
+			<tr>
+					<td><code>AST06</code></td>
+					<td>The limit for types was reached while following this class for an AST. The class leads to more types than the project can have instances.</td>
 			</tr>
 	</tbody>
 </table>
@@ -830,7 +888,14 @@
 			</tr>
 	</tbody>
 </table>
-<p>Codes that start with <code>JS_</code> come from the JavaScript target. See <a href="/handbook/targets/">Targets</a>.</p>
+<h2 id="other-codes">Other codes</h2>
+<ul>
+<li><code>SET</code> and a number: something in <a href="/handbook/install/#settings"><code>tsonic.json</code></a> or in a file with <a href="/handbook/external/#the-rules">rules</a> is wrong.</li>
+<li><code>FILE</code> and a number: the files of the package do not fit its settings, or the output cannot be written. <code>FILE02</code> is about a <a href="/handbook/targets/#a-file-for-one-target">file for one target</a>.</li>
+<li><code>JS_</code> and a name: the JavaScript target cannot do this. See <a href="/handbook/targets/#what-a-target-may-refuse">Targets</a>.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<p>The work, the nesting and the number of types of a check are limited. If a limit is reached, there is no code. The message says which limit it was, and shows the place and the calls that led there. The compiler then knows nothing about the rest of the program.</p>
 
 <p class="step">
 Previous: <a href="/handbook/library/">Names of the language</a><br>

@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -132,13 +134,15 @@
 <li>Borrows, origins and moves do not exist in the output.</li>
 </ul>
 <h2 id="a-file-for-one-target">A file for one target</h2>
-<p>A module of an application can have a file for one target beside the file for all targets: <code>sort.cil.ts</code> beside <code>sort.ts</code>. A build for .NET uses the first one, and every other build uses <code>sort.ts</code>. An import always names <a href="/handbook/modules/"><code>./sort.ts</code></a>.</p>
+<p>A module can have a file for one target beside the file for all targets: <code>sort.cil.ts</code> beside <code>sort.ts</code>. A build for .NET uses the first one, and every other build uses <code>sort.ts</code>. An import always names <a href="/handbook/modules/"><code>./sort.ts</code></a>, and so do <code>main</code> and <code>exports</code> in <code>tsonic.json</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="c">// sort.ts</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sort</span><span class="p">(</span>values<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="c">/* for all targets */</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c">// sort.cil.ts</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sort</span><span class="p">(</span>values<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="c">/* for .NET */</span> <span class="p">}</span></span></span></code></pre></div>
 <p>Both files export the same names with the same types, and the same values of constants. Anything else is <code>LINK08</code>. Private functions and private members can differ. The bodies of <code>sort.ts</code> are not read in a build that uses <code>sort.cil.ts</code>.</p>
+<p>A class of <code>sort.ts</code> is written in <code>sort.cil.ts</code> too, with the same name, and not passed on from another module. Its public fields stand in the same order, and the inputs of its public constructor have the same names. So the <a href="/handbook/ast/">structure of a type</a> is the same for every target. Only <code>hidden</code> can differ, because it says whether there are private fields.</p>
+<p>A library that is made for several targets cannot have such a file, and no <a href="/handbook/external/">native file or rules</a> either. That is <code>FILE02</code>, in the library itself and where it is installed. Make a library for each target, or put these files into the application.</p>
 <h2 id="what-a-target-may-refuse">What a target may refuse</h2>
 <p>A target has limits of its own, and reports them with a code that starts with <code>JS_</code>. For example, a <code>Mutex</code> needs output made with the setting <code>&quot;worker&quot;: true</code>. Such an error is about the target. The program is still correct Tsonic.</p>
 <table>

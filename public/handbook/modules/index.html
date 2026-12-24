@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -104,7 +106,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">apply</span><span class="p">(</span>pixel<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span><span class="p">,</span> palette<span class="o">:</span> <span class="nc">Palette</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">lighten</span><span class="p">(</span>pixel<span class="p">.</span>red<span class="p">,</span> palette<span class="p">.</span>step<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A path starts with <code>./</code> or <code>../</code> and names the file, with its ending <code>.ts</code>. <code>./pixel.js</code> and <code>./pixel</code> mean the same file. This handbook always writes <code>.ts</code>. A path to a folder is an error. Any other name, such as <code>&quot;node:fs&quot;</code>, belongs to a <a href="/handbook/packages/">library</a>.</p>
+<p>A path starts with <code>./</code> or <code>../</code> and names the file, with its ending <code>.ts</code>. <code>./pixel.js</code> and <code>./pixel</code> mean the same file. This handbook always writes <code>.ts</code>. A path to a folder is an error. Any other name, such as <code>&quot;node:fs&quot;</code>, belongs to a <a href="/handbook/packages/">library</a>. The library <code>acme</code> has all names that begin with <code>acme/</code> too, and <code>node:</code> all that begin with <code>node:</code>. If two libraries that the package uses cover the same name in this way, such as <code>acme</code> and <code>acme/db</code>, an import of it is <code>LINK02</code>. Remove one of them.</p>
 <ul>
 <li><code>import type</code> brings in a name that can only be used as a type.</li>
 <li><code>export { X } from</code> passes on a name from another module.</li>
@@ -179,6 +181,16 @@
 <li>If two of the libraries have the same name, <code>LINK02</code> is reported where it is used. An import in the file decides.</li>
 <li>An entry with a name of the language, such as <code>Map</code>, is an error in <code>tsonic.json</code>.</li>
 <li>The list is for this package only. A library cannot add names to your program.</li>
+</ul>
+<h2 id="modules-that-only-the-package-can-import">Modules that only the package can import</h2>
+<p>Every module of a library can be imported from outside, except those under <code>internal</code> in its <code>tsonic.json</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s">&quot;acme&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span><span class="p">,</span> <span class="nt">&quot;internal&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;files/table&quot;</span><span class="p">]</span> <span class="p">}</span>
+</span></span></code></pre></div>
+<ul>
+<li>An entry is the path in the folder of the sources without <code>.ts</code>. For this library <code>import { find } from &quot;acme/files/table&quot;</code> is <code>LINK07</code> in another package.</li>
+<li>Inside of the package nothing changes. <code>./files/table.ts</code> is imported by its path.</li>
+<li>Another module can pass on what a private one declares: <code>export { Table } from &quot;./files/table.ts&quot;</code>.</li>
+<li>If a public function has a type that is not passed on, a program can use the value but cannot name its type.</li>
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
