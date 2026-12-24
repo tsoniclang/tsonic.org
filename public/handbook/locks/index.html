@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -91,10 +97,8 @@
 <h1 id="atomic-and-mutex">Atomic and Mutex</h1>
 <p>Both let several owners change something. They are used inside a <a href="/handbook/shared/"><code>Shared</code></a>.</p>
 <h2 id="atomic">Atomic</h2>
-<p><code>Atomic&lt;T&gt;</code> holds one number or boolean.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Atomic</span><span class="p">,</span> <span class="nc">Shared</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">finish</span><span class="p">(</span>count<span class="o">:</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+<p><code>Atomic&lt;T&gt;</code> holds one integer or boolean.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">finish</span><span class="p">(</span>count<span class="o">:</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    count<span class="p">.</span>value<span class="p">.</span><span class="nf">store</span><span class="p">(</span>count<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -109,9 +113,7 @@
 <p>A <code>const</code> holds the <code>Atomic</code> in this example and it can still be changed. This is the exception that these two types exist for.</p>
 <h2 id="mutex">Mutex</h2>
 <p><code>Mutex&lt;T&gt;</code> owns a value and lets one user at a time have it.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Mutex</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    balance<span class="o">:</span> <span class="kt">int64</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>balance<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>balance <span class="o">=</span> balance<span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -127,17 +129,13 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>lock()</code> waits until nobody else has the value. The result is a guard, and <code>guard.value</code> is the value. <code>using</code> ends the guard at the end of the block, also after a <code>return</code> or an error. The value cannot be reached in another way, so it is not possible to forget the lock.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Mutex</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>total<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>total<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> guard <span class="o">=</span> total<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const guard = total.lock();
               ^ LOCK01 Acquire and release this guard through its scoped using binding.</pre>
 <p>A place in the value cannot leave the block.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Mutex</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">escape</span><span class="p">(</span>total<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">escape</span><span class="p">(</span>total<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">using</span> guard <span class="o">=</span> total<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> guard<span class="p">.</span>value<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
@@ -151,9 +149,9 @@
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li><code>Atomic&lt;T&gt;</code> works for integers, floats and booleans.</li>
+<li><code>Atomic&lt;T&gt;</code> works for integers and booleans. Floats are refused.</li>
 <li>A <code>Mutex</code> cannot be moved while it is locked.</li>
-<li>With the JavaScript target, a <code>Mutex</code> works in worker threads, in output made with <code>--worker</code>. Its value must have a fixed size: numbers, booleans, <code>null</code>, and classes, unions and fixed arrays made of these.</li>
+<li>With the JavaScript target, a <code>Mutex</code> works in worker threads, in output made with the setting <code>&quot;worker&quot;: true</code>. Its value must have a fixed size: numbers, booleans, <code>null</code>, and classes, unions and fixed arrays made of these.</li>
 </ul>
 
 <p class="step">

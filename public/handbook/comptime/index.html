@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><b aria-current="page">Running code in the compiler</b></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -96,10 +102,8 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span><span class="m">12</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// the output contains 144</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>The function is an ordinary one. It can have loops, variables and calls, and it can also be used when the program runs.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">FixedArray</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/collections&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">,</span> <span class="m">8</span><span class="o">&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> table <span class="o">=</span> <span class="k">new</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">,</span> <span class="m">8</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> table <span class="o">=</span> <span class="k">new</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> value<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> <span class="m">8</span><span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        table<span class="p">[</span>i<span class="p">]</span> <span class="o">=</span> value<span class="p">;</span>
@@ -108,7 +112,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>table<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">const</span> table<span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">,</span> <span class="m">8</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> table<span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span> <span class="o">=</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>i<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> table<span class="p">[</span>i<span class="p">]</span><span class="p">;</span>
@@ -135,19 +139,17 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">read</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// n is known only when the program runs</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return comptime(read(n));    // n is known only when the program runs
-       ^ CONST03 This operation or result is unavailable during compile-time evaluation.</pre>
+       ^ CONST03 This cannot be worked out while the program is compiled, or the result cannot be a constant. It uses a value that is known only when the program runs.</pre>
 <ul>
 <li>It cannot use parameters of the function around it, or variables that can change.</li>
 <li>It cannot call external functions: no files, no clock, no network.</li>
 <li>It cannot use <code>await</code> or <code>yield</code>.</li>
-<li>The result must be plain data: numbers, booleans, strings, <code>null</code>, fixed arrays, and classes made of these. A closure, a borrow, a <code>@reference</code> object or a value with <code>@drop</code> cannot be a result.</li>
+<li>The result must be plain data: numbers, booleans, strings, <code>null</code>, arrays, lists, and classes made of these. A closure, a borrow, a <code>@reference</code> object or a value with <code>@drop</code> cannot be a result.</li>
 </ul>
 <p>The work is limited. A loop without an end is reported as an error instead of stopping the compiler.</p>
 <h2 id="knowing-and-running">Knowing and running</h2>
 <p>The compiler also follows simple constants by itself, without <code>comptime</code>: literals, constants made from them, and arithmetic on these. That is why a wrong constant index is found at once.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">FixedArray</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/collections&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> <span class="m">4</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="m">4</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> last<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">2</span> <span class="o">+</span> <span class="m">2</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> row<span class="p">[</span>last<span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>

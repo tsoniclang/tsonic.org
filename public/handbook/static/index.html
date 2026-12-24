@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><b aria-current="page">Values as type parameters</b></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -112,31 +118,36 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> bad <span class="o">=</span> <span class="nf">product</span><span class="p">(</span>b<span class="p">,</span> a<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const bad = product(b, a);
-                       ^ CALL06 Generic arguments could not be determined consistently.</pre>
+                       ^ CALL06 The type arguments cannot be worked out from this call, or two inputs contradict each other.</pre>
 <p>The sizes are found from the arguments. Nothing is checked when the program runs, because nothing is left to check.</p>
 <h2 id="what-can-be-given">What can be given</h2>
 <p>A literal, a constant, or another such parameter.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">FixedArray</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/collections&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">8</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">8</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> cells<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> side <span class="o">*</span> side<span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> count<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>board<span class="o">:</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">int8</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> count<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>board<span class="o">:</span> <span class="kt">int8</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> board <span class="o">=</span> <span class="k">new</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">int8</span><span class="p">,</span> cells<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> board <span class="o">=</span> <span class="k">new</span> <span class="kt">int8</span><span class="p">[</span>cells<span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">count</span><span class="p">(</span>board<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>Arithmetic does not go between the angle brackets. <code>Matrix&lt;N + 1, N&gt;</code> is an error; give the number a name first.</p>
 <p>A constant inside a function works too.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> size<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> row <span class="o">=</span> <span class="k">new</span> <span class="nc">FixedArray</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> size<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> row <span class="o">=</span> <span class="k">new</span> <span class="kt">int32</span><span class="p">[</span>size<span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">count</span><span class="p">(</span>row<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="booleans">Booleans</h2>
 <p>A boolean parameter makes two versions of a type or function. A test on it is decided by the compiler, and the other branch is not in the output.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">other</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> next<span class="o">&lt;</span><span class="kc">false</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> next<span class="o">&lt;</span><span class="nc">Fast</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nc">Fast</span><span class="p">)</span> <span class="k">return</span> n <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">+</span> <span class="m">11</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> next<span class="o">&lt;</span><span class="kc">true</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">other</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> next<span class="o">&lt;</span><span class="kc">false</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <p>Both branches still have to be correct code.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>

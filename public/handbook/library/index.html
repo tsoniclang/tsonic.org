@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Standard modules - Tsonic</title>
+<title>Names of the language - Tsonic</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script defer src="/search.js"></script>
@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,22 +81,23 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><b aria-current="page">Standard modules</b></li>
+<li><b aria-current="page">Names of the language</b></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
 </nav>
 <main>
-<h1 id="standard-modules">Standard modules</h1>
-<p>There are three. They contain what the compiler has to know about. Everything else, such as text, lists, files and time, comes from <a href="/handbook/external/">external functions</a>.</p>
-<h2 id="tsoniccore">tsonic/core</h2>
-<p>These names can be used without an import.</p>
+<h1 id="names-of-the-language">Names of the language</h1>
+<p>These names can be used in every file without an import. They contain what the compiler has to know about. Everything else, such as files and time, comes from <a href="/handbook/external/">external functions</a>.</p>
+<p>A declaration or an import with the same name comes first, in the file that has it.</p>
+<h2 id="types-and-operations">Types and operations</h2>
 <table>
 	<thead>
 			<tr>
@@ -119,6 +125,10 @@
 			<tr>
 					<td><code>is&lt;P&gt;(x)</code></td>
 					<td><a href="/handbook/unions/">Tests</a> which member of a union a value is</td>
+			</tr>
+			<tr>
+					<td><code>has&lt;{ … }&gt;(x)</code></td>
+					<td><a href="/handbook/records/#asking-for-fields">Asks</a> whether a value has these fields</td>
 			</tr>
 			<tr>
 					<td><code>checked(x)</code></td>
@@ -158,7 +168,7 @@
 			</tr>
 	</tbody>
 </table>
-<h2 id="tsoniccollections">tsonic/collections</h2>
+<h2 id="arrays-and-lists">Arrays and lists</h2>
 <table>
 	<thead>
 			<tr>
@@ -168,16 +178,62 @@
 	</thead>
 	<tbody>
 			<tr>
-					<td><a href="/handbook/arrays/"><code>FixedArray&lt;T, N&gt;</code></a></td>
-					<td><code>new FixedArray&lt;T, N&gt;(…)</code> with <code>N</code> values or none; <code>a[i]</code></td>
+					<td><a href="/handbook/arrays/"><code>T[N]</code></a></td>
+					<td><code>[a, b]</code> with <code>N</code> values, or <code>new T[N]()</code>; <code>a[i]</code></td>
 			</tr>
 			<tr>
-					<td><a href="/handbook/arrays/"><code>Fin&lt;N&gt;</code></a></td>
-					<td><code>Fin.from&lt;N&gt;(i)</code> gives <code>Fin&lt;N&gt; | null</code></td>
+					<td><a href="/handbook/lists/"><code>T[]</code></a></td>
+					<td><code>[a, b]</code>, <code>[]</code>; <code>a[i]</code>, <code>.count</code>, <code>.add(value)</code>, <code>.pop()</code>, <code>.remove(i)</code>, <code>.clear()</code>, <code>.reserve(n)</code>, <code>.resize(n, value)</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/arrays/"><code>Index&lt;N&gt;</code></a></td>
+					<td><code>Index.from&lt;N&gt;(i)</code> gives <code>Index&lt;N&gt; | null</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/interfaces/#indexed"><code>Indexed&lt;T&gt;</code></a></td>
+					<td>An interface: <code>count(): uint32</code>, <code>at(position: uint32): borrow&lt;T, this&gt;</code></td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="tsonicresources">tsonic/resources</h2>
+<h2 id="maps-and-sets">Maps and sets</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Members</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/handbook/maps/"><code>Map&lt;K, V&gt;</code></a></td>
+					<td><code>new Map&lt;K, V&gt;()</code>; <code>m[k]</code>, <code>.count</code>, <code>.has(k)</code>, <code>.get(k)</code>, <code>.set(k, value)</code>, <code>.replace(k, value)</code>, <code>.remove(k)</code>, <code>.clear()</code>, <code>.reserve(n)</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/maps/"><code>Set&lt;K&gt;</code></a></td>
+					<td><code>new Set&lt;K&gt;()</code>; <code>.count</code>, <code>.has(k)</code>, <code>.add(k)</code>, <code>.remove(k)</code>, <code>.clear()</code>, <code>.reserve(n)</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="patterns-for-text">Patterns for text</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Members</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/handbook/regular-expressions/"><code>RegExp</code></a></td>
+					<td><code>/pattern/flags</code>, <code>new RegExp(pattern, flags)</code>; <code>.test(text)</code>, <code>.find(text)</code>, <code>.find(text, from)</code>, <code>.findAll(text)</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/regular-expressions/#a-match"><code>Match</code></a></td>
+					<td><code>.text</code>, <code>.start</code>, <code>.end</code>, <code>.group(g)</code>, <code>.groupStart(g)</code>, <code>.groupEnd(g)</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="classes">Classes</h2>
 <table>
 	<thead>
 			<tr>
@@ -204,7 +260,11 @@
 			</tr>
 			<tr>
 					<td><a href="/handbook/failure/"><code>Error</code></a></td>
-					<td><code>new Error(text)</code></td>
+					<td><code>new Error(text)</code>, <code>.message</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/external/#values-without-a-known-type"><code>Unknown</code></a></td>
+					<td><code>.asString()</code>, <code>.asBoolean()</code>, <code>.asNumber&lt;N&gt;()</code>, each with <code>null</code> if it is something else; <code>.isAbsent()</code>, <code>Unknown.from(value)</code></td>
 			</tr>
 			<tr>
 					<td><a href="/handbook/async/"><code>Task&lt;T&gt;</code></a></td>
@@ -213,6 +273,10 @@
 			<tr>
 					<td><a href="/handbook/sequences/"><code>Sequence&lt;T&gt;</code></a></td>
 					<td>The result of a <code>function*</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/async/#values-that-arrive-one-after-another"><code>AsyncSequence&lt;T&gt;</code></a></td>
+					<td>The result of an <code>async function*</code>; <code>for await</code></td>
 			</tr>
 	</tbody>
 </table>

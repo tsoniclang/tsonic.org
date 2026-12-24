@@ -10,14 +10,14 @@ The site is made with [Tsumo](https://github.com/tsoniclang/tsumo). Put the
 repositories `tsonic` and `tsumo` beside this one and build Tsumo first:
 
 ```sh
-cd ../tsumo && npm run build
+cd ../tsumo && npm install && npm run build
 cd ../tsonic.org && npm run build && npm test
 ```
 
 `TSUMO` names another folder for Tsumo. To see changes while writing:
 
 ```sh
-node ../tsumo/cli/tsumo.mjs server
+node ../tsumo/out/js/start.mjs server
 ```
 
 | File | Contents |

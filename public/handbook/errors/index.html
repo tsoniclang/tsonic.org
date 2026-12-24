@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><b aria-current="page">Compiler errors</b></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -134,8 +140,8 @@
 					<td>Check the module mapping, its package and its destination.</td>
 			</tr>
 			<tr>
-					<td><code>IN09</code></td>
-					<td>The external contract does not match this source input.</td>
+					<td><code>IN10</code></td>
+					<td>This was added after its time, or the description of a library or native file contradicts itself or the file.</td>
 			</tr>
 	</tbody>
 </table>
@@ -171,7 +177,7 @@
 			</tr>
 			<tr>
 					<td><code>SYN06</code></td>
-					<td>This syntax is unsupported in this position.</td>
+					<td>This is not part of the language here.</td>
 			</tr>
 			<tr>
 					<td><code>SYN07</code></td>
@@ -183,7 +189,7 @@
 			</tr>
 			<tr>
 					<td><code>SYN09</code></td>
-					<td>Close the string literal before the end of the line.</td>
+					<td>Close the string literal. Only a template can go over the end of a line.</td>
 			</tr>
 			<tr>
 					<td><code>SYN10</code></td>
@@ -196,6 +202,18 @@
 			<tr>
 					<td><code>SYN12</code></td>
 					<td>Start the return value on the same line as return, or write return; for a bare return.</td>
+			</tr>
+			<tr>
+					<td><code>SYN13</code></td>
+					<td>Write the closing <code>/</code> of the pattern on the same line.</td>
+			</tr>
+			<tr>
+					<td><code>REG01</code></td>
+					<td>The reason says what is wrong with the pattern.</td>
+			</tr>
+			<tr>
+					<td><code>REG02</code></td>
+					<td>Use only the flags <code>i</code>, <code>m</code> and <code>s</code>, each once. <code>u</code> is always on.</td>
 			</tr>
 	</tbody>
 </table>
@@ -212,7 +230,7 @@
 	<tbody>
 			<tr>
 					<td><code>BIND01</code></td>
-					<td>This name is already declared in the same scope.</td>
+					<td>This name is already declared in the same scope, or one assignment writes this place twice.</td>
 			</tr>
 			<tr>
 					<td><code>BIND02</code></td>
@@ -236,7 +254,7 @@
 			</tr>
 			<tr>
 					<td><code>LINK02</code></td>
-					<td>More than one source matches this module path.</td>
+					<td>More than one source matches this module path, or this name in the ambient modules. Import the name from the module that you want. In <code>tsonic.json</code>: an ambient module cannot have a name of the language.</td>
 			</tr>
 			<tr>
 					<td><code>LINK03</code></td>
@@ -255,12 +273,28 @@
 					<td>Import the value before using it at runtime.</td>
 			</tr>
 			<tr>
+					<td><code>LINK07</code></td>
+					<td>No installed library and no library of the target has this name. The place can be an entry of <code>ambient</code> in <code>tsonic.json</code>.</td>
+			</tr>
+			<tr>
+					<td><code>LINK08</code></td>
+					<td>A module with a file for this target has to offer what its file for all targets says. Change one of the two so that names, types and values agree.</td>
+			</tr>
+			<tr>
+					<td><code>LINK09</code></td>
+					<td>This module exists for one target only, and a module for all targets imports it.</td>
+			</tr>
+			<tr>
+					<td><code>LINK10</code></td>
+					<td>The library has this, but it cannot be used from Tsonic, or this call could mean a form of it that cannot be used. The message has the reason.</td>
+			</tr>
+			<tr>
 					<td><code>ENTRY01</code></td>
 					<td>Export a main function from the application root.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY02</code></td>
-					<td>The application entry must return void.</td>
+					<td>The application entry must return <code>void</code> or <code>Task&lt;void&gt;</code>.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY03</code></td>
@@ -327,6 +361,14 @@
 					<td>Check the placement and expansion of the wildcard type.</td>
 			</tr>
 			<tr>
+					<td><code>SIG11</code></td>
+					<td>This type has no size, so it can only be lent.</td>
+			</tr>
+			<tr>
+					<td><code>SIG12</code></td>
+					<td>This type needs itself with a larger type argument each time, so it has no end.</td>
+			</tr>
+			<tr>
 					<td><code>KIND01</code></td>
 					<td>Use a valid generic parameter kind and compatible bounds.</td>
 			</tr>
@@ -380,7 +422,7 @@
 			</tr>
 			<tr>
 					<td><code>BODY02</code></td>
-					<td>The return value does not match the declared result.</td>
+					<td>The value does not have the type that this place asks for.</td>
 			</tr>
 			<tr>
 					<td><code>BODY03</code></td>
@@ -388,11 +430,11 @@
 			</tr>
 			<tr>
 					<td><code>BODY04</code></td>
-					<td>This use requires an implicit copy that the value does not support.</td>
+					<td>This place needs a value of its own, and a value of this type is not copied by itself.</td>
 			</tr>
 			<tr>
 					<td><code>BODY05</code></td>
-					<td>Select a concrete callable before using it as a value.</td>
+					<td>This name cannot be a value here. Call the function, write new for a class, or name what the module contains.</td>
 			</tr>
 			<tr>
 					<td><code>CALL01</code></td>
@@ -400,7 +442,7 @@
 			</tr>
 			<tr>
 					<td><code>CALL02</code></td>
-					<td>No signature accepts this number of arguments.</td>
+					<td>No signature accepts this number of arguments, or an array has another number of elements.</td>
 			</tr>
 			<tr>
 					<td><code>CALL03</code></td>
@@ -416,7 +458,7 @@
 			</tr>
 			<tr>
 					<td><code>CALL06</code></td>
-					<td>Generic arguments could not be determined consistently.</td>
+					<td>The type arguments cannot be worked out from this call, or two inputs contradict each other.</td>
 			</tr>
 			<tr>
 					<td><code>NUM01</code></td>
@@ -450,6 +492,74 @@
 					<td><code>LOOP02</code></td>
 					<td>Loop-dependent choices do not converge on a consistent operation.</td>
 			</tr>
+			<tr>
+					<td><code>LOOP03</code></td>
+					<td>Only an array, a list, a map, a set, a text, a sequence or a value with exactly one <code>Indexed&lt;T&gt;</code> can stand after <code>of</code>. After <code>for await</code> it is an <code>AsyncSequence</code>.</td>
+			</tr>
+			<tr>
+					<td><code>RECORD01</code></td>
+					<td>The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</td>
+			</tr>
+			<tr>
+					<td><code>RECORD02</code></td>
+					<td>No member of the expected union fits the literal, or more than one does. If several fit, give a value its type, as in <code>{ n: int32(1) }</code>.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN01</code></td>
+					<td>The value has no such parts. Test a union first, use names for a record or a class and positions for an array or a list, and write as many names as there are values.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN02</code></td>
+					<td>This default is never used, no field is left for the rest, or the pattern of a module gives no name. Leave it out.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN03</code></td>
+					<td>This value cannot be taken apart, because its parts belong together or to something else.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN04</code></td>
+					<td><code>split</code> makes two parts that need names at once: <code>const [head, tail] = list.split(at);</code>. One name can be left out.</td>
+			</tr>
+			<tr>
+					<td><code>RESULT02</code></td>
+					<td>Some ways through the function give a value and others end without one. Write the result, or give a value on every way.</td>
+			</tr>
+			<tr>
+					<td><code>SHAPE01</code></td>
+					<td>The answer of this <code>has</code> is known: no member of the value has these fields, or every member has them.</td>
+			</tr>
+			<tr>
+					<td><code>SHAPE02</code></td>
+					<td><code>has</code> asks for the fields of a record type, as in <code>has&lt;{ age: int32 }&gt;(x)</code>. For another type use <code>is</code>.</td>
+			</tr>
+			<tr>
+					<td><code>RESULT01</code></td>
+					<td>The result of this function has to be written. The reason says why.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH01</code></td>
+					<td>A member of the union has no case. Add one for it, or <code>default</code>.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH02</code></td>
+					<td>Nothing can reach this case, because the cases before it take everything that it asks for, or the value never has this type.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH03</code></td>
+					<td><code>break</code> does not end a case. Each case ends by itself.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH04</code></td>
+					<td>A <code>switch</code> needs a variable or a field. Store the value in a <code>const</code> first.</td>
+			</tr>
+			<tr>
+					<td><code>MAP01</code></td>
+					<td>A key is a string, a boolean or an integer.</td>
+			</tr>
+			<tr>
+					<td><code>MAP02</code></td>
+					<td>Write <code>.key</code> or <code>.value</code> after the name of an entry.</td>
+			</tr>
 	</tbody>
 </table>
 <h2 id="compile-time">Compile time</h2>
@@ -472,7 +582,7 @@
 			</tr>
 			<tr>
 					<td><code>CONST03</code></td>
-					<td>This operation or result is unavailable during compile-time evaluation.</td>
+					<td>This cannot be worked out while the program is compiled, or the result cannot be a constant.</td>
 			</tr>
 			<tr>
 					<td><code>CONST04</code></td>
@@ -504,7 +614,7 @@
 			</tr>
 			<tr>
 					<td><code>FIELD04</code></td>
-					<td>This receiver has no such member.</td>
+					<td>There is no member with this name.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD05</code></td>
@@ -512,7 +622,7 @@
 			</tr>
 			<tr>
 					<td><code>FIELD06</code></td>
-					<td>The field does not allow this write.</td>
+					<td>The field cannot be changed here. The variable needs <code>let</code>, or the input <code>mut&lt;T&gt;</code>, and nothing on the way may be read-only.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL01</code></td>
@@ -520,7 +630,7 @@
 			</tr>
 			<tr>
 					<td><code>LOCAL02</code></td>
-					<td>This binding cannot be assigned here.</td>
+					<td>This name cannot be assigned. A variable that changes needs <code>let</code>.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL03</code></td>
@@ -540,7 +650,7 @@
 	<tbody>
 			<tr>
 					<td><code>ACCESS01</code></td>
-					<td>This operation needs a writable location.</td>
+					<td>This operation changes its value. The variable needs <code>let</code>, or the input <code>mut&lt;T&gt;</code>, and nothing on the way may be read-only.</td>
 			</tr>
 			<tr>
 					<td><code>ACCESS02</code></td>
@@ -548,7 +658,7 @@
 			</tr>
 			<tr>
 					<td><code>ACCESS03</code></td>
-					<td>Overlapping accesses require incompatible permissions.</td>
+					<td>Two parts of this statement use the same value, and one of them changes it or takes it away.</td>
 			</tr>
 			<tr>
 					<td><code>CAP01</code></td>
@@ -584,7 +694,7 @@
 			</tr>
 			<tr>
 					<td><code>ORIGIN01</code></td>
-					<td>The result needs a valid, unambiguous origin declaration.</td>
+					<td>It has to be clear from which input something borrowed comes.</td>
 			</tr>
 			<tr>
 					<td><code>ORIGIN02</code></td>
@@ -592,7 +702,7 @@
 			</tr>
 			<tr>
 					<td><code>LOAN01</code></td>
-					<td>The location does not grant the required loan or implicit copy.</td>
+					<td>This cannot be lent here, or the loan does not allow what is done with it.</td>
 			</tr>
 			<tr>
 					<td><code>LOAN02</code></td>
@@ -601,7 +711,7 @@
 	</tbody>
 </table>
 <h2 id="resources">Resources</h2>
-<p>See <a href="/handbook/cleanup/">cleanup</a>, <a href="/handbook/finish/">values that must be finished</a> and <a href="/handbook/locks/">locks</a>.</p>
+<p>See <a href="/handbook/cleanup/">cleanup</a>, <a href="/handbook/finish/">values that must be finished</a>, <a href="/handbook/locks/">locks</a> and <a href="/handbook/external/#values-without-a-known-type">values without a known type</a>.</p>
 <table>
 	<thead>
 			<tr>
@@ -613,6 +723,10 @@
 			<tr>
 					<td><code>RESOURCE01</code></td>
 					<td>Check the resource type, payload and construction arguments.</td>
+			</tr>
+			<tr>
+					<td><code>UNKNOWN01</code></td>
+					<td>Only a text, a truth value, a number, <code>null</code> or a handle of a library that is <code>Shareable</code> can become an <code>Unknown</code>. Test a value that can be <code>null</code> first.</td>
 			</tr>
 			<tr>
 					<td><code>LOCK01</code></td>
@@ -640,7 +754,7 @@
 			</tr>
 			<tr>
 					<td><code>FINISH02</code></td>
-					<td>Consume the required owner on every path, including failure and cancellation.</td>
+					<td>A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</td>
 			</tr>
 			<tr>
 					<td><code>FINISH03</code></td>
@@ -664,7 +778,7 @@
 			</tr>
 			<tr>
 					<td><code>SUSPEND01</code></td>
-					<td>Check the suspended function&rsquo;s result type and input ownership.</td>
+					<td>The result or an input does not fit a function that waits or yields.</td>
 			</tr>
 			<tr>
 					<td><code>SUSPEND02</code></td>
@@ -672,7 +786,7 @@
 			</tr>
 			<tr>
 					<td><code>SUSPEND03</code></td>
-					<td>A live loan or guard cannot cross this suspension point.</td>
+					<td>Something that is borrowed or locked here cannot stay so while the function waits.</td>
 			</tr>
 			<tr>
 					<td><code>SEND01</code></td>
@@ -692,11 +806,15 @@
 	<tbody>
 			<tr>
 					<td><code>EXTERNAL01</code></td>
-					<td>Match the external declaration with its supplied contract.</td>
+					<td>Nothing is stated about this function without a body.</td>
 			</tr>
 			<tr>
 					<td><code>EXTERNAL02</code></td>
-					<td>The external operation requires a stronger grant or longer lifetime.</td>
+					<td>What is stated about this function does not fit its type, or something that has to be stated is missing.</td>
+			</tr>
+			<tr>
+					<td><code>EXTERNAL03</code></td>
+					<td>The function takes only certain constants here, and this is none of them.</td>
 			</tr>
 			<tr>
 					<td><code>UNSAFE01</code></td>
@@ -715,7 +833,7 @@
 <p>Codes that start with <code>JS_</code> come from the JavaScript target. See <a href="/handbook/targets/">Targets</a>.</p>
 
 <p class="step">
-Previous: <a href="/handbook/library/">Standard modules</a><br>
+Previous: <a href="/handbook/library/">Names of the language</a><br>
 Next: <a href="/handbook/targets/">Targets</a><br>
 <a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/errors.md">Source of this page</a>
 </p>

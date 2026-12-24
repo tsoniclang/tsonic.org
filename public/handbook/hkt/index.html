@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -104,7 +110,27 @@
 <p><code>F extends typefn&lt;1&gt;</code> says that <code>F</code> takes one type and gives a type. <code>Twice&lt;Box, int32&gt;</code> is <code>Box&lt;Box&lt;int32&gt;&gt;</code>. TypeScript has no way to write this: there, <code>F&lt;T&gt;</code> is an error if <code>F</code> is a parameter.</p>
 <h2 id="a-use">A use</h2>
 <p>A record often exists in several forms: complete, or with some parts missing, or with a remark on each part. Without type functions these are separate classes that have to be kept alike. With one, the form is a parameter.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">done</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">complete</span><span class="p">(</span><span class="k">new</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Partly</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="kc">null</span><span class="p">)</span><span class="p">)</span><span class="p">.</span>secure<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Whole</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">T</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Partly</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">T</span> <span class="o">|</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="m">1</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> port<span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> port<span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> secure<span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">F</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">,</span> secure<span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>port<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">,</span> secure<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">F</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>port <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>port<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>secure <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>secure<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">complete</span><span class="p">(</span>given<span class="o">:</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Partly</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Whole</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">new</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Whole</span><span class="o">&gt;</span><span class="p">(</span>given<span class="p">.</span>port <span class="o">?</span><span class="o">?</span> <span class="m">80</span><span class="p">,</span> given<span class="p">.</span>secure <span class="o">?</span><span class="o">?</span> <span class="kc">true</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">complete</span><span class="p">(</span><span class="k">new</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Partly</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="kc">false</span><span class="p">)</span><span class="p">)</span><span class="p">.</span>port<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">done</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">complete</span><span class="p">(</span><span class="k">new</span> <span class="nc">Server</span><span class="o">&lt;</span><span class="nc">Partly</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="kc">null</span><span class="p">)</span><span class="p">)</span><span class="p">.</span>secure<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <p>If <code>Server</code> gets a new field, every form gets it, and <code>complete</code> no longer compiles until it handles the field.</p>
 <h2 id="which-types-fit">Which types fit</h2>
 <p>The number in <code>typefn&lt;N&gt;</code> is the number of type arguments. A generic class or alias with that many parameters fits.</p>

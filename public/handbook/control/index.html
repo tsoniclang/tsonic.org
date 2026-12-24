@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><b aria-current="page">Control flow</b></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -97,7 +103,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">else</span> <span class="k">return</span> <span class="m">2</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>a ? b : c</code> chooses between two values. Both must have the type that is expected, and only the chosen one is evaluated.</p>
-<p>There is no <code>switch</code>. A chain of <code>if</code> with a <code>return</code> in each branch does the same, and for a union the compiler knows at the end which case is left. See <a href="/handbook/unions/">Unions and narrowing</a>.</p>
+<p>A <code>switch</code> asks which member of a union a value is. It has no cases for numbers or texts: a chain of <code>if</code> does that. See <a href="/handbook/unions/">Unions and narrowing</a>.</p>
 <h2 id="while-and-for">while and for</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> sum <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -117,7 +123,31 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>break</code> leaves the loop and <code>continue</code> goes on with the next round. Both belong to the innermost loop; there are no labels.</p>
-<p>There is no <code>++</code>, no <code>do</code>, and no <code>for...of</code> yet.</p>
+<h2 id="forof">for&hellip;of</h2>
+<p><code>for (const item of source)</code> goes through the values of an <a href="/handbook/arrays/">array</a>, a <a href="/handbook/lists/">list</a>, a <a href="/handbook/maps/">map or a set</a>, a <a href="/handbook/text/">string</a>, a <a href="/handbook/sequences/">sequence</a> or a value of a class that implements <a href="/handbook/interfaces/#indexed"><code>Indexed</code></a>. <code>for await</code> goes through a <a href="/handbook/async/#values-that-arrive-one-after-another">sequence that waits</a>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">10</span><span class="p">,</span> <span class="m">20</span><span class="p">,</span> <span class="m">30</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> row<span class="p">)</span> sum <span class="o">+</span><span class="o">=</span> item<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The item is always <code>const</code> and has no written type. It is a borrow of the element, so nothing is copied. An array, a list, a map or a set cannot change until the loop has ended.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> row<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>item <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> row<span class="p">.</span><span class="nf">pop</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">if (item === 0) row.pop();
+                ^ LOAN02 This access conflicts with a loan that is still live.</pre>
+<p>The item can be a <a href="/handbook/variables/#several-names-from-one-value">pattern</a> that gives names to its parts.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> rows <span class="o">=</span> <span class="p">[</span><span class="p">{</span> x<span class="o">:</span> <span class="m">1</span><span class="p">,</span> y<span class="o">:</span> <span class="m">2</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">3</span><span class="p">,</span> y<span class="o">:</span> <span class="m">7</span> <span class="p">}</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> last <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="p">{</span> x<span class="p">,</span> y <span class="p">}</span> <span class="k">of</span> rows<span class="p">)</span> last <span class="o">=</span> x <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> y<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> last<span class="p">;</span>    <span class="c">// 37</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A loop with an index can change the list, and can contain an <code>await</code>.</p>
+<p>There is no <code>++</code>, no <code>do</code> and no <code>for...in</code>.</p>
 <h2 id="loops-and-the-compiler">Loops and the compiler</h2>
 <p>What the compiler knows at the start of a loop must be true in every round, not only in the first. In this example <code>item</code> is empty in the second round.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Item</span> <span class="p">{</span>

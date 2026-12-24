@@ -29,6 +29,7 @@
 <li><b aria-current="page">Variables</b></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -110,7 +116,7 @@
 </span></span><span class="line"><span class="cl">    last <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">last = null;
-       ^ BODY02 expected Int32 found Absence The return value does not match the declared result.</pre>
+       ^ BODY02 expected int32 found null The value does not have the type that this place asks for.</pre>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> last<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    last <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
@@ -157,7 +163,7 @@
 </span></span><span class="line"><span class="cl">    point<span class="p">.</span><span class="nf">shift</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">point.shift();
-^ ACCESS01 This operation needs a writable location.</pre>
+^ ACCESS01 This operation changes its value. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
 <p>The value of a <code>const</code> can still be <a href="/handbook/ownership/#taking">moved</a> to a new owner, because that ends the variable.</p>
 <h2 id="names-for-places">Names for places</h2>
 <p>A variable can also stand for a place that belongs to something else. Its type is <code>borrow&lt;T&gt;</code> for reading or <code>mut&lt;T&gt;</code> for changing.</p>
@@ -174,10 +180,56 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> point<span class="p">.</span>x<span class="p">;</span>           <span class="c">// 11</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>Here <code>x</code> is another name for the field <code>point.x</code>, not a copy. See <a href="/handbook/ownership/">Owning, reading and changing</a>.</p>
+<h2 id="several-names-from-one-value">Several names from one value</h2>
+<p>A pattern on the left gives names to the parts of a value. Braces take fields of a record or a class by their names. Brackets take elements of an array or a list by their positions.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Size</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    height<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    label<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span> <span class="k">this</span><span class="p">.</span>height <span class="o">=</span> height<span class="p">;</span> <span class="k">this</span><span class="p">.</span>label <span class="o">=</span> <span class="kc">null</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">{</span> width<span class="p">,</span> height<span class="o">:</span> rows<span class="p">,</span> label <span class="o">=</span> <span class="s">&quot;none&quot;</span> <span class="p">}</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Size</span><span class="p">(</span><span class="m">4</span><span class="p">,</span> <span class="m">7</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">[</span>first<span class="p">,</span> <span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others<span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">,</span> <span class="m">4</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>label <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;none&quot;</span> <span class="o">|</span><span class="o">|</span> others<span class="p">.</span>count <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span>first <span class="o">+</span> <span class="m">2</span><span class="p">)</span> <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> rows<span class="p">;</span>    <span class="c">// 37</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<ul>
+<li><code>height: rows</code> gives the field <code>height</code> the name <code>rows</code>. A pattern can stand there too: <code>{ size: { width } }</code>.</li>
+<li><code>= &quot;none&quot;</code> is the value if the field is <code>null</code>, or if a list has no element at this position. It is evaluated only then. If the part is always there, a default is an error.</li>
+<li><code>...others</code> is a new list with the remaining elements, or a record with the remaining public fields.</li>
+<li><code>const [n, name] = [1, &quot;one&quot;];</code> makes no array, so the values can have different types. All of them are evaluated before <code>n</code> has its value.</li>
+<li>An empty position in brackets leaves out one element. An array must have that position. A list that is too short fails as <code>values[2]</code> does.</li>
+</ul>
+<p>The parts of a place that belongs to something else stay there. Each name gets a copy if the type is copied implicitly, and otherwise a loan for reading. A new value is taken apart, and each name owns its part. To take a variable apart, move it: <code>const { name } = move(user);</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">User</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    age<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>name <span class="o">=</span> name<span class="p">;</span> <span class="k">this</span><span class="p">.</span>age <span class="o">=</span> age<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>user<span class="o">:</span> <span class="nc">User</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">{</span> name<span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others <span class="p">}</span> <span class="o">=</span> user<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">const { name, ...others } = user;
+              ^ PATTERN03 This value cannot be taken apart, because its parts belong together or to something else.</pre>
+<p>A union has to be narrowed first, and a class with <code>@drop</code>, <code>@finish</code> or <code>@reference</code> is never taken apart. Its fields can be read by a pattern while it stays in one piece.</p>
+<h3 id="values-for-variables-that-exist">Values for variables that exist</h3>
+<p>An assignment can have a pattern on the left too. A pattern with braces stands in parentheses, because a statement that begins with <code>{</code> is a block.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> a <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> b <span class="o">=</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span>a<span class="p">,</span> b<span class="p">]</span> <span class="o">=</span> <span class="p">[</span>b<span class="p">,</span> a<span class="p">]</span><span class="p">;</span>                      <span class="c">// 2 and 1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">(</span><span class="p">{</span> x<span class="o">:</span> row<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">,</span> y<span class="o">:</span> row<span class="p">[</span><span class="m">1</span><span class="p">]</span> <span class="p">}</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">3</span><span class="p">,</span> y<span class="o">:</span> <span class="m">4</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> a <span class="o">*</span> <span class="m">1000</span> <span class="o">+</span> b <span class="o">*</span> <span class="m">100</span> <span class="o">+</span> row<span class="p">[</span><span class="m">0</span><span class="p">]</span> <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> row<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>All parts are there before the first variable gets one. Then the places on the left are evaluated and written from left to right. A part that is not copied implicitly has to be moved: <code>[a, b] = [move(b), move(a)]</code>.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li><code>var</code> does not exist.</li>
-<li>One declaration declares one variable, without destructuring.</li>
+<li>One declaration declares one variable, or the parts of one value.</li>
 <li>Assignment is a statement. <code>a = b = 0</code> and <code>if (x = next())</code> are errors.</li>
 <li>A module has only constants. See <a href="/handbook/modules/">Modules and programs</a>.</li>
 </ul>

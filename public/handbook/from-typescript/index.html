@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -105,7 +111,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> count <span class="o">+</span> extra<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return count &#43; extra;
-               ^ BODY03 expected UInt32 found Int32 An operand has an incompatible type for this operation.</pre>
+               ^ BODY03 expected uint32 found int32 An operand has an incompatible type for this operation.</pre>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span>count<span class="o">:</span> <span class="kt">uint32</span><span class="p">,</span> extra<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> count <span class="o">+</span> <span class="kt">uint32</span><span class="p">(</span>extra<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
@@ -117,7 +123,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">if (count) return true;
-    ^ BODY03 expected Boolean found UInt32 An operand has an incompatible type for this operation.</pre>
+    ^ BODY03 expected boolean found uint32 An operand has an incompatible type for this operation.</pre>
 <p>Write the test you mean.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="k">any</span><span class="p">(</span>count<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> count <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -128,8 +134,8 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">size</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> value <span class="o">?</span><span class="o">?</span> <span class="m">4</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<h2 id="objects-come-from-classes">Objects come from classes</h2>
-<p>There are no object literals. Every object is made by a class, and two classes with the same fields are still two different types.</p>
+<h2 id="two-classes-are-two-types">Two classes are two types</h2>
+<p>An object literal such as <code>{ name: &quot;Mira&quot;, age: 55 }</code> works as you expect, and its type is <a href="/handbook/records/">its fields</a>. A class is different: two classes with the same fields are still two different types.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Metres</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">float64</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">float64</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>value <span class="o">=</span> value<span class="p">;</span> <span class="p">}</span>
@@ -146,8 +152,8 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">climb</span><span class="p">(</span><span class="k">new</span> <span class="nc">Feet</span><span class="p">(</span><span class="m">30.0</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">climb(new Feet(30.0));
-      ^ CALL03 expected Nominal found Nominal The argument does not match its parameter.</pre>
-<p>A class implements an interface only if it says so. Having the right methods is not enough.</p>
+      ^ CALL03 expected Metres found Feet The argument does not match its parameter.</pre>
+<p>A class implements an interface only if it says so. Having the right methods is not enough. To ask for fields instead of a type, use <a href="/handbook/records/#asking-for-fields"><code>has</code></a>.</p>
 <h2 id="assignment-does-not-share">Assignment does not share</h2>
 <p>In TypeScript, <code>b = a</code> gives you two names for one object. In Tsonic a class is a value. If the class allows it, assignment makes a copy. If not, you must say what you want.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="p">{</span>
@@ -160,7 +166,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> b <span class="o">=</span> a<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const b = a;
-          ^ BODY04 expected ImplicitlyCopyable found Nominal This use requires an implicit copy that the value does not support.</pre>
+          ^ BODY04 expected ImplicitlyCopyable found Settings This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
 <p><code>move(a)</code> hands the value to <code>b</code>, and <code>a</code> can no longer be used.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    volume<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -173,6 +179,30 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> b<span class="p">.</span>volume<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>See <a href="/handbook/ownership/">Owning, reading and changing</a>.</p>
+<h2 id="a-result-is-given-away-with-move">A result is given away with <code>move</code></h2>
+<p>A <code>return</code> is such a hand-over too. A list, a map or an object in a variable has to be moved out of it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">upTo</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">1</span><span class="p">;</span> i <span class="o">&lt;</span><span class="o">=</span> n<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> list<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return list;
+       ^ BODY04 expected ImplicitlyCopyable found int32[] This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
+<p>Write <code>return move(list);</code>. Numbers, booleans and strings are copied, and <code>return new Settings(3);</code> has nothing to move. The reason is in <a href="/handbook/ownership/#giving-a-result-back">Giving a result back</a>.</p>
+<h2 id="brackets-make-an-array">Brackets make an array</h2>
+<p><code>[1, 2]</code> is an array with a fixed size. It is a list only where the type asks for one, so a list that grows starts with its type: <code>let list: int32[] = [];</code>. See <a href="/handbook/lists/">Lists</a>.</p>
+<h2 id="a-call-cannot-change-what-its-inputs-read">A call cannot change what its inputs read</h2>
+<p>In <code>list.remove(list.count - 1)</code> the call has the list for changing before the input is worked out. So the input cannot read it. The compiler refuses this with <code>ACCESS03</code>. Read the value first.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">drop</span><span class="p">(</span>list<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> last <span class="o">=</span> list<span class="p">.</span>count <span class="o">-</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> list<span class="p">.</span><span class="nf">remove</span><span class="p">(</span>last<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">drop</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>See <a href="/handbook/ownership/#one-change-at-a-time">One change at a time</a>.</p>
 <h2 id="parameters-are-read-only">Parameters are read-only</h2>
 <p>A function cannot change its argument unless the parameter type is <code>mut&lt;T&gt;</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="p">{</span>
@@ -184,7 +214,7 @@
 </span></span><span class="line"><span class="cl">    settings<span class="p">.</span>volume <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">settings.volume = 0;
-^ FIELD06 The field does not allow this write.</pre>
+^ FIELD06 The field cannot be changed here. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
 <p>The same is true of <code>this</code>. A method that changes its object declares it.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    volume<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -198,10 +228,40 @@
 </span></span><span class="line"><span class="cl">    settings<span class="p">.</span><span class="nf">mute</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> settings<span class="p">.</span>volume<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="several-names-from-one-value">Several names from one value</h2>
+<p>Destructuring works for declarations, inputs, loops and assignments. A part that cannot be copied is lent, and not shared.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">area</span><span class="p">(</span><span class="p">{</span> width<span class="p">,</span> height <span class="p">}</span><span class="o">:</span> <span class="p">{</span> width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> width <span class="o">*</span> height<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">[</span>first<span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others<span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">area</span><span class="p">(</span><span class="p">{</span> width<span class="o">:</span> <span class="m">10</span><span class="p">,</span> height<span class="o">:</span> <span class="m">4</span> <span class="p">}</span><span class="p">)</span> <span class="o">+</span> first <span class="o">+</span> <span class="kt">int32</span><span class="p">(</span>others<span class="p">.</span>count<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>See <a href="/handbook/variables/#several-names-from-one-value">Several names from one value</a>.</p>
+<h2 id="the-type-of-a-result-can-be-left-out">The type of a result can be left out</h2>
+<p>A function that is not exported gets the type of its result from its body, as in TypeScript. An exported function has to write it. See <a href="/handbook/functions/#the-type-of-the-result">The type of the result</a>.</p>
 <h2 id="is-replaces-typeof-and-instanceof"><code>is</code> replaces <code>typeof</code> and <code>instanceof</code></h2>
 <p><code>is&lt;T&gt;(value)</code> tests which member of a union you have. It works for every type, including two kinds of number, and it narrows the value the way <code>typeof</code> does.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">percent</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<p>There are no <code>as</code> casts and there is no <code>!</code> operator.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>reading<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span>reading<span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="kt">float64</span><span class="p">(</span>reading<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> reading <span class="o">*</span> <span class="m">100.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">percent</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p>A <code>switch</code> goes over the members of a union. The compiler refuses it if a member is missing.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kind</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">switch</span> <span class="p">(</span>value<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="k">is</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">:</span>  <span class="k">return</span> <span class="s">&quot;a number&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="k">is</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="o">:</span> <span class="k">return</span> <span class="s">&quot;a text&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="kc">null</span><span class="o">:</span>       <span class="k">return</span> <span class="s">&quot;nothing&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">kind</span><span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span> <span class="o">?</span> <span class="m">5</span> <span class="o">:</span> <span class="kc">null</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>See <a href="/handbook/unions/#all-cases">Unions and narrowing</a>. There are no <code>as</code> casts and there is no <code>!</code> operator.</p>
 <h2 id="importing-a-module-runs-nothing">Importing a module runs nothing</h2>
 <p>A module contains declarations and constants. It has no statements of its own, so the order of imports cannot matter. A program starts at an exported function called <code>main</code>.</p>
 <h2 id="what-is-missing">What is missing</h2>
@@ -227,12 +287,16 @@
 					<td><code>let</code> and <code>const</code></td>
 			</tr>
 			<tr>
+					<td><code>a?.b</code></td>
+					<td>Compare <code>a</code> with <code>null</code> first</td>
+			</tr>
+			<tr>
 					<td><code>==</code>, <code>!=</code></td>
 					<td><code>===</code> and <code>!==</code></td>
 			</tr>
 			<tr>
-					<td>Object literals, spread, destructuring</td>
-					<td>Classes with constructors</td>
+					<td>Spread, as in <code>[...a]</code> and <code>{ ...a }</code></td>
+					<td>Name the parts one by one</td>
 			</tr>
 			<tr>
 					<td>Class inheritance (<code>extends</code>)</td>
@@ -243,6 +307,10 @@
 					<td>Overloads</td>
 			</tr>
 			<tr>
+					<td><code>{ [name: string]: T }</code></td>
+					<td><code>Map&lt;string, T&gt;</code></td>
+			</tr>
+			<tr>
 					<td>Getters and setters</td>
 					<td>Methods</td>
 			</tr>
@@ -251,19 +319,16 @@
 					<td>Generics, overloads and <code>comptime</code></td>
 			</tr>
 			<tr>
-					<td><code>for...of</code>, <code>for...in</code>, <code>do</code>, <code>switch</code></td>
-					<td><code>for</code>, <code>while</code> and <code>if</code></td>
+					<td><code>for...in</code>, <code>do</code>, <code>switch</code> over numbers and texts</td>
+					<td><code>for</code>, <code>for...of</code>, <code>while</code> and <code>if</code></td>
 			</tr>
 			<tr>
 					<td>Default exports, dynamic <code>import()</code></td>
 					<td>Named exports</td>
 			</tr>
-			<tr>
-					<td>Regular expression literals, template strings</td>
-					<td>No replacement yet</td>
-			</tr>
 	</tbody>
 </table>
+<p><a href="/handbook/restrictions/">Everything Tsonic leaves out</a> has the complete list.</p>
 
 <p class="step">
 

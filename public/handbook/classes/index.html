@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -108,6 +114,17 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> shape <span class="o">=</span> <span class="k">new</span> <span class="nc">Rectangle</span><span class="p">(</span><span class="m">3</span><span class="p">,</span> <span class="m">4</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> shape<span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A pattern takes public fields out of an object by their names. See <a href="/handbook/variables/#several-names-from-one-value">Several names from one value</a>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Rectangle</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> height<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span> <span class="k">this</span><span class="p">.</span>height <span class="o">=</span> height<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">{</span> width<span class="p">,</span> height<span class="o">:</span> rows <span class="p">}</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Rectangle</span><span class="p">(</span><span class="m">3</span><span class="p">,</span> <span class="m">4</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> width <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> rows<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="the-constructor-sets-every-field">The constructor sets every field</h2>
 <p>Each path through the constructor must give every field a value.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Rectangle</span> <span class="p">{</span>
@@ -118,8 +135,8 @@
 </span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">constructor(width: int32) {
-                          ^ FIELD01 Initialize every field on each successful constructor path.</pre>
+<pre class="said">}
+^ FIELD01 Initialize every field on each successful constructor path.</pre>
 <p>Until all fields are set, the object is not complete. The constructor can read the fields that are set, and cannot call a method or pass <code>this</code> to anything.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Rectangle</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -134,10 +151,10 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Rectangle</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">.</span>height<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<pre class="said">constructor(side: int32) {
-                         ^ FIELD01 Initialize every field on each successful constructor path.
-this.height = this.area();
-              ^ FIELD03 The receiver is unavailable or would escape before initialization.</pre>
+<pre class="said">this.height = this.area();
+              ^ FIELD03 The receiver is unavailable or would escape before initialization.
+}
+^ FIELD01 Initialize every field on each successful constructor path.</pre>
 <p>A class without fields does not need a constructor.</p>
 <p>A constructor stores a parameter that is not a simple value by taking it with <code>owned&lt;T&gt;</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Engine</span> <span class="p">{</span>
@@ -173,7 +190,7 @@ this.height = this.area();
 <p><code>this</code> is not an argument of the call. The calls look as usual.</p>
 <p>A method always belongs to an object. <code>const f = counter.value</code> is an error; write <code>() =&gt; counter.value()</code>.</p>
 <h2 id="access">Access</h2>
-<p>Members are public. <code>private</code> limits a member to the class, including other objects of the same class. <code>readonly</code> allows a field to be set only in the constructor.</p>
+<p>Members are public. <code>private</code> limits a member to the class, including other objects of the same class. <code>readonly</code> allows a field to be set only in the constructor. What is in the field cannot be changed later either: a method can read a <code>readonly</code> list or map, and cannot add to it. Leave <code>readonly</code> out for such a field.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>x <span class="o">=</span> x<span class="p">;</span> <span class="p">}</span>
@@ -185,7 +202,7 @@ this.height = this.area();
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> point<span class="p">.</span>x<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">point.x = 2;
-^ FIELD06 The field does not allow this write.</pre>
+^ FIELD06 The field cannot be changed here. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
 <p>A <code>private constructor</code> means that only the static functions of the class can make objects. This is a way to guarantee that every object is valid.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Percent</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> value<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -223,7 +240,7 @@ this.height = this.area();
 
 <p class="step">
 Previous: <a href="/handbook/control/">Control flow</a><br>
-Next: <a href="/handbook/unions/">Unions and narrowing</a><br>
+Next: <a href="/handbook/records/">Objects without a class</a><br>
 <a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/classes.md">Source of this page</a>
 </p>
 </main>

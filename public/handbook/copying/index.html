@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><a href="/handbook/absence/">null and undefined</a></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -166,7 +172,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> b <span class="o">=</span> a<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const b = a;
-          ^ BODY04 expected ImplicitlyCopyable found Nominal This use requires an implicit copy that the value does not support.</pre>
+          ^ BODY04 expected ImplicitlyCopyable found Buffer This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
 <p>A class with a method for <a href="/handbook/cleanup/">cleanup</a>, or one that <a href="/handbook/finish/">must be finished</a>, cannot be <code>Copyable</code>. Two copies would be cleaned up twice.</p>
 <h2 id="reading-needs-no-copy">Reading needs no copy</h2>
 <p>A parameter of type <code>T</code> reads the caller&rsquo;s value. So calls do not copy, even for large values.</p>
@@ -184,7 +190,15 @@
 <p>A copy happens where a new owner is needed: in an assignment, in a field, for an <code>owned&lt;T&gt;</code> parameter, and for the result of a function.</p>
 <h2 id="identity">Identity</h2>
 <p>Values have no identity: two points with the same fields cannot be told apart. <code>@reference</code> marks a class whose objects are individuals.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">const</span> c <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">return</span> <span class="nf">same</span><span class="p">(</span>c<span class="p">,</span> c<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="nd">@reference</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Camera</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    online<span class="o">:</span> <span class="kt">boolean</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>online <span class="o">=</span> <span class="kc">false</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">same</span><span class="p">(</span>a<span class="o">:</span> <span class="nc">Camera</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">Camera</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> a <span class="o">=</span><span class="o">=</span><span class="o">=</span> b<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">const</span> c <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">return</span> <span class="nf">same</span><span class="p">(</span>c<span class="p">,</span> c<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">second</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">const</span> c <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">const</span> d <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">return</span> <span class="nf">same</span><span class="p">(</span>c<span class="p">,</span> d<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <ul>
 <li><code>===</code> asks whether two such objects are the same one.</li>
@@ -195,7 +209,7 @@
 <ul>
 <li>A class says <code>implements Copyable</code> itself. Having copyable fields is not enough.</li>
 <li>Mutable <a href="/handbook/views/">borrows</a> cannot be copied, so a class that holds one is not copyable.</li>
-<li>A <code>FixedArray</code> cannot be copied. Neither can a class that has one as a field. Move it, or copy the elements one by one.</li>
+<li>An array cannot be copied. Neither can a class that has one as a field. Move it, or copy the elements one by one.</li>
 <li><code>===</code> does not work on objects without <code>@reference</code>.</li>
 </ul>
 

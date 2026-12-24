@@ -29,6 +29,7 @@
 <li><a href="/handbook/variables/">Variables</a></li>
 <li><a href="/handbook/numbers/">Numbers</a></li>
 <li><a href="/handbook/text/">Strings and booleans</a></li>
+<li><a href="/handbook/regular-expressions/">Regular expressions</a></li>
 <li><b aria-current="page">null and undefined</b></li>
 <li><a href="/handbook/functions/">Functions</a></li>
 <li><a href="/handbook/control/">Control flow</a></li>
@@ -36,6 +37,7 @@
 </ul>
 <p>Types</p>
 <ul>
+<li><a href="/handbook/records/">Objects without a class</a></li>
 <li><a href="/handbook/unions/">Unions and narrowing</a></li>
 <li><a href="/handbook/patterns/">Type patterns</a></li>
 <li><a href="/handbook/interfaces/">Interfaces</a></li>
@@ -49,6 +51,9 @@
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/lists/">Lists</a></li>
+<li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/maps/">Maps and sets</a></li>
 </ul>
 <p>Ownership</p>
 <ul>
@@ -76,13 +81,14 @@
 </ul>
 <p>Outside code</p>
 <ul>
+<li><a href="/handbook/packages/">Packages from npm</a></li>
 <li><a href="/handbook/external/">External functions and unsafe</a></li>
 <li><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 <p>Reference</p>
 <ul>
 <li><a href="/handbook/types/">List of types</a></li>
-<li><a href="/handbook/library/">Standard modules</a></li>
+<li><a href="/handbook/library/">Names of the language</a></li>
 <li><a href="/handbook/errors/">Compiler errors</a></li>
 <li><a href="/handbook/targets/">Targets</a></li>
 </ul>
@@ -100,7 +106,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">/</span> <span class="m">2</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">if (n % 2 !== 0) return null;
-                        ^ BODY02 expected Int32 found Absence The return value does not match the declared result.</pre>
+                        ^ BODY02 expected int32 found null The value does not have the type that this place asks for.</pre>
 <h2 id="testing">Testing</h2>
 <p>Compare with <code>null</code>. After the test the compiler knows which case you are in.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">next</span><span class="p">(</span>last<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
@@ -112,7 +118,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> last <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return last &#43; 1;
-       ^ BODY03 expected Numeric found Union An operand has an incompatible type for this operation.</pre>
+       ^ BODY03 expected Numeric found int32 | null An operand has an incompatible type for this operation. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre>
 <p>There is no <code>!</code> to skip the test and no optional chaining with <code>?.</code>.</p>
 <h2 id="fallback">Fallback</h2>
 <p><code>a ?? b</code> is <code>a</code>, or <code>b</code> if <code>a</code> is missing. <code>b</code> is only evaluated if it is needed.</p>
@@ -121,9 +127,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>0</code>, <code>false</code> and <code>&quot;&quot;</code> are values, so they are kept.</p>
 <p>The right side can also be a call of a function that never comes back.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Error</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;tsonic/resources&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">fail</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">never</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>text<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">fail</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">never</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>text<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">volume</span><span class="p">(</span>chosen<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> chosen <span class="o">?</span><span class="o">?</span> <span class="nf">fail</span><span class="p">(</span><span class="s">&quot;no volume was chosen&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -157,7 +161,9 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> slot<span class="p">.</span>value <span class="o">+</span> <span class="m">1</span><span class="p">;</span>    <span class="c">// clear may have removed it</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return slot.value &#43; 1;    // clear may have removed it
-       ^ BODY03 expected Numeric found Union An operand has an incompatible type for this operation.</pre>
+       ^ BODY03 expected Numeric found int32 | null An operand has an incompatible type for this operation. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre>
+<h2 id="lent-values-are-never-missing">Lent values are never missing</h2>
+<p><code>borrow&lt;T&gt;</code> and <code>mut&lt;T&gt;</code> cannot be part of a union, so a function cannot lend something or <code>null</code>. See <a href="/handbook/places/#a-place-that-may-be-missing">A place that may be missing</a>.</p>
 <h2 id="missing-is-not-the-same-as-empty-or-moved">Missing is not the same as empty or moved</h2>
 <ul>
 <li>A variable without a value yet is not <code>null</code>. Reading it is an error.</li>
@@ -166,7 +172,7 @@
 </ul>
 
 <p class="step">
-Previous: <a href="/handbook/text/">Strings and booleans</a><br>
+Previous: <a href="/handbook/regular-expressions/">Regular expressions</a><br>
 Next: <a href="/handbook/functions/">Functions</a><br>
 <a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/absence.md">Source of this page</a>
 </p>
