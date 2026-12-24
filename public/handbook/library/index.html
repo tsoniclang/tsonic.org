@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -123,6 +125,10 @@
 					<td><a href="/handbook/copying/">Copies</a> a value</td>
 			</tr>
 			<tr>
+					<td><code>replace(x, value)</code></td>
+					<td>Puts a value into a place and <a href="/handbook/ownership/#putting-a-new-value-in-its-place">gives back the old one</a></td>
+			</tr>
+			<tr>
 					<td><code>is&lt;P&gt;(x)</code></td>
 					<td><a href="/handbook/unions/">Tests</a> which member of a union a value is</td>
 			</tr>
@@ -137,6 +143,14 @@
 			<tr>
 					<td><code>comptime(x)</code></td>
 					<td>Evaluates <a href="/handbook/comptime/">in the compiler</a>. Also a bound.</td>
+			</tr>
+			<tr>
+					<td><code>ast&lt;T&gt;()</code>, <code>ast&lt;F&gt;</code></td>
+					<td><a href="/handbook/ast/">The structure of a type</a>, and <a href="/handbook/ast/#expressions">of an expression</a>, for code that runs in the compiler. The page has the classes.</td>
+			</tr>
+			<tr>
+					<td><code>code&lt;F&gt;({ text, types })</code></td>
+					<td>Makes a <a href="/handbook/code/">function from a text</a></td>
 			</tr>
 			<tr>
 					<td><code>unsafe(() =&gt; f(x))</code></td>
@@ -179,11 +193,15 @@
 	<tbody>
 			<tr>
 					<td><a href="/handbook/arrays/"><code>T[N]</code></a></td>
-					<td><code>[a, b]</code> with <code>N</code> values, or <code>new T[N]()</code>; <code>a[i]</code></td>
+					<td><code>[a, b]</code> with <code>N</code> values, or <code>new T[N]()</code>; <code>a[i]</code>, <code>.exchange(i, j)</code></td>
 			</tr>
 			<tr>
 					<td><a href="/handbook/lists/"><code>T[]</code></a></td>
-					<td><code>[a, b]</code>, <code>[]</code>; <code>a[i]</code>, <code>.count</code>, <code>.add(value)</code>, <code>.pop()</code>, <code>.remove(i)</code>, <code>.clear()</code>, <code>.reserve(n)</code>, <code>.resize(n, value)</code></td>
+					<td><code>[a, b]</code>, <code>[]</code>; <code>a[i]</code>, <code>.count</code>, <code>.add(value)</code>, <code>.pop()</code>, <code>.remove(i)</code>, <code>.exchange(i, j)</code>, <code>.clear()</code>, <code>.reserve(n)</code>, <code>.resize(n, value)</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/slices/"><code>Slice&lt;T&gt;</code></a></td>
+					<td><code>a.slice(start)</code>, <code>a.slice(start, end)</code> and <code>a.split(at)</code> of an array, a list or a slice; <code>part[i]</code>, <code>.count</code>, <code>.exchange(i, j)</code></td>
 			</tr>
 			<tr>
 					<td><a href="/handbook/arrays/"><code>Index&lt;N&gt;</code></a></td>

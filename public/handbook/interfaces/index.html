@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -136,7 +138,7 @@
 <p>Use the type when classes are mixed, and the bound otherwise. The bound also lets a function return the same class that it was given.</p>
 <p>An interface type is never chosen for you. <code>const s = new Square(3)</code> is a <code>Square</code>. Write <code>const s: Shape = new Square(3)</code> to forget the class.</p>
 <h2 id="a-function-that-makes-one">A function that makes one</h2>
-<p>A value of an interface type can hold a borrow, because some class that implements the interface could. So the result of a function depends on the inputs that are lent to it. With one such input the compiler fills this in, and the input counts as in use for as long as the result is. With several it asks for <a href="/handbook/origins/"><code>origins&lt;Shape, …&gt;</code></a>.</p>
+<p>A value of an interface type can hold a borrow, because some class that implements the interface could. So the result of a function depends on the inputs that are lent to it. With one such input the compiler fills this in, and the input counts as in use for as long as the result is. With several it asks for <a href="/handbook/origins/"><code>origins&lt;Shape, …&gt;</code></a>, and a string, a number or a boolean does not count beside another one.</p>
 <p>If the result has nothing to do with the inputs, take them as <code>owned</code>. Strings are copied for it, and nobody has to write more at the call.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">make</span><span class="p">(</span>kind<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">,</span> size<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Shape</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>kind <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;square&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Square</span><span class="p">(</span>size<span class="p">)</span><span class="p">;</span>

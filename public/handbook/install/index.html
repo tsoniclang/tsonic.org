@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -95,7 +97,7 @@
 </nav>
 <main>
 <h1 id="installing-and-running">Installing and running</h1>
-<p>The compiler for JavaScript is an npm package. It needs Node 22.18, 24.24 or 26.13, or a later release of one of these versions.</p>
+<p>The compiler for JavaScript is an npm package. It needs Node 22 from 22.18 on, Node 24 from 24.24 on, or Node 26.13.1 or later.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript
 </span></span></code></pre></div>
 <p>The command is <code>tsonic-js</code>. It works on the package in the current folder.</p>
@@ -109,7 +111,11 @@
 	<tbody>
 			<tr>
 					<td><code>tsonic-js new</code></td>
-					<td>Makes a package, or adds the files for JavaScript to one. It never changes a file.</td>
+					<td>Makes a program, or adds the files for JavaScript to a package. It never changes a file.</td>
+			</tr>
+			<tr>
+					<td><code>tsonic-js new --library NAME</code></td>
+					<td>Makes <a href="#a-library">a library</a></td>
 			</tr>
 			<tr>
 					<td><code>tsonic-js check</code></td>
@@ -137,6 +143,7 @@
 </span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
 </span></span></code></pre></div>
 <p>The compiler begins with the file in <code>main</code> and reads every file that this one imports. No list of files is needed.</p>
+<p>Some libraries, such as <code>@tsonic/globals-js</code>, contain functions in JavaScript. The output imports these from <code>node_modules</code>, so the packages in <code>dependencies</code> have to be installed where the program runs.</p>
 <p>The language itself has no way to print or to read a file. These operations come from <a href="/handbook/packages/">libraries</a> such as <code>node:fs</code>, or from <a href="/handbook/external/">external functions</a>.</p>
 <h2 id="functions-for-javascript">Functions for JavaScript</h2>
 <p>A package without <code>main</code> can give functions to code in JavaScript. Save this as <code>src/lib.ts</code>:</p>
@@ -159,6 +166,19 @@
 </span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>library<span class="p">[</span>name<span class="p">]</span><span class="p">(</span><span class="m">40</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>   <span class="c">// 42</span>
 </span></span></code></pre></div>
 <p><a href="/handbook/embedding/">Calling Tsonic from JavaScript</a> says how each kind of value is passed.</p>
+<h2 id="a-library">A library</h2>
+<p>A library is a package for other programs in Tsonic. It is installed with its sources, so it is checked and not built.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js new <span class="o">-</span><span class="o">-</span>library acme
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> pkg <span class="k">set</span> name<span class="o">=</span>acme version<span class="o">=</span><span class="m">0.1.0</span>
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
+</span></span></code></pre></div>
+<p><code>new</code> writes the name into <code>tsonic.json</code> and makes <code>src/index.ts</code>. npm needs a name and a version in <code>package.json</code> too, and cannot install the library without them. Libraries that this one uses belong in its <code>dependencies</code>.</p>
+<p>A program installs it like any other package, from npm or from a folder:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="p">.</span><span class="p">.</span><span class="o">/</span>acme
+</span></span></code></pre></div>
+<p>The module <code>src/index.ts</code> is imported as <code>acme</code>, and <code>src/net/http.ts</code> as <code>acme/net/http</code>. For these names the <code>name</code> in <code>tsonic.json</code> counts, not the one in <code>package.json</code>.</p>
+<p>The archive of a library needs only its sources and <code>tsonic.json</code>. With <code>&quot;files&quot;: [&quot;src&quot;, &quot;tsonic.json&quot;]</code> in <code>package.json</code>, <code>npm pack</code> and <code>npm publish</code> take nothing else.</p>
 <h2 id="settings">Settings</h2>
 <p>All settings are in <code>tsonic.json</code>. The same package gives the same output for everybody.</p>
 <table>
@@ -194,6 +214,10 @@
 					<td>Modules of libraries whose names need no import</td>
 			</tr>
 			<tr>
+					<td><code>internal</code></td>
+					<td>Modules that <a href="/handbook/modules/#modules-that-only-the-package-can-import">only this package can import</a></td>
+			</tr>
+			<tr>
 					<td><code>files</code></td>
 					<td>Where the <a href="/handbook/targets/#a-file-for-one-target">file for one target</a> is. The default is <code>{path}.{target}</code>, and <code>{target}/{path}</code> puts these files into a folder of their own.</td>
 			</tr>
@@ -213,7 +237,7 @@
 	<tbody>
 			<tr>
 					<td><code>exports</code></td>
-					<td>The functions for JavaScript, for each file</td>
+					<td>The functions for JavaScript, for each file. The path is that of the <a href="/handbook/targets/#a-file-for-one-target">file for all targets</a>.</td>
 			</tr>
 			<tr>
 					<td><code>worker</code></td>

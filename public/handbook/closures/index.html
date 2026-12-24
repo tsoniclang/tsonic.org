@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -172,7 +174,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> greet <span class="o">=</span> <span class="nf">greeter</span><span class="p">(</span><span class="s">&quot;Hello&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">greet</span><span class="p">(</span><span class="s">&quot;Mira&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>With several parameters, write <code>origins&lt;() =&gt; int32, a | b&gt;</code>. See <a href="/handbook/origins/">Origins</a>.</p>
+<p>If it can depend on several parameters, write <code>origins&lt;() =&gt; int32, a | b&gt;</code>. See <a href="/handbook/origins/">Origins</a>.</p>
 <h2 id="calling-again">Calling again</h2>
 <p>A function value can be called any number of times. So it cannot give away what it holds. The error is at the function value, because a second call would find nothing there.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Letter</span> <span class="p">{</span>
@@ -188,9 +190,29 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const post = move((): void =&gt; { send(move(letter)); });
              ^ ARROW02 The captured value cannot be used with this closure lifetime or access.</pre>
+<h2 id="storing-a-function">Storing a function</h2>
+<p>A method can store a function that it is given. The function then lives as long as the object, so it cannot hold a borrow. The caller gives one that owns what it needs, or that needs nothing. The same is true of a value with an interface as its type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Events</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> all<span class="o">:</span> <span class="p">(</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="p">)</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>all <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">on</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="k">this</span><span class="o">&gt;</span><span class="p">,</span> listener<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>all<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>listener<span class="p">)</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>all<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> amount<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> events <span class="o">=</span> <span class="k">new</span> <span class="nc">Events</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    events<span class="p">.</span><span class="nf">on</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span><span class="o">&gt;</span> amount<span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// the function has its own copy of `amount`</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> events<span class="p">.</span><span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>amount<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> events <span class="o">=</span> <span class="k">new</span> <span class="nc">Events</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    events<span class="p">.</span><span class="nf">on</span><span class="p">(</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> amount<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">events.on(() =&gt; amount);
+          ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li>A method cannot store a function that it is given, because the function can hold a borrow. The compiler reports <code>ORIGIN02</code>. A class that stores listeners has the class of a listener as a type parameter instead: <code>class Emitter&lt;L extends Listener &amp; Copyable&gt;</code>. The same is true of a value with an interface as its type.</li>
 <li>There are no closures that can be called only once.</li>
 <li><code>===</code> does not compare functions.</li>
 <li>A value that <a href="/handbook/finish/">must be finished</a> cannot be held by a closure, because the closure could be dropped.</li>

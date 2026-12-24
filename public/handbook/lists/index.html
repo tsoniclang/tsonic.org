@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><b aria-current="page">Lists</b></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -152,6 +154,10 @@
 					<td>takes the value at <code>i</code> out. The values after it move up.</td>
 			</tr>
 			<tr>
+					<td><code>a.exchange(i, j)</code></td>
+					<td>lets the values at <code>i</code> and <code>j</code> change places. Both positions are checked first.</td>
+			</tr>
+			<tr>
 					<td><code>a.clear()</code></td>
 					<td>releases all values and keeps the memory</td>
 			</tr>
@@ -214,12 +220,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">read(first);
      ^ LOAN02 This access conflicts with a loan that is still live.</pre>
-<p>The list is lent before the inputs are read, as for <a href="/handbook/ownership/#inside-one-statement">every method</a>. Read what comes from the list first: <code>const count = row.count; row.add(count);</code>.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    row<span class="p">.</span><span class="nf">add</span><span class="p">(</span>row<span class="p">.</span>count<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">row.add(row.count);
-        ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away. Get this value in a statement before, and put it into a const.</pre>
+<p>An input can read the list that the method changes, and cannot change it, as for <a href="/handbook/ownership/#inside-one-statement">every method</a>: <code>list.remove(list.count - 1)</code> is fine, and <code>list.add(list.pop() ?? 0)</code> is not.</p>
 <h2 id="release">Release</h2>
 <p>The values of a list are released with it, the last one first. <code>clear</code> and a smaller <code>resize</code> use the same order. A value that is replaced by <code>a[i] = value</code> is released at that moment.</p>
 <p>Values that must be <a href="/handbook/finish/">finished</a> cannot be in a list.</p>

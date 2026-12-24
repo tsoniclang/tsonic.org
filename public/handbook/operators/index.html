@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -147,8 +149,8 @@
 			</tr>
 	</tbody>
 </table>
-<p><code>a += b</code> is <code>a = a + b</code>, but the place <code>a</code> is worked out only once, before <code>b</code>. It is in use for changing from then on, so <code>b</code> cannot read it: <code>x += x</code>, <code>row[0] += row[1]</code> and <code>p.x += p.sum()</code> are refused with <code>ACCESS03</code>. Write <code>x = x + x</code>, or put the right side into a <code>const</code> first. The same goes for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code> and <code>&gt;&gt;=</code>.</p>
-<p><a href="/handbook/numbers/">Numbers</a> describes overflow and division.</p>
+<p><code>a += b</code> is <code>a = a + b</code>, but the place <code>a</code> is worked out only once, before <code>b</code>. From then on <code>b</code> can read it, but not change it: <code>x += x</code>, <code>row[0] += row[1]</code> and <code>p.x += p.sum()</code> are fine, and <code>n += list.pop() ?? 0</code> is too, but <code>x += change(x)</code> is refused with <code>ACCESS03</code>. Put the right side into a <code>const</code> first. The same goes for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code> and <code>&gt;&gt;=</code>.</p>
+<p><a href="/handbook/numbers/">Numbers</a> describes overflow and division. The operators for numbers also work on two values of a type parameter if its bound names <a href="/handbook/generics/#numbers-of-several-types">numeric types that all have the operator</a>.</p>
 <h2 id="your-own">Your own</h2>
 <p>A class can define <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>%</code>. The operator is a static function with a special name.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Vector</span> <span class="k">implements</span> <span class="nc">ImplicitlyCopyable</span> <span class="p">{</span>

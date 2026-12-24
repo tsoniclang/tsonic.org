@@ -27,6 +27,7 @@ node ../tsumo/out/js/start.mjs server
 | `static/` | style, search and icon |
 | `tsumo.docs.json` | the folders with documents |
 | `public/` | the result, committed |
+| `handbook.commit` | the commit of `tsonic` with the handbook that is in `public/` |
 
 ## Samples
 
@@ -39,4 +40,7 @@ A template removes the lines above `// ---` from a sample.
 
 ## Deployment
 
-Netlify publishes the committed `public/` folder and builds nothing.
+Netlify publishes the committed `public/` folder and builds nothing. After a
+change of the handbook the site has to be built again. `npm test` builds it
+into an empty folder, compares every file with `public/`, and names both
+commits if the committed site has an older handbook.

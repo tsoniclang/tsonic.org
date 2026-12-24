@@ -50,6 +50,8 @@
 <ul>
 <li><a href="/handbook/comptime/">Running code in the compiler</a></li>
 <li><a href="/handbook/static/">Values as type parameters</a></li>
+<li><a href="/handbook/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/code/">Functions from a text</a></li>
 <li><a href="/handbook/arrays/">Fixed arrays and checked indexes</a></li>
 <li><a href="/handbook/lists/">Lists</a></li>
 <li><a href="/handbook/slices/">Parts of arrays and lists</a></li>
@@ -130,7 +132,7 @@
 			</tr>
 			<tr>
 					<td><code>m.get(k)</code></td>
-					<td>a copy of the value, or <code>null</code></td>
+					<td>the value, or <code>null</code>. A value that is <a href="/handbook/copying/">copied without <code>copy</code></a> is a copy, and another one is lent for reading.</td>
 			</tr>
 			<tr>
 					<td><code>m.set(k, value)</code></td>
@@ -156,10 +158,21 @@
 </table>
 <p><code>m[k] = value</code> changes a value that is there. Only <code>set</code> and <code>replace</code> add an entry.</p>
 <p>A set has <code>count</code>, <code>has</code>, <code>clear</code> and <code>reserve</code> too. <code>s.add(k)</code> gives <code>true</code> if the key is new, and <code>s.remove(k)</code> gives <code>true</code> if it was there.</p>
-<p><code>get</code> is only there for values that are copied without <code>copy</code>. <code>get</code>, <code>replace</code> and <code>remove</code> are not there for values that can be <code>null</code>, because the result would not say whether there was an entry.</p>
-<p><code>m.set(k, (m.get(k) ?? 0) + 1)</code> is refused, because the input reads the map that the call changes. <a href="/handbook/ownership/#inside-one-statement">Read the old value first</a>.</p>
+<p><code>get</code>, <code>replace</code> and <code>remove</code> are not there for values that can be <code>null</code>, because the result would not say whether there was an entry.</p>
+<p><code>m.set(k, (m.get(k) ?? 0) + 1)</code> counts. <a href="/handbook/ownership/#inside-one-statement">Inside one statement</a> says when an input can read the map that the call changes.</p>
 <h2 id="values-that-are-not-copied">Values that are not copied</h2>
-<p>Test with <code>has</code>, and then use the place <code>m[k]</code>. It can be read, changed and lent.</p>
+<p><code>get</code> lends the value for reading, or gives <code>null</code>. The map cannot change while the result is used, also if it is <code>null</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">lines</span><span class="p">(</span>groups<span class="o">:</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> group <span class="o">=</span> groups<span class="p">.</span><span class="k">get</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> group <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">?</span> <span class="m">0</span> <span class="o">:</span> group<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> groups <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    groups<span class="p">.</span><span class="k">set</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s">&quot;one&quot;</span><span class="p">,</span> <span class="s">&quot;two&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">[</span><span class="nf">lines</span><span class="p">(</span>groups<span class="p">,</span> <span class="s">&quot;a&quot;</span><span class="p">)</span><span class="p">,</span> <span class="nf">lines</span><span class="p">(</span>groups<span class="p">,</span> <span class="s">&quot;b&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>To change a value, test with <code>has</code>, and then use the place <code>m[k]</code>. It can be read, changed and lent.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> groups <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span>groups<span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">)</span><span class="p">)</span> groups<span class="p">.</span><span class="k">set</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">;</span>
