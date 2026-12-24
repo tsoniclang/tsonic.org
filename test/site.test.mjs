@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { test } from "node:test";
 
@@ -57,6 +59,25 @@ test("samples hide their declarations and refused ones show the error", () => {
 test("the search file has every chapter", () => {
     const urls = JSON.parse(read("search.json")).map(page => page.url);
     for (const chapter of chapters) assert.ok(urls.includes(`/handbook/${chapter}/`), chapter);
+});
+
+// Netlify publishes the committed files, so they have to be those of the handbook beside this repository.
+test("public/ is what a new build gives", () => {
+    const fresh = mkdtempSync(join(tmpdir(), "site-"));
+    try {
+        execFileSync("bash", [join(root, "scripts/build.sh"), fresh], { stdio: ["ignore", "ignore", "inherit"] });
+        const files = folder => readdirSync(folder, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile())
+            .map(entry => relative(folder, join(entry.parentPath, entry.name)));
+        const different = [...new Set([...files(site), ...files(fresh)])].sort().filter(name => !existsSync(join(site, name))
+            || !existsSync(join(fresh, name)) || !readFileSync(join(site, name)).equals(readFileSync(join(fresh, name))));
+        const built = readFileSync(join(root, "handbook.commit"), "utf8").trim();
+        const now = execFileSync("git", ["-C", book, "log", "-1", "--format=%H", "--", "."], { encoding: "utf8" }).trim();
+        const reason = built === now ? "The handbook has the same commit, so the first page, the layouts or Tsumo differ."
+            : `public/ was built from the handbook at ${built}. ../tsonic has the handbook at ${now}.`;
+        assert.deepEqual(different, [], `${reason} Run npm run build and commit public/ and handbook.commit. Different: ${different.join(", ")}`);
+    } finally {
+        rmSync(fresh, { recursive: true, force: true });
+    }
 });
 
 test("only files of this build are published", () => {
