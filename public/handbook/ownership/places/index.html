@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returning a place - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><b aria-current="page">Returning a place</b></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Failure</p>
+<ul>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+</ul>
+<p>Concurrency</p>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="returning-a-place">Returning a place</h1>
+<p>A place is somewhere a value is stored: a variable, a field, or an element of an array. A function can return a place instead of a value.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Levels</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    left<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    right<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>left<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> right<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>left <span class="o">=</span> left<span class="p">;</span> <span class="k">this</span><span class="p">.</span>right <span class="o">=</span> right<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">quieter</span><span class="p">(</span>levels<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Levels</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> levels<span class="p">.</span>left <span class="o">&lt;</span> levels<span class="p">.</span>right <span class="o">?</span> levels<span class="p">.</span>left <span class="o">:</span> levels<span class="p">.</span>right<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> levels <span class="o">=</span> <span class="k">new</span> <span class="nc">Levels</span><span class="p">(</span><span class="m">3</span><span class="p">,</span> <span class="m">8</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> channel<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nf">quieter</span><span class="p">(</span>levels<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    channel <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> levels<span class="p">.</span>left<span class="p">;</span>       <span class="c">// 5</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>quieter</code> decides which field is meant. The caller changes that field, and does not need to know which one it is.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Result type</th>
+					<th>The caller gets</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>T</code></td>
+					<td>a value of its own</td>
+			</tr>
+			<tr>
+					<td><code>borrow&lt;T&gt;</code></td>
+					<td>a place to read</td>
+			</tr>
+			<tr>
+					<td><code>mut&lt;T&gt;</code></td>
+					<td>a place to read and change</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="reading-without-a-copy">Reading without a copy</h2>
+<p>A method can give access to a large field without copying it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Address</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> <span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span><span class="kt">number</span> <span class="o">=</span> <span class="kt">number</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Person</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> address<span class="o">:</span> <span class="nc">Address</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>address<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Address</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>address <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>address<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">home</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">Address</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>address<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> person <span class="o">=</span> <span class="k">new</span> <span class="nc">Person</span><span class="p">(</span><span class="k">new</span> <span class="nc">Address</span><span class="p">(</span><span class="m">7</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> person<span class="p">.</span><span class="nf">home</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="kt">number</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="the-rest-is-locked">The rest is locked</h2>
+<p>While you use a returned place, its <a href="/handbook/ownership/origins/">origin</a> stays borrowed. Here either field of the object could be the one returned. The borrow ends at its last use, which can be before the end of the block.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> levels <span class="o">=</span> <span class="k">new</span> <span class="nc">Levels</span><span class="p">(</span><span class="m">3</span><span class="p">,</span> <span class="m">8</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> channel<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nf">quieter</span><span class="p">(</span>levels<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    levels<span class="p">.</span>left <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    channel <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> levels<span class="p">.</span>left<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">channel &#43;= 2;
+^ LOAN02 This access conflicts with a loan that is still live.</pre>
+<p>If the two lines are exchanged, the program is correct: <code>channel</code> is no longer used when <code>levels.left</code> is written.</p>
+<h2 id="setting-the-place">Setting the place</h2>
+<p>The result of a call cannot stand on the left of <code>=</code>. The place needs a name first.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>grid<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Grid</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    grid<span class="p">.</span><span class="nf">cell</span><span class="p">(</span><span class="m">1</span><span class="p">)</span> <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">grid.cell(1) = 5;
+^ FIELD06 The field cannot be changed here. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only. A call cannot be set. Give its place a name, as in let place: mut&lt;T&gt; = …, and set that name.</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> grid <span class="o">=</span> <span class="k">new</span> <span class="nc">Grid</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> cell<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span> grid<span class="p">.</span><span class="nf">cell</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    cell <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> grid<span class="p">.</span>cells<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The name stays at this place. <code>cell = 5</code> changes the number there, and nothing makes <code>cell</code> stand for another place. For a variable with <code>borrow&lt;T&gt;</code> an assignment is refused. <a href="/handbook/collections/lists/#going-down-a-tree">Going down a tree</a> shows what to do instead.</p>
+<h2 id="a-place-that-may-be-missing">A place that may be missing</h2>
+<p>A loan for reading can be <code>null</code>. The type is <code>borrow&lt;T | null&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Address</span> <span class="p">{</span> <span class="k">readonly</span> <span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="nf">constructor</span><span class="p">(</span><span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span><span class="kt">number</span> <span class="o">=</span> <span class="kt">number</span><span class="p">;</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">People</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> byName<span class="o">:</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="nc">Address</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>byName <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="nc">Address</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">add</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">People</span><span class="o">&gt;</span><span class="p">,</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> address<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Address</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>byName<span class="p">.</span><span class="k">set</span><span class="p">(</span>name<span class="p">,</span> <span class="nf">move</span><span class="p">(</span>address<span class="p">)</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">find</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">Address</span> <span class="o">|</span> <span class="kc">null</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>byName<span class="p">.</span><span class="k">get</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">home</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">Address</span> <span class="o">|</span> <span class="kc">null</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="k">this</span><span class="p">.</span>byName<span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="s">&quot;home&quot;</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>byName<span class="p">[</span><span class="s">&quot;home&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">numberOf</span><span class="p">(</span>people<span class="o">:</span> <span class="nc">People</span><span class="p">,</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> address <span class="o">=</span> people<span class="p">.</span><span class="nf">find</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> address <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">?</span> <span class="m">0</span> <span class="o">:</span> address<span class="p">.</span><span class="kt">number</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> people <span class="o">=</span> <span class="k">new</span> <span class="nc">People</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    people<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;Mira&quot;</span><span class="p">,</span> <span class="k">new</span> <span class="nc">Address</span><span class="p">(</span><span class="m">7</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">[</span><span class="nf">numberOf</span><span class="p">(</span>people<span class="p">,</span> <span class="s">&quot;Mira&quot;</span><span class="p">)</span><span class="p">,</span> <span class="nf">numberOf</span><span class="p">(</span>people<span class="p">,</span> <span class="s">&quot;Tom&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Only <code>null</code> itself is lent in this way. Another value that is made in the function is gone when it ends. <code>people</code> cannot change while the result is used, also if it is <code>null</code>.</p>
+<p><code>borrow&lt;T&gt; | null</code> is refused, because a loan is no part of another type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Address</span> <span class="p">{</span> <span class="k">readonly</span> <span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="nf">constructor</span><span class="p">(</span><span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span><span class="kt">number</span> <span class="o">=</span> <span class="kt">number</span><span class="p">;</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span>all<span class="o">:</span> <span class="nc">Address</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">Address</span><span class="p">,</span> all<span class="o">&gt;</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span> <span class="k">return</span> all<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<pre class="said">export function first(all: Address[]): borrow&lt;Address, all&gt; | null { return all[0]; }
+                                       ^ SIG08 This access convention is invalid in this position. A loan is no part of another type. If it can be missing, write borrow&lt;V | null&gt;.</pre>
+<p>A place that can be changed is always there. Give the test and the place in two methods, such as <code>has(name)</code> and <code>of(name): mut&lt;Address, this&gt;</code>.</p>
+<p>For a list, a method can give the position as <code>uint32 | null</code>. If the value is small, a copy of it can be <code>null</code>.</p>
+<h2 id="a-place-needs-an-owner-that-stays">A place needs an owner that stays</h2>
+<p>A function cannot return a place in one of its own variables. The variable is gone when the function ends.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">broken</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> local <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> local<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">let</span> n <span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="nf">broken</span><span class="p">(</span>n<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return local;
+       ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre>
+<p>The place has to come from a parameter. If there are several, the type says which. See <a href="/handbook/ownership/origins/">Origins</a>.</p>
+<h2 id="storing-the-value">Storing the value</h2>
+<p>To keep the value and not the place, copy it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Levels</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    left<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>left<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>left <span class="o">=</span> left<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">level</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Levels</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>left<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> levels <span class="o">=</span> <span class="k">new</span> <span class="nc">Levels</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> before <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>levels<span class="p">.</span><span class="nf">level</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    levels<span class="p">.</span>left <span class="o">=</span> <span class="m">9</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> before<span class="p">;</span>            <span class="c">// 3</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li><code>borrow&lt;T&gt;</code> and <code>mut&lt;T&gt;</code> are not types of their own. They cannot be a type argument, as in <code>Box&lt;mut&lt;int32&gt;&gt;</code>. A class with a borrow in a field can be used instead; see <a href="/handbook/ownership/views/">Storing a borrow</a>.</li>
+<li>A place in a union exists only after a <a href="/handbook/types/unions/#changing-the-inside">test</a>.</li>
+<li>There are no pointers and no address arithmetic.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/ownership/copying/">Copying and identity</a><br>
+Next: <a href="/handbook/ownership/origins/">Origins</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/ownership/places.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

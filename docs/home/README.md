@@ -390,7 +390,9 @@ await wait();
 
 ## Libraries of the platform
 
-A program can import what its platform has. For JavaScript these are the modules of Node and the packages of npm. The compiler reads their types. Where these say too little about ownership, a file with rules beside the program adds it.
+The JavaScript compiler reads the types of installed npm packages. A program can import them directly and use each declaration that has a form in Tsonic. A use of any other declaration gives `LINK10` with the reason. A small native file can wrap the operation. No particular package or behavior on loading or calling is guaranteed.
+
+The prefix `node:` always selects a Tsonic library, normally `@tsonic/node-js`. In this example `readFileSync` comes from that library and `MarkdownIt` from the installed npm package.
 
 ```ts sketch
 import { readFileSync } from "node:fs";

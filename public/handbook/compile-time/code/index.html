@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions from a text - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><b aria-current="page">Functions from a text</b></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Failure</p>
+<ul>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+</ul>
+<p>Concurrency</p>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="functions-from-a-text">Functions from a text</h1>
+<p><code>code&lt;F&gt;({ text, types })</code> makes a function of the type <code>F</code> from a text. The text is worked out while the program is compiled, usually from the <a href="/handbook/compile-time/ast/">structure of a type</a>. The compiler reads it, checks it like every other function, and puts the function into the output.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">User</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">printer</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;only records can be printed&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> parts<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> field <span class="k">of</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">)</span> parts<span class="p">.</span><span class="nf">add</span><span class="p">(</span>field<span class="p">.</span>name <span class="o">+</span> <span class="s">&quot;=${x.&quot;</span> <span class="o">+</span> field<span class="p">.</span>name <span class="o">+</span> <span class="s">&quot;};&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;x =&gt; `&quot;</span> <span class="o">+</span> parts<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="s">&quot;`&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> print<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> write <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>x<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">printer</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">write</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> print<span class="o">&lt;</span><span class="nc">User</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Ada&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">36</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>For <code>User</code> the text is</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl">x <span class="o">=</span><span class="o">&gt;</span> <span class="s">`age=${x.age};name=${x.name};`</span></span></span></code></pre></div>
+<p>The running program contains this function, and <code>print</code> calls it. Nothing of <code>printer</code> is left: no text, no list of fields, no search. The made function costs what the same function costs if you write it.</p>
+<p>Use it for a library that needs different code for each type, such as reading and writing a format. For a value, <a href="/handbook/compile-time/comptime/"><code>comptime</code></a> is enough. For a function that does the same for each type, a <a href="/handbook/types/generics/">generic function</a> is.</p>
+<h2 id="what-the-text-contains">What the text contains</h2>
+<p>The text is one arrow function, with an expression or a block. It can use</p>
+<ul>
+<li>its own parameters and variables,</li>
+<li>the type parameters of the function around it, such as <code>T</code>,</li>
+<li>everything that the file with the <code>code</code> can use: its functions, its classes and its imports, also private ones,</li>
+<li>the names of the language.</li>
+</ul>
+<p>The names of a file or of the language always mean the same as in the file. The text cannot see the parameters and variables of the function around it. Give them to the made function as inputs.</p>
+<h2 id="types-without-a-name">Types without a name</h2>
+<p>A field can have a type that the file has no name for. Put its reference into <code>types</code>, and give it a name in front of the arrow function. The names stand for the types in their order.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Pair</span> <span class="o">=</span> <span class="p">{</span> first<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> second<span class="o">:</span> <span class="p">{</span> n<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">count</span><span class="p">(</span>items<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> items<span class="p">.</span>count<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">both</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span> <span class="o">|</span><span class="o">|</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">.</span>count <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;a pair has two fields&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;&lt;A, B&gt;(x) =&gt; { const a: borrow&lt;A&gt; = x.first; const b: borrow&lt;B&gt; = x.second; return `${count(a)} ${b.n}`; }&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        types<span class="o">:</span> <span class="p">[</span><span class="k">type</span><span class="p">.</span>fields<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">.</span><span class="k">type</span><span class="p">,</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="p">.</span><span class="k">type</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> write <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>x<span class="o">:</span> <span class="nc">Pair</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">both</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">Pair</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">write</span><span class="p">(</span><span class="p">{</span> first<span class="o">:</span> <span class="p">[</span><span class="m">4</span><span class="p">,</span> <span class="m">5</span><span class="p">]</span><span class="p">,</span> second<span class="o">:</span> <span class="p">{</span> n<span class="o">:</span> <span class="m">7</span> <span class="p">}</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>With names in front, the parameters stand in parentheses. The names must not be ones that the file or the function already has.</p>
+<h2 id="functions-that-need-each-other">Functions that need each other</h2>
+<p>The text can call the function that contains the <code>code</code>, with another type. The compiler then works out that text too, and goes on until no new one is needed. So a function for a record handles its fields by calling itself.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">printer</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span> <span class="o">&amp;</span><span class="o">&amp;</span> <span class="k">type</span><span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;string&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;x =&gt; x&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">`&lt;E&gt;(x) =&gt; { let all = &quot;[&quot;; for (const e of x) all += print&lt;E&gt;(e) + &quot;,&quot;; return all + &quot;]&quot;; }`</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="k">type</span><span class="p">.</span>element<span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">let</span> parts<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="p">(</span><span class="k">const</span> field <span class="k">of</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">)</span> parts<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">`&quot;${field.name}=&quot; + print(x.${field.name}) + &quot;;&quot;`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">`x =&gt; &quot;{&quot; + ${parts.join(&quot; + &quot;)} + &quot;}&quot;`</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;this type cannot be printed&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> print<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> write <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>x<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">printer</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">write</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> print<span class="o">&lt;</span><span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> tags<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Ada&quot;</span><span class="p">,</span> tags<span class="o">:</span> <span class="p">[</span><span class="s">&quot;x&quot;</span><span class="p">,</span> <span class="s">&quot;y&quot;</span><span class="p">]</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A text that always needs a further type, such as a list of the type before, never comes to an end. The compiler stops at a <a href="/handbook/reference/errors/#limits">limit</a>.</p>
+<h2 id="errors">Errors</h2>
+<p>If the function that works out the text throws, the program is not compiled. For a generic function the message appears at the call that selected this application. The related places lead from <code>code</code> to the throw. Otherwise the message appears at <code>code</code> itself. That is how a library can explain why it cannot handle a type.</p>
+<p>An error in the text is shown at the <code>code</code> too. Below it stand the position in the text, the line of the text, and the calls that led there:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">half</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> code<span class="o">&lt;</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;x =&gt; x / two&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre tabindex="0"><code class="language-text" data-lang="text">src/main.ts:2:12 BIND04 &quot;two&quot; No value with this name is visible here.
+  in the text of this `code`, at 9:
+  | x =&gt; x / two
+  |          ^^^
+</code></pre>
+<p>A limit that is reached in the text is shown in the same way.</p>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>The text contains no <code>comptime</code>, <code>ast</code> or <code>code</code>, no second arrow function, no <code>async</code>, no <code>await</code> and no <code>yield</code>.</li>
+<li><code>code</code> cannot be used in the value of a module constant, in a <code>comptime</code> or in the argument of another <code>code</code>. Nor can a function that the compiler runs come to a <code>code</code>, even if it does not call the made function (CODE03).</li>
+<li><code>F</code> is written, and has no type parameters of its own.</li>
+<li>The text can use a member of an imported package only if the source of the program uses that member somewhere (CODE06). The compiler does not ask packages for more after it has begun to check.</li>
+<li>If a made function fails while the program runs, the trace of the error shows it under the name <code>code</code>, with its place in the output. A text has no file, so there is no line in it to name.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a><br>
+Next: <a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/compile-time/code.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

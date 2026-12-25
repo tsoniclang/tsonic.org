@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owning, reading and changing - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><b aria-current="page">Owning, reading and changing</b></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Failure</p>
+<ul>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+</ul>
+<p>Concurrency</p>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="owning-reading-and-changing">Owning, reading and changing</h1>
+<p>Every value in Tsonic has one owner. The owner is a variable, a field, or a function that was given the value. When the owner goes away, the value is cleaned up.</p>
+<p>Other code can use the value without owning it. The type of a parameter says which kind of use a function needs.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>The function can</th>
+					<th>The caller</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>x: T</code></td>
+					<td>read it</td>
+					<td>keeps it</td>
+			</tr>
+			<tr>
+					<td><code>x: mut&lt;T&gt;</code></td>
+					<td>read and change it</td>
+					<td>keeps it and sees the changes</td>
+			</tr>
+			<tr>
+					<td><code>x: owned&lt;T&gt;</code></td>
+					<td>own the value</td>
+					<td>gives a new value, a copy or a value moved from its place</td>
+			</tr>
+	</tbody>
+</table>
+<p>The examples on this page use this class.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    balance<span class="o">:</span> <span class="kt">int64</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>balance<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>balance <span class="o">=</span> balance<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">open</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Account</span> <span class="p">{</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<h2 id="reading">Reading</h2>
+<p>A plain parameter lets a function read. Here the caller lends its <code>Account</code> because the class does not allow a copy. The function cannot change the account or take it away. See <a href="#inside-one-statement">when a plain input gets a copy</a>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">balanceOf</span><span class="p">(</span>account<span class="o">:</span> <span class="nc">Account</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">balanceOf</span><span class="p">(</span>account<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">clear</span><span class="p">(</span>account<span class="o">:</span> <span class="nc">Account</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    account<span class="p">.</span>balance <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">account.balance = 0;
+^ FIELD06 The field cannot be changed here. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
+<h2 id="changing">Changing</h2>
+<p>With <code>mut&lt;T&gt;</code> the function works on the caller&rsquo;s value. The call looks like any other call.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">deposit</span><span class="p">(</span>account<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Account</span><span class="o">&gt;</span><span class="p">,</span> amount<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    account<span class="p">.</span>balance <span class="o">+</span><span class="o">=</span> amount<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">deposit</span><span class="p">(</span>account<span class="p">,</span> <span class="m">50</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>   <span class="c">// 150</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The argument must be something that can be written to. A <code>const</code> cannot.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">deposit</span><span class="p">(</span>account<span class="p">,</span> <span class="m">50</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">deposit(account, 50);
+        ^ ACCESS01 This operation changes its value. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre>
+<p><code>mut</code> works on any place that holds a value: a local variable, a field, or an element of a fixed array. The type can be a plain number.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">double</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int64</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> n <span class="o">=</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">double</span><span class="p">(</span>account<span class="p">.</span>balance<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>   <span class="c">// 6</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="taking">Taking</h2>
+<p><code>owned&lt;T&gt;</code> takes the value. To give up the account, the caller writes <code>move</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">close</span><span class="p">(</span>account<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Account</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>                             <span class="c">// the account is cleaned up here</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">close</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>account<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Without <code>move</code> the compiler refuses this call. For a type that is copied implicitly, the caller can instead pass a copy just by writing the name.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span>account<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">close(account);
+      ^ BODY04 expected ImplicitlyCopyable found Account This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
+<p>A value that has just been made has no name to give up, so it needs no <code>move</code>: <code>close(new Account(100))</code>.</p>
+<p>After a move the variable is empty. Reading it is an error. A <code>let</code> variable can be given a new value and used again.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>account<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">7</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>   <span class="c">// 7</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>If a value is moved in one branch, it is treated as gone after the branches join.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>done<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>done<span class="p">)</span> <span class="nf">close</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>account<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return account.balance;
+       ^ LOCAL01 This binding may be uninitialized or already consumed.</pre>
+<h3 id="putting-a-new-value-in-its-place">Putting a new value in its place</h3>
+<p>A method that only changes its object cannot move a field away, because the object stays and needs a value there. <code>replace(place, value)</code> puts a new value into the place and gives back the old one.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Writer</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> lines<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>lines <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">add</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="k">this</span><span class="o">&gt;</span><span class="p">,</span> line<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>lines<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nf">copy</span><span class="p">(</span>line<span class="p">)</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">take</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="k">this</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">replace</span><span class="p">(</span><span class="k">this</span><span class="p">.</span>lines<span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> writer <span class="o">=</span> <span class="k">new</span> <span class="nc">Writer</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    writer<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    writer<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;b&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> writer<span class="p">.</span><span class="nf">take</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    writer<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;c&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> first<span class="p">.</span>count <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> writer<span class="p">.</span><span class="nf">take</span><span class="p">(</span><span class="p">)</span><span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The place is any place that can be changed: a variable, a field, an element or the entry of a map. It is found before the value is worked out. If the value fails, the place keeps what it has.</p>
+<h2 id="giving-a-result-back">Giving a result back</h2>
+<p>A result that the caller owns follows the same rules as an <code>owned&lt;T&gt;</code> parameter. A local variable can give a copy if its type allows one. To give its value away, write <code>move</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">evens</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> limit<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> list<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return list;
+       ^ BODY04 expected ImplicitlyCopyable found int32[] This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">evens</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> limit<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">evens</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="p">.</span>count<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<p>There is no exception for <code>return</code>. Wherever a variable loses its value, <code>move</code> stands there. The code behind it can still run: a <code>finally</code> block runs after the <code>return</code>, and it finds the variable empty.</p>
+<p>Only a whole variable or a part that <a href="/handbook/ownership/partial/">can be moved</a> can be given back in this way. A method cannot move a field out of an object that it only reads. It <a href="/handbook/ownership/places/">lends the place</a> with <code>borrow&lt;T&gt;</code>, or makes a new value.</p>
+<h2 id="one-change-at-a-time">One change at a time</h2>
+<p>While a function has <code>mut</code> access to a place, nothing else can use that place. Two fields of the same object are different places, so this is allowed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pair</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    a<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    b<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>a <span class="o">=</span> a<span class="p">;</span> <span class="k">this</span><span class="p">.</span>b <span class="o">=</span> b<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">exchange</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> old <span class="o">=</span> x<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    x <span class="o">=</span> y<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    y <span class="o">=</span> old<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> pair <span class="o">=</span> <span class="k">new</span> <span class="nc">Pair</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">exchange</span><span class="p">(</span>pair<span class="p">.</span>a<span class="p">,</span> pair<span class="p">.</span>b<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> pair<span class="p">.</span>a<span class="p">;</span>            <span class="c">// 2</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Passing <code>pair.a</code> twice, or <code>pair</code> together with <code>pair.a</code>, is not.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> pair <span class="o">=</span> <span class="k">new</span> <span class="nc">Pair</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">both</span><span class="p">(</span>pair<span class="p">,</span> pair<span class="p">.</span>a<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">both(pair, pair.a);
+           ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away.</pre>
+<h3 id="inside-one-statement">Inside one statement</h3>
+<p>A method that changes its object can have inputs that read this object. The inputs are worked out first, and then the call changes it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">count</span><span class="p">(</span>words<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">,</span> word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    words<span class="p">.</span><span class="k">set</span><span class="p">(</span>word<span class="p">,</span> <span class="p">(</span>words<span class="p">.</span><span class="k">get</span><span class="p">(</span>word<span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">)</span> <span class="o">+</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> words <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span>words<span class="p">,</span> <span class="s">&quot;one&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span>words<span class="p">,</span> <span class="s">&quot;one&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> words<span class="p">[</span><span class="s">&quot;one&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The same goes for <code>list.remove(list.count - 1)</code>, <code>list.add(list[0])</code> and <code>total += total</code>.</p>
+<p>A plain parameter gets a copy if its type is <a href="/handbook/ownership/copying/#implicit-copies">copied implicitly</a>, such as a number or a text. The copy is made when the argument has its turn, so it does not see what happens afterwards.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pair</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    a<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    b<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>a <span class="o">=</span> a<span class="p">;</span> <span class="k">this</span><span class="p">.</span>b <span class="o">=</span> b<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">add</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="k">this</span><span class="o">&gt;</span><span class="p">,</span> n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>a <span class="o">+</span><span class="o">=</span> n<span class="p">;</span> <span class="k">this</span><span class="p">.</span>b <span class="o">+</span><span class="o">=</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> pair <span class="o">=</span> <span class="k">new</span> <span class="nc">Pair</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    pair<span class="p">.</span><span class="nf">add</span><span class="p">(</span>pair<span class="p">.</span>a<span class="p">)</span><span class="p">;</span>         <span class="c">// a = 2, b = 3</span>
+</span></span><span class="line"><span class="cl">    pair<span class="p">.</span><span class="nf">add</span><span class="p">(</span>pair<span class="p">.</span>a<span class="p">)</span><span class="p">;</span>         <span class="c">// a = 4, b = 5</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> pair<span class="p">.</span>b <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>There is no copy if the result depends on the parameter, as in <code>pick(a: int32, b: int32): borrow&lt;int32, a | b&gt;</code>. The caller lends its own value then, because the result refers to it. See <a href="/handbook/ownership/origins/">Origins</a>.</p>
+<p>An input cannot change the object, move it, or give the call a borrow of it. An object that is not copied implicitly is a borrow: <code>both(pair, pair)</code> is refused if one of the parameters is <code>mut&lt;Pair&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>list<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>list<span class="p">.</span><span class="nf">pop</span><span class="p">(</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">list.add(list.pop() ?? 0);
+         ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away. Get this value in a statement before, and put it into a const.</pre>
+<h2 id="methods">Methods</h2>
+<p><code>this</code> follows the same rules. Without a declaration, a method can only read its object. <code>this: mut&lt;Account&gt;</code> lets it change the object. <code>this: owned&lt;Account&gt;</code> uses the object up.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    balance<span class="o">:</span> <span class="kt">int64</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>balance<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>balance <span class="o">=</span> balance<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">deposit</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Account</span><span class="o">&gt;</span><span class="p">,</span> amount<span class="o">:</span> <span class="kt">int64</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>balance <span class="o">+</span><span class="o">=</span> amount<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Account</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>balance<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    account<span class="p">.</span><span class="nf">deposit</span><span class="p">(</span><span class="m">50</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>account<span class="p">)</span><span class="p">.</span><span class="nf">close</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="const-and-let"><code>const</code> and <code>let</code></h2>
+<p><code>const</code> stops a variable from being changed. It does not stop the value from being moved out. In the example under <a href="#taking">Taking</a>, <code>account</code> is a <code>const</code> and <code>close</code> still takes it.</p>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>A parameter without <code>mut</code> or <code>owned</code> gives read access. To keep a value of your own, you need a copy.</li>
+<li>A <code>mut</code> parameter must hold a complete value when the function ends, including when it throws.</li>
+<li>Two arguments of one call cannot change overlapping places.</li>
+<li>The type of a <code>mut</code> argument must match exactly. An <code>int32</code> variable cannot be passed as <code>mut&lt;int32 | null&gt;</code>, because the function could store <code>null</code> in it.</li>
+<li>A function cannot return access to its own local variables. See <a href="/handbook/ownership/places/">Returning a place</a>.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/collections/maps/">Maps and sets</a><br>
+Next: <a href="/handbook/ownership/copying/">Copying and identity</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/ownership/ownership.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

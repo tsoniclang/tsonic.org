@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything Tsonic leaves out - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><b aria-current="page">Everything Tsonic leaves out</b></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Failure</p>
+<ul>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+</ul>
+<p>Concurrency</p>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="everything-tsonic-leaves-out">Everything Tsonic leaves out</h1>
+<p>This page lists what TypeScript or JavaScript has and Tsonic does not. Each restriction is one of three kinds: the feature conflicts with the way Tsonic works, or something else does its job, or it has not been designed yet.</p>
+<h2 id="not-possible-in-tsonic">Not possible in Tsonic</h2>
+<p>These depend on the object model of JavaScript, where anything can change while the program runs.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Feature</th>
+					<th>Reason</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>any</code> and <code>unknown</code></td>
+					<td>Every operation is chosen by the compiler from the type</td>
+			</tr>
+			<tr>
+					<td><code>as</code>, <code>value!</code>, and a function with the result <code>x is T</code></td>
+					<td>A type is never claimed without proof. Test with <code>is&lt;T&gt;</code> or compare with <code>null</code>.</td>
+			</tr>
+			<tr>
+					<td>Prototypes, adding fields, <code>delete</code></td>
+					<td>A class has exactly the fields it declares</td>
+			</tr>
+			<tr>
+					<td><code>Object.freeze</code>, property descriptors, <code>Symbol</code>, <code>Proxy</code></td>
+					<td>As above</td>
+			</tr>
+			<tr>
+					<td><code>JSON</code></td>
+					<td>It looks for fields while the program runs</td>
+			</tr>
+			<tr>
+					<td><code>typeof</code>, <code>instanceof</code>, <code>in</code>, <code>for...in</code>, reflection</td>
+					<td>Use <code>is&lt;T&gt;</code> on a union</td>
+			</tr>
+			<tr>
+					<td><code>==</code>, <code>!=</code> and truth values of other types</td>
+					<td>There are no implicit conversions</td>
+			</tr>
+			<tr>
+					<td><code>var</code></td>
+					<td><code>let</code> and <code>const</code></td>
+			</tr>
+			<tr>
+					<td><code>eval</code>, <code>with</code>, dynamic <code>import()</code></td>
+					<td>The whole program is known when it is compiled</td>
+			</tr>
+			<tr>
+					<td>Statements at the top of a module</td>
+					<td>Importing a module does nothing</td>
+			</tr>
+			<tr>
+					<td>Declaration merging, <code>namespace</code>, global augmentation</td>
+					<td>A name is declared once, in a module</td>
+			</tr>
+			<tr>
+					<td><code>arguments</code>, <code>call</code>, <code>apply</code>, <code>bind</code></td>
+					<td>Use a closure</td>
+			</tr>
+			<tr>
+					<td>Reading a missing element or field as <code>undefined</code></td>
+					<td>A wrong index is an error</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="done-in-another-way">Done in another way</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Feature</th>
+					<th>Use</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>number</code></td>
+					<td><code>int32</code>, <code>float64</code> and the other <a href="/handbook/basics/numbers/">number types</a></td>
+			</tr>
+			<tr>
+					<td><code>bigint</code></td>
+					<td><code>int64</code> and <code>uint64</code>. There are no larger integers.</td>
+			</tr>
+			<tr>
+					<td><code>null</code> and <code>undefined</code> as two values</td>
+					<td>Both words mean <a href="/handbook/basics/absence/">no value</a></td>
+			</tr>
+			<tr>
+					<td><code>a?.b</code></td>
+					<td><a href="/handbook/basics/absence/">Compare with <code>null</code></a></td>
+			</tr>
+			<tr>
+					<td>Structural typing</td>
+					<td>Two classes are different types, and a class names the <a href="/handbook/types/interfaces/">interfaces</a> it implements. <a href="/handbook/types/records/#asking-for-fields"><code>has</code></a> asks for fields, and so does a <a href="/handbook/types/records/#fields-as-a-bound">bound</a>.</td>
+			</tr>
+			<tr>
+					<td><code>keyof</code>, <code>A &amp; B</code>, <code>satisfies</code></td>
+					<td>Name the type. A <a href="/handbook/types/records/#fields-as-a-bound">bound</a> asks for fields.</td>
+			</tr>
+			<tr>
+					<td>Index signatures, as in <code>{ [name: string]: T }</code></td>
+					<td><a href="/handbook/collections/maps/"><code>Map&lt;string, T&gt;</code></a></td>
+			</tr>
+			<tr>
+					<td>Class inheritance, <code>abstract</code>, <code>protected</code></td>
+					<td>Interfaces, and fields that hold other objects</td>
+			</tr>
+			<tr>
+					<td><code>#name</code></td>
+					<td><code>private</code></td>
+			</tr>
+			<tr>
+					<td>Parameters that declare fields, as in <code>constructor(private x: T)</code></td>
+					<td>Declare the field and set it</td>
+			</tr>
+			<tr>
+					<td>Tuples</td>
+					<td>An <a href="/handbook/types/records/">object without a class</a></td>
+			</tr>
+			<tr>
+					<td>Optional fields</td>
+					<td>A field with a type that has <code>null</code></td>
+			</tr>
+			<tr>
+					<td>Getters and setters</td>
+					<td>Methods, or a function that <a href="/handbook/ownership/places/">returns a place</a></td>
+			</tr>
+			<tr>
+					<td>Optional and default parameters</td>
+					<td><a href="/handbook/types/overloads/">Overloads</a></td>
+			</tr>
+			<tr>
+					<td>Union of literal types, such as <code>&quot;left&quot; | &quot;right&quot;</code></td>
+					<td>A union of small classes, tested with <a href="/handbook/types/unions/#all-cases"><code>switch</code></a></td>
+			</tr>
+			<tr>
+					<td>Enums</td>
+					<td>A union of classes, or named constants</td>
+			</tr>
+			<tr>
+					<td>Conditional and mapped types</td>
+					<td>Generics, overloads, <a href="/handbook/types/type-constructors/">type functions</a> and <a href="/handbook/compile-time/comptime/"><code>comptime</code></a></td>
+			</tr>
+			<tr>
+					<td><code>push</code>, <code>map</code> and other methods of arrays</td>
+					<td>The <a href="/handbook/collections/lists/#operations">operations of a list</a>, and loops</td>
+			</tr>
+			<tr>
+					<td>Function expressions, functions and classes inside a function</td>
+					<td><a href="/handbook/basics/functions/#arrow-functions">Arrow functions</a>, and declarations of the module</td>
+			</tr>
+			<tr>
+					<td><code>throw</code> with something that is not an error</td>
+					<td><code>throw new Error(text)</code>. See <a href="/handbook/failure/errors-in-programs/">Errors</a>.</td>
+			</tr>
+			<tr>
+					<td>Assigning an object to share it</td>
+					<td><a href="/handbook/concurrency/shared/"><code>Shared&lt;T&gt;</code></a></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="not-there-yet">Not there yet</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Feature</th>
+					<th>For now</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>f(a, ...b)</code> where <code>b</code> is only a part of the remaining arguments</td>
+					<td>One list, as in <code>f(...[a, ...b])</code></td>
+			</tr>
+			<tr>
+					<td>Computed names and methods in an object literal</td>
+					<td>Written names, and fields that hold a function</td>
+			</tr>
+			<tr>
+					<td>An assignment as a value, as in <code>x = n++</code>, the comma operator, <code>void</code></td>
+					<td>Statements of their own</td>
+			</tr>
+			<tr>
+					<td><code>export default</code> and <code>import a from</code></td>
+					<td>Exports with a name</td>
+			</tr>
+			<tr>
+					<td><code>export * as a from</code></td>
+					<td><code>export * from</code>, or <code>export { a, b } from</code></td>
+			</tr>
+			<tr>
+					<td><code>import &quot;./setup.ts&quot;</code>, an import that only runs a module</td>
+					<td>A function that is called</td>
+			</tr>
+			<tr>
+					<td>Static fields that change</td>
+					<td>A field of an object that the functions get. <a href="/handbook/basics/classes/#constants">Constants</a> can be static.</td>
+			</tr>
+			<tr>
+					<td>Arrow functions with type parameters</td>
+					<td>Functions and methods</td>
+			</tr>
+			<tr>
+					<td>A function passed by its name with fewer inputs than its place asks for</td>
+					<td>An arrow function that calls it</td>
+			</tr>
+			<tr>
+					<td>Defaults for the type parameters of a function</td>
+					<td>A call finds the types. Classes, interfaces and aliases <a href="/handbook/types/generics/#default-types">can have defaults</a>.</td>
+			</tr>
+			<tr>
+					<td>Tagged templates, decorators of your own</td>
+					<td>Functions</td>
+			</tr>
+			<tr>
+					<td>Defining <code>===</code>, <code>&lt;</code> and other operators</td>
+					<td><code>+ - * / %</code> can be <a href="/handbook/types/operators/">defined</a></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="limits-on-ownership">Limits on ownership</h2>
+<p>These are the rules that need getting used to. Each one is explained in its chapter.</p>
+<ul>
+<li>A value that is not copied implicitly must be moved or copied by name. See <a href="/handbook/ownership/copying/">Copying and identity</a>.</li>
+<li>Two parts of a program cannot change the same place at the same time. See <a href="/handbook/ownership/ownership/">Owning, reading and changing</a>.</li>
+<li>A borrow cannot outlive the thing it borrows. See <a href="/handbook/ownership/origins/">Origins</a>.</li>
+<li>A borrow usually ends before <code>await</code> or <code>yield</code>. See the exceptions in <a href="/handbook/concurrency/async/#borrows-end-before-await">Async functions</a>.</li>
+<li>An object cannot refer to itself. Use positions in a list, or <a href="/handbook/concurrency/shared/"><code>Shared</code> and <code>Weak</code></a>.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/start/install/">Installing and running</a><br>
+Next: <a href="/handbook/basics/modules/">Modules and programs</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/start/restrictions.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>
