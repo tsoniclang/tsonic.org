@@ -123,8 +123,8 @@
 			</tr>
 			<tr>
 					<td><code>x: owned&lt;T&gt;</code></td>
-					<td>do anything with it</td>
-					<td>gives it up</td>
+					<td>own the value</td>
+					<td>gives a new value, a copy or a value moved from its place</td>
 			</tr>
 	</tbody>
 </table>
@@ -136,7 +136,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">open</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Account</span> <span class="p">{</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <h2 id="reading">Reading</h2>
-<p>A plain parameter lets a function read. The object is not copied. The function cannot change the value or keep it.</p>
+<p>A plain parameter lets a function read. Here the caller lends its <code>Account</code> because the class does not allow a copy. The function cannot change the account or take it away. See <a href="#inside-one-statement">when a plain input gets a copy</a>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">balanceOf</span><span class="p">(</span>account<span class="o">:</span> <span class="nc">Account</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -177,7 +177,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>   <span class="c">// 6</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="taking">Taking</h2>
-<p><code>owned&lt;T&gt;</code> takes the value. The caller writes <code>move</code> to show that it is giving the value up.</p>
+<p><code>owned&lt;T&gt;</code> takes the value. To give up the account, the caller writes <code>move</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">close</span><span class="p">(</span>account<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Account</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int64</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> account<span class="p">.</span>balance<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>                             <span class="c">// the account is cleaned up here</span>
@@ -186,7 +186,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">close</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>account<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>Leaving out <code>move</code> is an error, so you can see at the call that the value is gone.</p>
+<p>Without <code>move</code> the compiler refuses this call. For a type that is copied implicitly, the caller can instead pass a copy just by writing the name.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> account <span class="o">=</span> <span class="k">new</span> <span class="nc">Account</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span>account<span class="p">)</span><span class="p">;</span>
@@ -231,7 +231,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>The place is any place that can be changed: a variable, a field, an element or the entry of a map. It is found before the value is worked out. If the value fails, the place keeps what it has.</p>
 <h2 id="giving-a-result-back">Giving a result back</h2>
-<p>A <code>return</code> needs a value of its own, as an <code>owned&lt;T&gt;</code> parameter does. A local variable is given back with <code>move</code>.</p>
+<p>A result that the caller owns follows the same rules as an <code>owned&lt;T&gt;</code> parameter. A local variable can give a copy if its type allows one. To give its value away, write <code>move</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">evens</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> limit<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
@@ -327,7 +327,7 @@
 <p><code>const</code> stops a variable from being changed. It does not stop the value from being moved out. In the example under <a href="#taking">Taking</a>, <code>account</code> is a <code>const</code> and <code>close</code> still takes it.</p>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li>A parameter without <code>mut</code> or <code>owned</code> can be read, and cannot be moved or stored.</li>
+<li>A parameter without <code>mut</code> or <code>owned</code> gives read access. To keep a value of your own, you need a copy.</li>
 <li>A <code>mut</code> parameter must hold a complete value when the function ends, including when it throws.</li>
 <li>Two arguments of one call cannot change overlapping places.</li>
 <li>The type of a <code>mut</code> argument must match exactly. An <code>int32</code> variable cannot be passed as <code>mut&lt;int32 | null&gt;</code>, because the function could store <code>null</code> in it.</li>

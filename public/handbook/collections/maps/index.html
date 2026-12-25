@@ -108,7 +108,7 @@
 </span></span><span class="line"><span class="cl">    ages<span class="p">[</span><span class="s">&quot;ann&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="m">31</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> ages<span class="p">[</span><span class="s">&quot;ann&quot;</span><span class="p">]</span> <span class="o">+</span> ages<span class="p">[</span><span class="s">&quot;bob&quot;</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A key is a <code>string</code>, a <code>boolean</code> or an integer. A value has any type.</p>
+<p>A key is a <code>string</code>, a <code>boolean</code> or an integer. A value must be one that the map can release <a href="#owner-and-release">on its own</a>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>weights<span class="o">:</span> <span class="nc">Map</span><span class="o">&lt;</span><span class="kt">float64</span><span class="p">,</span> <span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">export function example(weights: Map&lt;float64, string&gt;): void {}
                                      ^ MAP01 A key is a string, a boolean or an integer.</pre>
@@ -151,16 +151,16 @@
 			</tr>
 			<tr>
 					<td><code>m.clear()</code></td>
-					<td>removes all entries and keeps the memory</td>
+					<td>removes all entries</td>
 			</tr>
 			<tr>
 					<td><code>m.reserve(n)</code></td>
-					<td>makes room for <code>n</code> entries in one step</td>
+					<td>asks for room for <code>n</code> entries in all, without changing the count</td>
 			</tr>
 	</tbody>
 </table>
 <p><code>m[k] = value</code> changes a value that is there. Only <code>set</code> and <code>replace</code> add an entry.</p>
-<p>A set has <code>count</code>, <code>has</code>, <code>clear</code> and <code>reserve</code> too. <code>s.add(k)</code> gives <code>true</code> if the key is new, and <code>s.remove(k)</code> gives <code>true</code> if it was there.</p>
+<p>A set has <code>count</code>, <code>has</code>, <code>clear</code> and <code>reserve</code> too. <code>s.add(k)</code> gives <code>true</code> if the key is new, and <code>s.remove(k)</code> gives <code>true</code> if it was there. The <a href="/handbook/collections/lists/#operations">capacity rules for lists</a> apply to both collections. On JavaScript <code>reserve</code> evaluates <code>n</code> and leaves the storage to JavaScript.</p>
 <p><code>get</code>, <code>replace</code> and <code>remove</code> are not there for values that can be <code>null</code>, because the result would not say whether there was an entry.</p>
 <p><code>m.set(k, (m.get(k) ?? 0) + 1)</code> counts. <a href="/handbook/ownership/ownership/#inside-one-statement">Inside one statement</a> says when an input can read the map that the call changes.</p>
 <h2 id="values-that-are-not-copied">Values that are not copied</h2>

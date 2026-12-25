@@ -112,7 +112,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span>row<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="making-one">Making one</h2>
-<p>Write the values in brackets. The type of the elements comes from the place that takes the array: a variable with a type, a parameter, a result. Without such a type it is the type of the elements, and number literals are <code>int32</code>.</p>
+<p>Write the values in brackets. The type of the elements comes from the place that takes the array: a variable with a type, a parameter, a result. Without such a type it is the type of the elements, and numbers take their <a href="/handbook/basics/numbers/#writing-a-number">usual types</a>.</p>
 <p><code>new T[N]()</code> makes one without values. Numbers start at zero, booleans at <code>false</code> and types with <code>null</code> at <code>null</code>. Other types have no such start, so their values must be given.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    x<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -124,7 +124,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const points = new Point[4]();
                ^ CALL02 expected 4 found 0 No signature accepts this number of arguments, or an array has another number of elements.</pre>
-<p>The elements are stored in the array itself. An array of 1000 <code>float32</code> is one block of 4000 bytes.</p>
+<p>The array owns its elements. Where the target controls the layout, 1000 values of type <code>float32</code> need 4000 bytes for the numbers. JavaScript uses a <code>Uint8Array</code> for bytes and ordinary arrays for other numbers.</p>
 <h2 id="indexes">Indexes</h2>
 <p>An index is a <code>uint32</code>. Every access is checked, and an index that is too large throws. An array never gives <code>undefined</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="m">3</span><span class="p">]</span><span class="p">,</span> i<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>

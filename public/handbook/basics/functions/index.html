@@ -116,16 +116,16 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">area</span><span class="p">(</span><span class="p">{</span> width<span class="o">:</span> <span class="m">3</span><span class="p">,</span> height<span class="o">:</span> <span class="m">4</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>In an interface and in a function type an input has a name.</p>
-<p>Every path has to return a value.</p>
+<p>In a function with a result, every path that returns has to give a value.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sign</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">&lt;</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span> <span class="o">-</span><span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">}
 ^ BODY01 expected int32 found Fallthrough A reachable path ends without returning a value.</pre>
-<p>A list, a map or an object in a local variable is given back with <code>return move(list);</code>. See <a href="/handbook/ownership/ownership/#giving-a-result-back">Giving a result back</a>.</p>
+<p>To return a local variable of a type that has no implicit copy, write <code>return move(list);</code>. See <a href="/handbook/ownership/ownership/#giving-a-result-back">Giving a result back</a>.</p>
 <h2 id="the-type-of-the-result">The type of the result</h2>
-<p>A function that is not exported can leave out the type of its result. It is then the type of the values that the function returns. If they have different types, it is the union of them.</p>
+<p>Most functions that are not exported can leave out the result type. It is then the type of the values that the function returns. If they have different types, it is the union of them.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">load</span><span class="p">(</span>full<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>full<span class="p">)</span> <span class="k">return</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;jeswin&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">55</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
@@ -148,7 +148,7 @@
 <ul>
 <li>exported functions, public methods, the methods of an interface and <code>main</code>,</li>
 <li>functions that share a name with another one, and generators,</li>
-<li>functions that call themselves, unless they give no value,</li>
+<li>one function in a cycle when its result depends on itself,</li>
 <li>a result that is <a href="/handbook/ownership/origins/">borrowed</a> or holds something borrowed.</li>
 </ul>
 <h2 id="parameters">Parameters</h2>
@@ -163,7 +163,7 @@
 	<tbody>
 			<tr>
 					<td><code>T</code></td>
-					<td>read the caller&rsquo;s value</td>
+					<td>read the caller’s value if the result depends on this input or the type has no <a href="/handbook/ownership/ownership/#inside-one-statement">implicit copy</a>. Otherwise read a copy</td>
 			</tr>
 			<tr>
 					<td><code>mut&lt;T&gt;</code></td>
@@ -171,7 +171,7 @@
 			</tr>
 			<tr>
 					<td><code>owned&lt;T&gt;</code></td>
-					<td>keep the value, which the caller gives up</td>
+					<td>take a value of its own, which the caller makes, copies or moves</td>
 			</tr>
 	</tbody>
 </table>
@@ -199,7 +199,7 @@
 <p><code>...</code> in the call gives an array that exists. Nothing is copied. It is then the only argument for this parameter.</p>
 <ul>
 <li>The type is <code>Slice&lt;T&gt;</code>, <code>T[]</code> or <code>T[N]</code>, or <code>owned&lt;T[]&gt;</code> or <code>owned&lt;T[N]&gt;</code> if the function keeps the values. Prefer <code>Slice&lt;T&gt;</code>. A <code>T[]</code> makes a list for each call.</li>
-<li>With <code>T[N]</code> the call has to have <code>N</code> such arguments, or <code>N</code> is a <a href="/handbook/compile-time/static/">type parameter</a> and the call says it.</li>
+<li>With <code>T[N]</code> the call has to have <code>N</code> such arguments. If <code>N</code> is a <a href="/handbook/compile-time/static/">type parameter</a>, the compiler can infer it from their count.</li>
 <li>Functions, methods, static functions and constructors can have it, also <a href="/handbook/libraries/external/">without a body</a>, and so can the methods of an interface. An arrow function cannot.</li>
 <li>The array ends with the call, so the function cannot return a part of it to its caller, except of an array that was given with <code>...</code>.</li>
 <li>A function that is stored as a value takes the array itself: <code>const f: (values: Slice&lt;int32&gt;) =&gt; int32 = sum;</code>.</li>

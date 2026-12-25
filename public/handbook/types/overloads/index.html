@@ -115,7 +115,7 @@
 <li>Functions with a wrong number of arguments are left out.</li>
 <li>Functions whose parameters do not accept the arguments are left out.</li>
 <li>Of the rest, a parameter with exactly the type of the argument is better than a union or an interface that also accepts it.</li>
-<li>For an arrow function, a parameter with the same number of inputs is better than one with more.</li>
+<li>For an arrow function, prefer the parameter that leaves out fewer inputs. For an array literal, compare its elements and prefer a fixed array over a list or a slice. The list and the slice tie.</li>
 <li>One function has to be at least as good as every other for each argument, and better for one of them. Otherwise the call is an error.</li>
 </ol>
 <p>A function with an <a href="/handbook/basics/functions/#any-number-of-arguments">input for any number of arguments</a> is looked at only if no other one fits.</p>
@@ -126,7 +126,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">other</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">name</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <p>The order in which the functions are written makes no difference. Neither does the expected result.</p>
 <h2 id="a-number-in-the-source">A number in the source</h2>
-<p><code>10</code> has no type of its own yet. If an <code>int32</code> version exists, it is taken. If there are only others, the call is unclear and you have to say which one.</p>
+<p>A bare <code>10</code> prefers an <code>int32</code> parameter. If only one parameter accepts it, that one wins, even if it is an <code>int16</code>. With two equally good choices you must give the number a type.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">store</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int16</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">store</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">uint16</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl">

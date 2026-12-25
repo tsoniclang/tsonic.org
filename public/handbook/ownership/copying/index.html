@@ -144,7 +144,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> a<span class="p">.</span>x<span class="p">;</span>               <span class="c">// 1</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>ImplicitlyCopyable</code> suits small values such as points, colours and ids. All fields must be implicitly copyable too.</p>
-<p>A plain parameter of such a type gets a copy as well, so the function does not see what the caller changes during the call:</p>
+<p>A plain parameter of such a type gets a copy too unless it is <a href="/handbook/ownership/ownership/#inside-one-statement">an origin of the result</a>, so the function does not see what the caller changes during the call:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">step</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> n <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="k">return</span> n<span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">both</span><span class="p">(</span>before<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> after<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> before <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> after<span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -189,7 +189,7 @@
           ^ BODY04 expected ImplicitlyCopyable found Buffer This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
 <p>A class with a method for <a href="/handbook/failure/cleanup/">cleanup</a>, or one that <a href="/handbook/failure/finish/">must be finished</a>, cannot be <code>Copyable</code>. Two copies would be cleaned up twice.</p>
 <h2 id="reading-needs-no-copy">Reading needs no copy</h2>
-<p>A parameter of type <code>T</code> reads the caller&rsquo;s value. So calls do not copy, even for large values.</p>
+<p>A plain parameter of a type without implicit copying reads the caller’s value. Even a large buffer can be lent this way.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Buffer</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>size<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>size <span class="o">=</span> size<span class="p">;</span> <span class="p">}</span>

@@ -140,7 +140,7 @@
 </ul>
 <p><code>numbers.add(await move(first))</code> is refused with <code>SUSPEND03</code>, because the call has the list for changing before the wait begins. Put the result into a <code>const</code> first: <code>const result = await move(first); numbers.add(result);</code>.</p>
 <h2 id="borrows-end-before-await">Borrows end before <code>await</code></h2>
-<p>While a function waits, other code runs. The caller of the function has gone on, and the value it lent may no longer exist. So nothing borrowed can be used after an <code>await</code>.</p>
+<p>While a function waits, its caller can go on and the value it lent may disappear. A loan from the caller cannot cross an <code>await</code>, even inside an object that the function owns.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pixel</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    red<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>red<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>red <span class="o">=</span> red<span class="p">;</span> <span class="p">}</span>
@@ -171,7 +171,8 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">greet</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A loop can wait if the function owns the source: a local value, an input that is <code>owned&lt;T&gt;</code>, or the result of a call. The items stay borrowed from round to round, also after an <code>await</code>.</p>
+<p>A loop over an array, a list, a string, a map or a set can wait if the function owns the source. The source can be a local value, an input that is <code>owned&lt;T&gt;</code>, or the result of a call. The loop’s loan can stay in use after an <code>await</code>.</p>
+<p>Another exception is a temporary that the function owns while preparing a call. In <code>use(new Pixel(1), await step())</code> the first argument can stay lent if it contains no loan. In <code>use(pixel, await step())</code> a loan of the named variable <code>pixel</code> cannot stay. Both exceptions apply to <code>yield</code> too.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> name<span class="p">.</span>byteCount<span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -261,7 +262,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <ul>
 <li>The function runs only while somebody waits for the next value. No value is prepared early.</li>
-<li>Each round of the loop waits. So nothing borrowed can be used after it, as after an <code>await</code>.</li>
+<li>Each round waits, with the same <a href="#borrows-end-before-await">borrowing rules</a> as an <code>await</code>.</li>
 <li>After a <code>break</code>, a <code>return</code> or a <code>throw</code> in the loop, the sequence is closed and its cleanup runs.</li>
 <li><code>yield*</code> in such a function takes a <code>Sequence</code> or an <code>AsyncSequence</code>.</li>
 <li><code>for await</code> does not take a plain <a href="/handbook/concurrency/sequences/">sequence</a> or a list. <code>for</code> reads a sequence, and its body can use <code>await</code>. <code>for</code> over a list that the function owns <a href="#borrows-end-before-await">can wait too</a>.</li>
@@ -269,12 +270,17 @@
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li><code>await</code> and <code>for await</code> work only in an <code>async</code> function.</li>
-<li>The task that <code>await</code> takes has to be <a href="/handbook/concurrency/threads/"><code>Sendable</code></a>, and so its result.</li>
+<li>A task runs on the thread that started it and cannot be sent to another. Its result may be a type without <a href="/handbook/concurrency/threads/"><code>Sendable</code></a>, such as a function.</li>
 <li>Constructors and the methods with <code>@drop</code> and <code>@finish</code> cannot be <code>async</code>.</li>
 <li>A value that must be finished cannot be yielded by an <code>async</code> function, because nobody may take it.</li>
 <li>There is no built-in way to wait for several tasks at once, and no timer. These come from the <a href="/handbook/libraries/external/">platform</a>.</li>
 </ul>
-
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">maker</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="m">7</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> <span class="k">await</span> <span class="nf">maker</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p class="step">
 Previous: <a href="/handbook/failure/finish/">Values that must be finished</a><br>
 Next: <a href="/handbook/concurrency/sequences/">Sequences</a><br>

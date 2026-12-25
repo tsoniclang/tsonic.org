@@ -208,13 +208,13 @@
 </span></span><span class="line"><span class="cl">    <span class="k">else</span> <span class="nb">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span><span class="p">)</span><span class="p">;</span>
 </span></span></code></pre></div>
-<p>A promise is easy to make from it:</p>
+<p>To make a promise, use this call instead. A task accepts only one <code>take</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">const</span> promise <span class="o">=</span> <span class="k">new</span> <span class="nc">Promise</span><span class="p">(</span><span class="p">(</span>done<span class="p">,</span> fail<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> task<span class="p">.</span><span class="nf">take</span><span class="p">(</span><span class="p">(</span><span class="p">{</span> ok<span class="p">,</span> value <span class="p">}</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> ok <span class="o">?</span> <span class="nf">done</span><span class="p">(</span>value<span class="p">)</span> <span class="o">:</span> <span class="nf">fail</span><span class="p">(</span>value<span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span></code></pre></div>
 <h2 id="sequences">Sequences</h2>
 <p>A <code>Sequence</code> is an iterator. <code>for...of</code> works, and closes it at the end or after a <code>break</code>.</p>
 <h2 id="errors">Errors</h2>
-<p>An error leaves the function as a JavaScript exception. <code>throw new Error(&quot;no such page&quot;)</code> gives an <code>Error</code> with this message. An operation of the language that fails, such as a division by zero, gives a <code>RangeError</code> with more information:</p>
+<p>An error leaves the function as a JavaScript exception. <code>throw new Error(&quot;no such page&quot;)</code> gives an <code>Error</code> with that message. Division by zero also gives an <code>Error</code>. Use its <code>category</code> to tell which operation failed.</p>
 <table>
 	<thead>
 			<tr>
@@ -242,7 +242,7 @@
 	</tbody>
 </table>
 <h2 id="workers">Workers</h2>
-<p>Output made with the setting <a href="/handbook/start/install/#settings"><code>&quot;worker&quot;: true</code></a> runs in a Node worker and can share values with other workers. An application starts its own worker. For a library, start the worker yourself and load the same output in every worker.</p>
+<p>With <a href="/handbook/start/install/#settings"><code>&quot;worker&quot;: true</code></a> the output supports sharing values with Node workers. The program still starts on the main thread. Start any workers you need and load the same output in each worker.</p>
 <p>Handles are posted with <code>postMessage</code>.</p>
 <ul>
 <li>A posted <code>Atomic</code> is the same one in every worker, and so is a posted <code>Mutex</code> whose value has a fixed size: numbers, booleans, <code>null</code>, and classes, unions and fixed arrays made of these. Keep the handle that you posted until all workers have ended.</li>

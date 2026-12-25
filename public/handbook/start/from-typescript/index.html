@@ -103,7 +103,7 @@
 <p>Tsonic looks like TypeScript and most of what you know about its syntax still applies. The meaning is different. TypeScript describes JavaScript programs and then removes the types. In Tsonic the types decide what the program does.</p>
 <p>This page goes through the differences you will meet first. Each section links to the chapter with the details.</p>
 <h2 id="there-is-no-number">There is no <code>number</code></h2>
-<p>You choose a size. A whole number in the source is an <code>int32</code> unless something else is expected. A number with a decimal point is a <code>float64</code>.</p>
+<p>You choose a size. A number takes its type from where it is used. Without an expected type a whole number is an <code>int32</code>, and a number with a decimal point or an exponent is a <code>float64</code>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">area</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> height<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> width <span class="o">*</span> height<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -111,7 +111,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">half</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> x <span class="o">/</span> <span class="m">2.0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>Types of different sizes do not mix. You convert by calling the type you want.</p>
+<p>Arithmetic takes numbers of the same type. A shift count or the exponent of an integer power is a <code>uint32</code>. To convert, call the type you want.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span>count<span class="o">:</span> <span class="kt">uint32</span><span class="p">,</span> extra<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> count <span class="o">+</span> extra<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
@@ -185,7 +185,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>See <a href="/handbook/ownership/ownership/">Owning, reading and changing</a>.</p>
 <h2 id="a-result-is-given-away-with-move">A result is given away with <code>move</code></h2>
-<p>A <code>return</code> is such a hand-over too. A list, a map or an object in a variable has to be moved out of it.</p>
+<p>A <code>return</code> hands over a value too. A list, a map or an object that cannot be copied has to be moved out of its variable.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">upTo</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i <span class="o">=</span> <span class="m">1</span><span class="p">;</span> i <span class="o">&lt;</span><span class="o">=</span> n<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> list<span class="p">.</span><span class="nf">add</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
@@ -210,7 +210,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>See <a href="/handbook/ownership/ownership/#one-change-at-a-time">One change at a time</a>.</p>
 <h2 id="parameters-are-read-only">Parameters are read-only</h2>
-<p>A function cannot change its argument unless the parameter type is <code>mut&lt;T&gt;</code>.</p>
+<p>A function needs <code>mut&lt;T&gt;</code> to change an argument that the caller keeps. With <code>owned&lt;T&gt;</code> it gets a value of its own.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    volume<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>volume<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>volume <span class="o">=</span> volume<span class="p">;</span> <span class="p">}</span>
@@ -246,7 +246,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>See <a href="/handbook/basics/variables/#several-names-from-one-value">Several names from one value</a>.</p>
 <h2 id="the-type-of-a-result-can-be-left-out">The type of a result can be left out</h2>
-<p>A function that is not exported gets the type of its result from its body, as in TypeScript. An exported function has to write it. See <a href="/handbook/basics/functions/#the-type-of-the-result">The type of the result</a>.</p>
+<p>Most functions that are not exported get their result types from their bodies, as in TypeScript. An exported function needs a written result type. See <a href="/handbook/basics/functions/#the-type-of-the-result">The type of the result</a>.</p>
 <h2 id="is-replaces-typeof-and-instanceof"><code>is</code> replaces <code>typeof</code> and <code>instanceof</code></h2>
 <p><code>is&lt;T&gt;(value)</code> tests which member of a union you have. It works for every type, including two kinds of number, and it narrows the value the way <code>typeof</code> does.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>reading<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">float64</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span>
@@ -267,7 +267,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">kind</span><span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span> <span class="o">?</span> <span class="m">5</span> <span class="o">:</span> <span class="kc">null</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>See <a href="/handbook/types/unions/#all-cases">Unions and narrowing</a>. There are no <code>as</code> casts and there is no <code>!</code> operator.</p>
+<p>See <a href="/handbook/types/unions/#all-cases">Unions and narrowing</a>. There are no <code>as</code> casts or non-null assertions (<code>value!</code>). The boolean operator <code>!value</code> works as usual.</p>
 <h2 id="importing-a-module-runs-nothing">Importing a module runs nothing</h2>
 <p>A module contains declarations and constants. It has no statements of its own, so the order of imports cannot matter. A program starts at an exported function called <code>main</code>.</p>
 <h2 id="what-is-missing">What is missing</h2>
@@ -281,7 +281,7 @@
 	</thead>
 	<tbody>
 			<tr>
-					<td><code>any</code>, <code>unknown</code>, <code>as</code>, <code>!</code></td>
+					<td><code>any</code>, <code>unknown</code>, <code>as</code>, <code>value!</code></td>
 					<td>Unions and <code>is&lt;T&gt;</code></td>
 			</tr>
 			<tr>

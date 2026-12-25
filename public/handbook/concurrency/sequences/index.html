@@ -158,7 +158,7 @@
 ^ CLOSE01 Cleanup reached while closing a sequence cannot suspend again.</pre>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li>Nothing borrowed and no lock can be used after a <code>yield</code> if it was made before.</li>
+<li>A <code>yield</code> follows the same <a href="/handbook/concurrency/async/#borrows-end-before-await">rules for borrows</a> as an <code>await</code>. A lock cannot cross it.</li>
 <li><code>yield</code> has no result. The reader cannot send values in.</li>
 <li>A method can be a sequence if it owns its object: <code>*items(this: owned&lt;Bag&gt;): Sequence&lt;int32&gt;</code>. An arrow function cannot.</li>
 <li>A function that waits between its values is an <a href="/handbook/concurrency/async/#values-that-arrive-one-after-another">async function</a>.</li>

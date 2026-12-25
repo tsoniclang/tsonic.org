@@ -162,7 +162,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">chosen.online = true;
 ^ LOAN02 This access conflicts with a loan that is still live.</pre>
-<p>The compiler does not look into <code>choose</code> to find out more. A change in the body of a function can therefore never break its callers. Only a change in its type can.</p>
+<p>The caller relies on the written origins of <code>choose</code>. The compiler checks that the body keeps this promise.</p>
 <p>A narrower promise allows the caller more. Here only <code>list</code> is in use afterwards.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Row</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    first<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -225,10 +225,23 @@
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li>An origin is the name of a parameter or <code>this</code>, or several joined with <code>|</code>. It cannot be a field, such as <code>row.first</code>.</li>
-<li>An <code>owned&lt;T&gt;</code> parameter cannot be the origin of a place, because the function is its owner and the value ends with the function.</li>
-<li>A <code>mut&lt;T&gt;</code> result needs a <code>mut&lt;T&gt;</code> parameter as its origin.</li>
+<li>A result cannot refer to the storage of an <code>owned&lt;T&gt;</code> parameter itself. If the parameter is a <a href="/handbook/ownership/views/">view</a>, the result can refer to a place borrowed by the view.</li>
+<li>A <code>mut&lt;T&gt;</code> result needs access for changing the place. The function can get this from a <code>mut</code> parameter or from a <code>mut</code> field of a view that it owns.</li>
 </ul>
-
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">View</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>n <span class="o">=</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">cell</span><span class="p">(</span>v<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">View</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> v<span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> v<span class="p">.</span>n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> i <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> view <span class="o">=</span> <span class="k">new</span> <span class="nc">View</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> place<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nf">cell</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>view<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    place <span class="o">=</span> <span class="m">4</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> i<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p class="step">
 Previous: <a href="/handbook/ownership/places/">Returning a place</a><br>
 Next: <a href="/handbook/ownership/views/">Storing a borrow</a><br>

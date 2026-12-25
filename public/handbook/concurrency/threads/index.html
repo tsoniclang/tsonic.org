@@ -120,7 +120,7 @@
 			</tr>
 	</tbody>
 </table>
-<p>The compiler works them out from the fields. A class cannot claim them.</p>
+<p>The compiler checks the fields and the methods needed on the other thread. A class cannot claim these properties.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Job</span> <span class="k">implements</span> <span class="nc">Sendable</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">const</span> job <span class="o">=</span> <span class="k">new</span> <span class="nc">Job</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <pre class="said">export class Job implements Sendable {}
@@ -153,8 +153,8 @@
 			</tr>
 			<tr>
 					<td>A class</td>
-					<td>if all fields can</td>
-					<td>if all fields can</td>
+					<td>if its fields can be sent and its methods and cleanup can run on another thread</td>
+					<td>if its fields can be shared and its read methods can run on another thread</td>
 			</tr>
 			<tr>
 					<td><code>Shared&lt;T&gt;</code>, <code>Weak&lt;T&gt;</code></td>
@@ -198,6 +198,7 @@
 			</tr>
 	</tbody>
 </table>
+<p>Even a class without fields can fail this check. For example, a cleanup method that calls a function tied to the thread of the program rules out <code>Sendable</code>.</p>
 <p><code>Shared&lt;T&gt;</code> needs both. The thread that lets go last cleans the object up, and until then both threads read it.</p>
 <h2 id="no-data-races">No data races</h2>
 <p>A race needs two threads that use one place at the same time, of which at least one writes. To write, you need <code>mut</code> access, which nobody else can have at the same time. Data that is shared between threads can only be read, or it is inside an <code>Atomic</code> or a <code>Mutex</code>. So a program that compiles has no data races, except through <a href="/handbook/libraries/external/">unsafe</a> external code.</p>

@@ -134,7 +134,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p><code>lock()</code> waits until nobody else has the value. The result is a guard, and <code>guard.value</code> is the value. <code>using</code> ends the guard at the end of the block, also after a <code>return</code> or an error. The value cannot be reached in another way, so it is not possible to forget the lock.</p>
-<p>The value can have any type: a list, a map, a class or a function. <code>Shared&lt;Mutex&lt;T&gt;&gt;</code> is the way in which several owners change one value, also in a program with a single thread, for example a cache that two request handlers use.</p>
+<p>The value can be a list, a map, a class or a function. It cannot depend on a loan or be a value that <a href="/handbook/failure/finish/">must be finished</a>. <code>Shared&lt;Mutex&lt;T&gt;&gt;</code> is the way in which several owners change one value, also in a program with a single thread, for example a cache that two request handlers use.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>total<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> guard <span class="o">=</span> total<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
@@ -157,7 +157,7 @@
 <ul>
 <li><code>Atomic&lt;T&gt;</code> works for integers and booleans. Floats are refused.</li>
 <li>A <code>Mutex</code> cannot be moved while it is locked.</li>
-<li>With the JavaScript target a program has one thread, and nobody ever waits for a lock. A <code>Mutex</code> that is <a href="/handbook/libraries/embedding/#workers">shared with a worker</a> needs output made with the setting <code>&quot;worker&quot;: true</code> and a value of a fixed size: numbers, booleans, <code>null</code>, and classes, unions and fixed arrays made of these.</li>
+<li>Without worker output a JavaScript program has one thread and never waits for a lock. With worker output it can wait for a lock held by another thread. A <code>Mutex</code> that is <a href="/handbook/libraries/embedding/#workers">shared with a worker</a> needs output made with the setting <code>&quot;worker&quot;: true</code> and a value of a fixed size: numbers, booleans, <code>null</code>, and classes, unions and fixed arrays made of these.</li>
 </ul>
 
 <p class="step">

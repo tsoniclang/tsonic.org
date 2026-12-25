@@ -150,7 +150,7 @@
 <li>The literal has exactly the fields that are expected, as every other literal. Without an expected type fields can be added: <code>{ ...person, floor: 5 }</code>.</li>
 <li>The fields are copied if they are copied by themselves. Otherwise the value is given away as a whole, as in <code>{ ...move(person), age: 56 }</code>, or the field gets a value of its own after the <code>...</code>. A field that is replaced needs no copy.</li>
 <li>Of a class only the public fields are taken. The result is a record and no object of the class.</li>
-<li>A name stands once, except for the fields that replace others. A field before a <code>...</code> that has it too, and a name in two sources, are RECORD01.</li>
+<li>A field written before a <code>...</code> that also gives it is RECORD01. If two sources give the same name, write the replacement after both of them, as in <code>{ ...a, ...b, id: 5 }</code>. Otherwise this too is RECORD01.</li>
 </ul>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Point</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -160,7 +160,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return { ...place, x: 5 };
             ^ RECORD01 &#34;name&#34; The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</pre>
-<p>To leave a field out, take it away with a pattern first: <code>const { name, ...point } = place;</code>.</p>
+<p>To leave a field out, take it away with a pattern first: <code>const { name, ...point } = move(place);</code>.</p>
 <h2 id="names-for-the-fields">Names for the fields</h2>
 <p>A pattern takes fields out of a record by their names. <code>...others</code> collects the rest in a new record.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
@@ -170,7 +170,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>The rules are in <a href="/handbook/basics/variables/#several-names-from-one-value">Several names from one value</a>.</p>
 <h2 id="asking-for-fields">Asking for fields</h2>
-<p><code>is&lt;T&gt;</code> asks for one exact member of a union. <code>has&lt;{ … }&gt;</code> asks for every member that has at least these public fields with these types, whether it is a record or a class.</p>
+<p><code>is&lt;T&gt;</code> asks which members of a union match the <a href="/handbook/types/patterns/">type pattern</a>. <code>has&lt;{ … }&gt;</code> asks for every member that has at least these public fields with these types, whether it is a record or a class.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cat</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    age<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    lives<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>

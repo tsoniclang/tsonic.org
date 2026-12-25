@@ -110,10 +110,10 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">twice</span><span class="p">(</span>n <span class="o">=</span><span class="o">&gt;</span> n <span class="o">+</span> step<span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="what-it-holds">What it holds</h2>
-<p>The compiler looks at how the function uses each variable.</p>
+<p>The compiler looks at the places the function uses. If it only changes <code>p.n</code>, you can still change <code>p.m</code>. An element with a known index can also be a separate place.</p>
 <ul>
-<li>A variable that is only read is borrowed for reading.</li>
-<li>A variable that is changed is borrowed for changing.</li>
+<li>A place that is only read is borrowed for reading.</li>
+<li>A place that is changed is borrowed for changing.</li>
 </ul>
 <p>Nothing is copied.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">each</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> visit<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
@@ -150,7 +150,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return () =&gt; start &#43; 1;
        ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre>
-<p>A variable of a type that is <a href="/handbook/ownership/copying/#implicit-copies">copied implicitly</a> is copied, and you can go on using it. <code>move</code> takes every other variable that the function uses. To keep one, make a copy first and let the function use the copy.</p>
+<p>A captured place of an implicitly copyable type is copied, and you can go on using it. Other places are moved. Moving a field leaves a <a href="/handbook/ownership/partial/">hole</a>. To keep the value, make a copy first and let the function use the copy.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> n<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> before <span class="o">=</span> <span class="nf">move</span><span class="p">(</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> n<span class="p">)</span><span class="p">;</span>
@@ -192,7 +192,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <p>If it can depend on several parameters, write <code>origins&lt;() =&gt; int32, a | b&gt;</code>. See <a href="/handbook/ownership/origins/">Origins</a>.</p>
 <h2 id="calling-again">Calling again</h2>
-<p>A function value can be called any number of times. So it cannot give away what it holds. The error is at the function value, because a second call would find nothing there.</p>
+<p>A function value can be called any number of times. If it moves a value out of a capture it owns, it has to put a value back on every way out, even after an error. Otherwise the next call would find nothing there.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Letter</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    page<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>page<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>page <span class="o">=</span> page<span class="p">;</span> <span class="p">}</span>
@@ -231,7 +231,7 @@
 <ul>
 <li>There are no closures that can be called only once.</li>
 <li><code>===</code> does not compare functions.</li>
-<li>A value that <a href="/handbook/failure/finish/">must be finished</a> cannot be held by a closure, because the closure could be dropped.</li>
+<li>A closure cannot take ownership of a value that must be finished, because it could drop the value. It can borrow the value while its owner keeps it alive.</li>
 <li><code>this</code> in an arrow function is the <code>this</code> around it, as in JavaScript.</li>
 </ul>
 

@@ -166,11 +166,11 @@
 			</tr>
 			<tr>
 					<td><code>a.clear()</code></td>
-					<td>releases all values and keeps the memory</td>
+					<td>releases every element and leaves the list empty</td>
 			</tr>
 			<tr>
 					<td><code>a.reserve(n)</code></td>
-					<td>makes room for <code>n</code> values in one step</td>
+					<td>asks for room for <code>n</code> elements in all, without changing the count</td>
 			</tr>
 			<tr>
 					<td><code>a.resize(n, value)</code></td>
@@ -178,6 +178,7 @@
 			</tr>
 	</tbody>
 </table>
+<p>Where the target controls capacity, <code>reserve</code> makes room in one allocation if more is needed. On JavaScript a list of bytes reserves room. Other lists evaluate <code>n</code> and leave the storage to JavaScript. The storage left after <code>clear</code> depends on the target.</p>
 <p>A value that is found by a key instead of a number belongs in a <a href="/handbook/collections/maps/">map</a>.</p>
 <p><code>a.slice(start, end)</code> lends a <a href="/handbook/collections/slices/">part</a> of a list.</p>
 <p><code>pop</code> is not there for a list whose values can be <code>null</code>, because the result would not say which one was meant.</p>
@@ -198,7 +199,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <ul>
 <li>The values are copied if they are copied by themselves, such as numbers, texts and records of these. Others are given away with the whole list: <code>[...move(left), ...move(right)]</code>.</li>
-<li><code>[...a]</code> is a copy of the list <code>a</code>.</li>
+<li><code>[...a]</code> copies the elements of <code>a</code> into a new list if they are implicitly copyable.</li>
 <li>All sources have the same type of values. <code>[...bytes]</code> is no <code>int32[]</code> if <code>bytes</code> is a <code>uint8[]</code>.</li>
 <li>The place cannot ask for a fixed size, as <code>int32[3]</code> does, because the number of values is not written.</li>
 <li>A map, a set or a text cannot stand after <code>...</code>. Add their values in a loop.</li>
@@ -214,7 +215,7 @@
 <pre class="said">return [...jobs];
            ^ BODY04 expected ImplicitlyCopyable found Job This place needs a value of its own, and a value of this type is not copied by itself. Write ...move(…) to give the elements away, or add a copy(…) of each one in a loop.</pre>
 <h2 id="a-list-has-one-owner">A list has one owner</h2>
-<p>A list cannot be copied. It is given away with <code>move</code>, and lent to a function that only reads it.</p>
+<p>The operation <code>copy(a)</code> cannot copy a list. It is given away with <code>move</code>, and lent to a function that only reads it.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">count</span><span class="p">(</span>names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> names<span class="p">.</span>count<span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>

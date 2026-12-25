@@ -154,7 +154,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;saved&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <h2 id="handing-it-on">Handing it on</h2>
-<p>A function that takes <code>owned&lt;Transaction&gt;</code> takes over the duty. A function that returns one passes it to the caller. An ordinary method with <code>this: owned&lt;Transaction&gt;</code> has to call one of the <code>@finish</code> methods itself.</p>
+<p>A function that takes <code>owned&lt;Transaction&gt;</code> takes over the duty. A function that returns one passes it to the caller. An ordinary method with <code>this: owned&lt;Transaction&gt;</code> must call a <code>@finish</code> method or hand the duty on, for example by returning <code>move(this)</code>.</p>
 <p>The duty goes with the value. A class with a field of this type must be finished too, and so it needs <code>@finish</code> methods of its own. A type that could never be finished cannot be made.</p>
 <h2 id="rules-for-the-methods">Rules for the methods</h2>
 <ul>
@@ -166,7 +166,7 @@
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
-<li>Such a value cannot be put into a <code>Shared</code>, a closure or a task, because nobody would check its end.</li>
+<li>A <code>Shared</code>, a <code>Mutex</code> or a closure cannot take ownership of such a value. A task can give one as its result. The caller must take over the duty or hand it on. Dropping that task is an error.</li>
 <li>Generic code treats every <code>T</code> as if it could be such a value. See <a href="/handbook/types/generics/">Generics</a>.</li>
 </ul>
 

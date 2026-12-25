@@ -116,18 +116,33 @@
 					<td>That type</td>
 			</tr>
 			<tr>
+					<td><code>+</code></td>
+					<td>Two strings</td>
+					<td><code>string</code></td>
+			</tr>
+			<tr>
+					<td><code>**</code></td>
+					<td>An integer and a <code>uint32</code> exponent, or two floats of the same type</td>
+					<td>The type of the left side</td>
+			</tr>
+			<tr>
 					<td><code>-x</code> <code>+x</code></td>
 					<td>A number</td>
 					<td>The same type</td>
 			</tr>
 			<tr>
-					<td><code>&amp;</code> <code>|</code> <code>^</code> <code>~</code> <code>&lt;&lt;</code> <code>&gt;&gt;</code></td>
-					<td>Integers of the same type. The count of a shift is a <code>uint32</code>.</td>
+					<td><code>&amp;</code> <code>|</code> <code>^</code> <code>~</code></td>
+					<td>Integers of the same type</td>
 					<td>That type</td>
 			</tr>
 			<tr>
+					<td><code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>&gt;&gt;&gt;</code></td>
+					<td>An integer and a <code>uint32</code> count</td>
+					<td>The type of the left side</td>
+			</tr>
+			<tr>
 					<td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>
-					<td>Two numbers of the same type</td>
+					<td>Two numbers of the same type, or two positions in the same text</td>
 					<td><code>boolean</code></td>
 			</tr>
 			<tr>
@@ -143,7 +158,7 @@
 			<tr>
 					<td><code>??</code></td>
 					<td>A value that may be missing, and a fallback</td>
-					<td>The type without <code>null</code></td>
+					<td>The present value or the fallback. If the fallback can be <code>null</code>, so can the result.</td>
 			</tr>
 			<tr>
 					<td><code>? :</code></td>
@@ -152,7 +167,7 @@
 			</tr>
 	</tbody>
 </table>
-<p><code>a += b</code> is <code>a = a + b</code>, but the place <code>a</code> is worked out only once, before <code>b</code>. From then on <code>b</code> can read it, but not change it: <code>x += x</code>, <code>row[0] += row[1]</code> and <code>p.x += p.sum()</code> are fine, and <code>n += list.pop() ?? 0</code> is too, but <code>x += change(x)</code> is refused with <code>ACCESS03</code>. Put the right side into a <code>const</code> first. The same goes for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code> and <code>&gt;&gt;=</code>.</p>
+<p><code>a += b</code> is <code>a = a + b</code>, but the place <code>a</code> is worked out only once, before <code>b</code>. From then on <code>b</code> can read it, but not change it: <code>x += x</code>, <code>row[0] += row[1]</code> and <code>p.x += p.sum()</code> are fine, and <code>n += list.pop() ?? 0</code> is too, but <code>x += change(x)</code> is refused with <code>ACCESS03</code>. Put the right side into a <code>const</code> first. The same goes for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>**=</code>, <code>&lt;&lt;=</code>, <code>&gt;&gt;=</code> and <code>&gt;&gt;&gt;=</code>.</p>
 <p><a href="/handbook/basics/numbers/">Numbers</a> describes overflow and division. The operators for numbers also work on two values of a type parameter if its bound names <a href="/handbook/types/generics/#numbers-of-several-types">numeric types that all have the operator</a>.</p>
 <h2 id="your-own">Your own</h2>
 <p>A class can define <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>%</code>. The operator is a static function with a special name.</p>

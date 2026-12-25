@@ -100,6 +100,7 @@
 </nav>
 <main>
 <h1 id="installing-and-running">Installing and running</h1>
+<p>This chapter describes 0.3.0. The published package is still 0.2.0 and has a <a href="https://www.npmjs.com/package/@tsonic/javascript/v/0.2.0">different command line</a>.</p>
 <p>The compiler for JavaScript is an npm package. Node 26 is supported from 26.13.1. Each later LTS line, starting with Node 28, is added after it passes the tests.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript
 </span></span></code></pre></div>
@@ -122,7 +123,7 @@
 			</tr>
 			<tr>
 					<td><code>tsonic-js check</code></td>
-					<td>Finds all errors and writes nothing</td>
+					<td>Checks the package without writing any output</td>
 			</tr>
 			<tr>
 					<td><code>tsonic-js build</code></td>
@@ -178,12 +179,12 @@
 </span></span><span class="line"><span class="cl"><span class="nb">npm</span> pkg <span class="k">set</span> name<span class="o">=</span>acme version<span class="o">=</span><span class="m">0.1.0</span>
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
 </span></span></code></pre></div>
-<p><code>new</code> writes the name into <code>tsonic.json</code> and makes <code>src/index.ts</code>. npm needs a name and a version in <code>package.json</code> too, and cannot install the library without them. Libraries that this one uses belong in its <code>dependencies</code>.</p>
+<p><code>new</code> writes the name into <code>tsonic.json</code> and makes <code>src/index.ts</code>. Give the library a name and a version in <code>package.json</code> for publication on npm. Libraries that this one uses belong in its <code>dependencies</code>.</p>
 <p>A program installs it like any other package, from npm or from a folder:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="p">.</span><span class="p">.</span><span class="o">/</span>acme
 </span></span></code></pre></div>
 <p>The module <code>src/index.ts</code> is imported as <code>acme</code>, and <code>src/net/http.ts</code> as <code>acme/net/http</code>. For these names the <code>name</code> in <code>tsonic.json</code> counts, not the one in <code>package.json</code>.</p>
-<p>The archive of a library needs only its sources and <code>tsonic.json</code>. With <code>&quot;files&quot;: [&quot;src&quot;, &quot;tsonic.json&quot;]</code> in <code>package.json</code>, <code>npm pack</code> and <code>npm publish</code> take nothing else.</p>
+<p>For a library whose sources and native files are all under <code>src</code>, put <code>&quot;files&quot;: [&quot;src&quot;, &quot;tsonic.json&quot;]</code> in <code>package.json</code>. npm also includes <code>package.json</code> and files such as the README and license. Use <code>npm pack --dry-run</code> to see the list.</p>
 <h2 id="settings">Settings</h2>
 <p>All settings are in <code>tsonic.json</code>. The same package gives the same output for everybody.</p>
 <table>
@@ -196,7 +197,7 @@
 	<tbody>
 			<tr>
 					<td><code>main</code></td>
-					<td>The file with <code>main</code>. A package without it is a library.</td>
+					<td>The file with <code>main</code>. Without it a package can be a library for Tsonic or export functions to JavaScript.</td>
 			</tr>
 			<tr>
 					<td><code>targets</code></td>
@@ -258,7 +259,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">return count &#43; extra;
                ^ BODY03 expected uint32 found int32 An operand has an incompatible type for this operation.</pre>
-<p><a href="/handbook/reference/errors/">Compiler errors</a> lists all codes. If there is an error anywhere in the package, nothing is written.</p>
+<p><a href="/handbook/reference/errors/">Compiler errors</a> lists all codes. If checking fails, the build writes no output.</p>
 <h2 id="editors">Editors</h2>
 <p>Tsonic files end in <code>.ts</code>, so an editor shows them as TypeScript. The TypeScript language service does not know the rules of Tsonic and will mark correct code as wrong. Turn off its error checking for these files. There is no Tsonic language server yet.</p>
 
