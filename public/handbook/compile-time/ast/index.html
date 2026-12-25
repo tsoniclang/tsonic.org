@@ -42,7 +42,7 @@
 <li><a href="/handbook/types/patterns/">Type patterns</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
 <li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
 <li><a href="/handbook/types/overloads/">Overloads</a></li>
 <li><a href="/handbook/types/operators/">Operators</a></li>
 </ul>
@@ -70,19 +70,19 @@
 <li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
 <li><a href="/handbook/ownership/closures/">Closures</a></li>
 </ul>
-<p>Resources</p>
+<p>Failure</p>
 <ul>
-<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
-<li><a href="/handbook/resources/failure/">Errors</a></li>
-<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
-<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/resources/threads/">Threads</a></li>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
 </ul>
-<p>Suspension</p>
+<p>Concurrency</p>
 <ul>
-<li><a href="/handbook/suspension/async/">Async functions</a></li>
-<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
 </ul>
 <p>Outside code</p>
 <ul>
@@ -228,7 +228,7 @@ return kind(ast&lt;int32&gt;());
             ^ AST01 This can stand only where the compiler runs code. It has no value when the program runs. Work the result out with comptime(...), or write a parameter or a result with a type of an AST, so that only the compiler runs this function.</pre>
 <h2 id="classes">Classes</h2>
 <p>A class shows its public fields. <code>construction</code> says how it can be built again from them: <code>inputs</code> has the inputs of the constructor in their order, and <code>missing</code> has the public fields for which there is no input. <code>rest</code> says that an input takes <a href="/handbook/basics/functions/#any-number-of-arguments">any number of arguments</a>, so a text for <code>code</code> writes <code>...</code> before its value. An input belongs to the field with the same name and type. What the constructor does with it is not looked at. <code>construction</code> is <code>null</code> if the constructor is private, if an input has no such field, or if an input is <code>mut</code>.</p>
-<p><code>hidden</code> says that there are private fields. It does not say how many or what they are called. <code>drop</code> and <code>finish</code> say that the class has a <a href="/handbook/resources/cleanup/">cleanup</a> method or one that <a href="/handbook/resources/finish/">has to be called</a>.</p>
+<p><code>hidden</code> says that there are private fields. It does not say how many or what they are called. <code>drop</code> and <code>finish</code> say that the class has a <a href="/handbook/failure/cleanup/">cleanup</a> method or one that <a href="/handbook/failure/finish/">has to be called</a>.</p>
 <h2 id="expressions">Expressions</h2>
 <p>A parameter with the type <code>ast&lt;F&gt;</code> receives the structure of an arrow function instead of the function. The caller writes an ordinary arrow function, and it is checked like one.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">User</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>

@@ -42,7 +42,7 @@
 <li><a href="/handbook/types/patterns/">Type patterns</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
 <li><b aria-current="page">Generics</b></li>
-<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
 <li><a href="/handbook/types/overloads/">Overloads</a></li>
 <li><a href="/handbook/types/operators/">Operators</a></li>
 </ul>
@@ -70,19 +70,19 @@
 <li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
 <li><a href="/handbook/ownership/closures/">Closures</a></li>
 </ul>
-<p>Resources</p>
+<p>Failure</p>
 <ul>
-<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
-<li><a href="/handbook/resources/failure/">Errors</a></li>
-<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
-<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/resources/threads/">Threads</a></li>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
 </ul>
-<p>Suspension</p>
+<p>Concurrency</p>
 <ul>
-<li><a href="/handbook/suspension/async/">Async functions</a></li>
-<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
 </ul>
 <p>Outside code</p>
 <ul>
@@ -140,7 +140,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">size</span><span class="p">(</span><span class="p">{</span> width<span class="o">:</span> <span class="m">3</span><span class="p">,</span> height<span class="o">:</span> <span class="m">4</span><span class="p">,</span> name<span class="o">:</span> <span class="s">&quot;door&quot;</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
 <p><code>has&lt;{ width: int32 }&gt;(shape)</code> asks the same for a type parameter without such a bound. Each type that a caller chooses has its own answer.</p>
 <p>A mistake in the body of a generic function is found in the body, also if nobody uses it. The type arguments do not choose other functions or overloads.</p>
-<p>Some rules depend on the type that a caller chooses: whether a value <a href="/handbook/resources/finish/">must be finished</a>, whether it can be <code>null</code>, and whether it <a href="/handbook/ownership/origins/">borrows from something</a>. These rules are checked again for each type. The error appears at the place in the body, and its related places name the call that chose the type.</p>
+<p>Some rules depend on the type that a caller chooses: whether a value <a href="/handbook/failure/finish/">must be finished</a>, whether it can be <code>null</code>, and whether it <a href="/handbook/ownership/origins/">borrows from something</a>. These rules are checked again for each type. The error appears at the place in the body, and its related places name the call that chose the type.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Stack</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    items<span class="o">:</span> <span class="nc">T</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>items <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span> <span class="p">}</span>
@@ -217,7 +217,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> pair <span class="o">=</span> <span class="nf">twin</span><span class="p">(</span><span class="kt">int32</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> pair<span class="p">.</span>a <span class="o">+</span> pair<span class="p">.</span>b<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A <code>T</code> may also be a value that <a href="/handbook/resources/finish/">must be finished</a>, such as an open transaction. So a generic function cannot throw one away. It cannot do so in a hidden way either, by writing over a variable that still has one.</p>
+<p>A <code>T</code> may also be a value that <a href="/handbook/failure/finish/">must be finished</a>, such as an open transaction. So a generic function cannot throw one away. It cannot do so in a hidden way either, by writing over a variable that still has one.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    item<span class="o">:</span> <span class="nc">T</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>item<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>item <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
@@ -370,7 +370,7 @@
 
 <p class="step">
 Previous: <a href="/handbook/types/interfaces/">Interfaces</a><br>
-Next: <a href="/handbook/types/hkt/">Higher-kinded types</a><br>
+Next: <a href="/handbook/types/type-constructors/">Higher-kinded types</a><br>
 <a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/types/generics.md">Source of this page</a>
 </p>
 </main>

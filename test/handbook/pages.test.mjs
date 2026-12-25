@@ -13,8 +13,9 @@ const pages = readdirSync(site, { recursive: true }).filter(name => name.endsWit
 test("every chapter is a page and is in the contents", () => {
     assert.ok(chapters.length > 40);
     const redirects = readFileSync(join(root, "netlify.toml"), "utf8");
+    const previous = new Map([["failure/errors-in-programs", "failure"], ["types/type-constructors", "hkt"]]);
     for (const chapter of chapters) {
-        const old = chapter.split("/").at(-1);
+        const old = previous.get(chapter) ?? chapter.split("/").at(-1);
         assert.ok(redirects.includes(`from = "/handbook/${old}/"\n  to = "/handbook/${chapter}/"\n  status = 301`), chapter);
     }
     for (const place of ["index.html", "handbook/index.html"]) {

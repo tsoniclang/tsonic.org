@@ -42,7 +42,7 @@
 <li><a href="/handbook/types/patterns/">Type patterns</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
 <li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
 <li><a href="/handbook/types/overloads/">Overloads</a></li>
 <li><a href="/handbook/types/operators/">Operators</a></li>
 </ul>
@@ -70,19 +70,19 @@
 <li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
 <li><a href="/handbook/ownership/closures/">Closures</a></li>
 </ul>
-<p>Resources</p>
+<p>Failure</p>
 <ul>
-<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
-<li><a href="/handbook/resources/failure/">Errors</a></li>
-<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
-<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/resources/threads/">Threads</a></li>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
 </ul>
-<p>Suspension</p>
+<p>Concurrency</p>
 <ul>
 <li><b aria-current="page">Async functions</b></li>
-<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
 </ul>
 <p>Outside code</p>
 <ul>
@@ -203,7 +203,7 @@
 <pre class="said">await wait();
 ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.</pre>
 <h2 id="cleanup">Cleanup</h2>
-<p>Objects that the function owns stay alive while it waits. They are cleaned up when it ends, or when the task is dropped. A <code>@drop</code> method cannot use <code>await</code>. A value that <a href="/handbook/resources/finish/">must be finished</a> cannot be alive during an <code>await</code>, because the task could be dropped there.</p>
+<p>Objects that the function owns stay alive while it waits. They are cleaned up when it ends, or when the task is dropped. A <code>@drop</code> method cannot use <code>await</code>. A value that <a href="/handbook/failure/finish/">must be finished</a> cannot be alive during an <code>await</code>, because the task could be dropped there.</p>
 <h2 id="methods-and-arrow-functions">Methods and arrow functions</h2>
 <p>A method, a static function and an arrow function can be <code>async</code> too.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
@@ -264,21 +264,21 @@
 <li>Each round of the loop waits. So nothing borrowed can be used after it, as after an <code>await</code>.</li>
 <li>After a <code>break</code>, a <code>return</code> or a <code>throw</code> in the loop, the sequence is closed and its cleanup runs.</li>
 <li><code>yield*</code> in such a function takes a <code>Sequence</code> or an <code>AsyncSequence</code>.</li>
-<li><code>for await</code> does not take a plain <a href="/handbook/suspension/sequences/">sequence</a> or a list. <code>for</code> reads a sequence, and its body can use <code>await</code>. <code>for</code> over a list that the function owns <a href="#borrows-end-before-await">can wait too</a>.</li>
+<li><code>for await</code> does not take a plain <a href="/handbook/concurrency/sequences/">sequence</a> or a list. <code>for</code> reads a sequence, and its body can use <code>await</code>. <code>for</code> over a list that the function owns <a href="#borrows-end-before-await">can wait too</a>.</li>
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
 <li><code>await</code> and <code>for await</code> work only in an <code>async</code> function.</li>
-<li>The task that <code>await</code> takes has to be <a href="/handbook/resources/threads/"><code>Sendable</code></a>, and so its result.</li>
+<li>The task that <code>await</code> takes has to be <a href="/handbook/concurrency/threads/"><code>Sendable</code></a>, and so its result.</li>
 <li>Constructors and the methods with <code>@drop</code> and <code>@finish</code> cannot be <code>async</code>.</li>
 <li>A value that must be finished cannot be yielded by an <code>async</code> function, because nobody may take it.</li>
 <li>There is no built-in way to wait for several tasks at once, and no timer. These come from the <a href="/handbook/libraries/external/">platform</a>.</li>
 </ul>
 
 <p class="step">
-Previous: <a href="/handbook/resources/threads/">Threads</a><br>
-Next: <a href="/handbook/suspension/sequences/">Sequences</a><br>
-<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/suspension/async.md">Source of this page</a>
+Previous: <a href="/handbook/failure/finish/">Values that must be finished</a><br>
+Next: <a href="/handbook/concurrency/sequences/">Sequences</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/concurrency/async.md">Source of this page</a>
 </p>
 </main>
 

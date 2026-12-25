@@ -42,7 +42,7 @@
 <li><a href="/handbook/types/patterns/">Type patterns</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
 <li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
 <li><a href="/handbook/types/overloads/">Overloads</a></li>
 <li><a href="/handbook/types/operators/">Operators</a></li>
 </ul>
@@ -70,19 +70,19 @@
 <li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
 <li><a href="/handbook/ownership/closures/">Closures</a></li>
 </ul>
-<p>Resources</p>
+<p>Failure</p>
 <ul>
-<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
-<li><a href="/handbook/resources/failure/">Errors</a></li>
-<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
-<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/resources/threads/">Threads</a></li>
+<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
+<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
 </ul>
-<p>Suspension</p>
+<p>Concurrency</p>
 <ul>
-<li><a href="/handbook/suspension/async/">Async functions</a></li>
-<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions</a></li>
+<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads</a></li>
+<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
 </ul>
 <p>Outside code</p>
 <ul>
@@ -187,7 +187,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
 <pre class="said">const b = a;
           ^ BODY04 expected ImplicitlyCopyable found Buffer This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
-<p>A class with a method for <a href="/handbook/resources/cleanup/">cleanup</a>, or one that <a href="/handbook/resources/finish/">must be finished</a>, cannot be <code>Copyable</code>. Two copies would be cleaned up twice.</p>
+<p>A class with a method for <a href="/handbook/failure/cleanup/">cleanup</a>, or one that <a href="/handbook/failure/finish/">must be finished</a>, cannot be <code>Copyable</code>. Two copies would be cleaned up twice.</p>
 <h2 id="reading-needs-no-copy">Reading needs no copy</h2>
 <p>A parameter of type <code>T</code> reads the caller&rsquo;s value. So calls do not copy, even for large values.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Buffer</span> <span class="p">{</span>
@@ -217,7 +217,7 @@
 <ul>
 <li><code>===</code> asks whether two such objects are the same one.</li>
 <li>An object with identity is never copied, only moved. It stays the same object when it moves.</li>
-<li>It still has one owner. <code>@reference</code> does not make it shared. To have several owners, put it into a <a href="/handbook/resources/shared/"><code>Shared</code></a>.</li>
+<li>It still has one owner. <code>@reference</code> does not make it shared. To have several owners, put it into a <a href="/handbook/concurrency/shared/"><code>Shared</code></a>.</li>
 </ul>
 <h2 id="restrictions">Restrictions</h2>
 <ul>
