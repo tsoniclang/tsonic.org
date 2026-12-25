@@ -1,11 +1,13 @@
 {{- $here := .RelPermalink -}}
 {{- range where .Site.Mounts "Name" "Handbook" -}}
 {{- range .Nav }}
-<h2>{{ .Title }}</h2>
+<details{{ range .Children }}{{ if eq .Url $here }} open{{ end }}{{ end }}>
+<summary>{{ .Title }}</summary>
 <ul>
 {{- range .Children }}
 <li><a href="{{ .Url }}"{{ if eq .Url $here }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
 {{- end }}
 </ul>
+</details>
 {{- end -}}
 {{- end }}
