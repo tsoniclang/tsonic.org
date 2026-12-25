@@ -5,15 +5,18 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { test } from "node:test";
 
-const root = join(import.meta.dirname, "..");
+import { book, chapters, root } from "./chapters.mjs";
 const site = join(root, "public");
-const book = join(root, "../tsonic/docs/handbook");
 const read = path => readFileSync(join(site, path), "utf8");
 const pages = readdirSync(site, { recursive: true }).filter(name => name.endsWith(".html"));
-const chapters = readdirSync(book).filter(name => name.endsWith(".md") && name !== "README.md").map(name => name.slice(0, -3));
 
 test("every chapter is a page and is in the contents", () => {
     assert.ok(chapters.length > 40);
+    const redirects = readFileSync(join(root, "netlify.toml"), "utf8");
+    for (const chapter of chapters) {
+        const old = chapter.split("/").at(-1);
+        assert.ok(redirects.includes(`from = "/handbook/${old}/"\n  to = "/handbook/${chapter}/"\n  status = 301`), chapter);
+    }
     for (const place of ["index.html", "handbook/index.html"]) {
         const contents = read(place);
         for (const chapter of chapters) assert.ok(contents.includes(`href="/handbook/${chapter}/"`), `${place}: ${chapter}`);
@@ -23,15 +26,15 @@ test("every chapter is a page and is in the contents", () => {
 
 test("previous and next lead through all chapters", () => {
     const seen = [];
-    let next = "from-typescript";
+    let next = chapters[0];
     while (next !== undefined) {
         assert.ok(!seen.includes(next), next);
         const page = read(`handbook/${next}/index.html`);
-        assert.equal(/Previous: <a href="\/handbook\/([^/]+)\/">/.exec(page)?.[1], seen.at(-1), next);
+        assert.equal(/Previous: <a href="\/handbook\/([^"]+)\/">/.exec(page)?.[1], seen.at(-1), next);
         seen.push(next);
-        next = /Next: <a href="\/handbook\/([^/]+)\/">/.exec(page)?.[1];
+        next = /Next: <a href="\/handbook\/([^"]+)\/">/.exec(page)?.[1];
     }
-    assert.deepEqual(seen.toSorted(), chapters.toSorted());
+    assert.deepEqual(seen, chapters);
 });
 
 test("every link inside the site leads to a page and a heading", () => {
