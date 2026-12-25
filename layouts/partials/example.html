@@ -1,0 +1,22 @@
+{{- $data := .Attributes -}}
+{{- $file := $data.file -}}
+<figure class="example"{{ with $file }} data-file="{{ . }}"{{ end }}>
+<figcaption>
+<span class="kind">{{ .Type | upper }}</span>
+{{ with $file }}<span class="file">{{ . }}</span>{{ end }}
+{{ with $data.project }}<span class="project">{{ . }}</span>{{ end }}
+<div class="actions"><button data-copy title="Copy code">{{ partial "icon.html" "copy" }}<span>Copy</span></button>
+{{ with $file }}<button data-download aria-label="Download {{ . }}" title="Download {{ . }}">{{ partial "icon.html" "download" }}</button>{{ end }}</div>
+</figcaption>
+{{- $source := .Inner -}}
+{{- if and (not $file) (eq .Type "ts") -}}
+{{- $parts := split .Inner "// ---\n" -}}
+{{- $source = index $parts (sub (len $parts) 1) -}}
+{{- end -}}
+{{ highlight (printf "%s\n" $source) .Type "" }}
+{{- if $data.call }}
+<div class="outcome"><code>{{ $data.call }}</code> {{ if $data.throws }}<span>throws</span> <samp>{{ $data.throws }}</samp>{{ else }}<span>gives</span> <samp>{{ $data.gives }}</samp>{{ end }}</div>
+{{- else if $data.result }}<div class="outcome">{{ partial "icon.html" "check" }} Compiles</div>
+{{- else if $data.refused }}<div class="outcome refused">{{ partial "icon.html" "error" }} Refused <samp>{{ $data.refused }}</samp></div>
+{{- end }}
+</figure>

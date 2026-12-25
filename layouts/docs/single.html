@@ -1,24 +1,23 @@
 {{ define "main" }}
-<nav class="side" aria-label="Chapters">{{ partial "contents.html" (dict "page" .) }}</nav>
-<main>
-{{ .Content }}
 {{- $here := .RelPermalink -}}
 {{- $before := "" -}}
 {{- $after := "" -}}
 {{- $last := "" -}}
+{{- $group := "" -}}
 {{- range where .Site.Mounts "Name" "Handbook" -}}
 {{- range .Nav -}}
+{{- $name := .Title -}}
 {{- range .Children -}}
-{{- if eq .Url $here }}{{ $before = $last }}{{ end -}}
+{{- if eq .Url $here }}{{ $before = $last }}{{ $group = $name }}{{ end -}}
 {{- if and $last (eq $last.Url $here) }}{{ $after = . }}{{ end -}}
 {{- $last = . -}}
 {{- end -}}
 {{- end -}}
 {{- end }}
-<p class="step">
-{{ with $before }}Previous: <a href="{{ .Url }}">{{ .Title }}</a><br>{{ end }}
-{{ with $after }}Next: <a href="{{ .Url }}">{{ .Title }}</a><br>{{ end }}
-{{ with .Params.editURL }}<a href="{{ . }}">Source of this page</a>{{ end }}
-</p>
-</main>
+{{ with $group }}<div class="trail"><a href="/handbook/">Handbook</a> {{ partial "icon.html" "right" }} {{ . }}</div>{{ end }}
+{{ partial "article.html" . }}
+<nav class="steps" aria-label="Adjacent chapters">
+{{ with $before }}<a rel="prev" href="{{ .Url }}"><small>{{ partial "icon.html" "left" }} Previous</small>{{ .Title }}</a>{{ end }}
+{{ with $after }}<a rel="next" href="{{ .Url }}"><small>Next {{ partial "icon.html" "right" }}</small>{{ .Title }}</a>{{ end }}
+</nav>
 {{ end }}

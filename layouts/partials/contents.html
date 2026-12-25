@@ -1,10 +1,10 @@
-{{- $page := .page -}}
-{{- range where .page.Site.Mounts "Name" "Handbook" -}}
+{{- $here := .RelPermalink -}}
+{{- range where .Site.Mounts "Name" "Handbook" -}}
 {{- range .Nav }}
-<p>{{ .Title }}</p>
+<h2>{{ .Title }}</h2>
 <ul>
 {{- range .Children }}
-<li>{{ if eq .Url $page.RelPermalink }}<b aria-current="page">{{ .Title }}</b>{{ else }}<a href="{{ .Url }}">{{ .Title }}</a>{{ end }}</li>
+<li><a href="{{ .Url }}"{{ if eq .Url $here }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
 {{- end }}
 </ul>
 {{- end -}}
