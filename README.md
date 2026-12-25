@@ -9,7 +9,8 @@ repository in `docs/handbook`.
 The contents page in `docs/handbook/README.md` of the compiler repository
 sets the order. A chapter in `SUBJECT/CHAPTER.md` has the address
 `/handbook/SUBJECT/CHAPTER/`. Each old chapter address redirects to the
-same chapter in its subject. The site checks all chapters on disk, in the
+same chapter in its subject. The old names `failure` and `hkt` lead to
+`failure/errors-in-programs` and `types/type-constructors`. The site checks all chapters on disk, in the
 contents, in the search index and in the previous and next links.
 
 ## Build
