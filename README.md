@@ -1,31 +1,35 @@
 # tsonic.org
 
-The source of [tsonic.org](https://tsonic.org). The site has the first page
-(`docs/home`) and the handbook of the language, which is in the `tsonic`
-repository in `docs/handbook`.
+[Tsonic.org](https://tsonic.org) displays the language handbook from
+`tsonic/docs/handbook`. The home page uses the same `start/overview.md` as
+the first chapter. Both show the same examples and lead to installation.
 
 ## Handbook navigation
 
-The contents page in `docs/handbook/README.md` of the compiler repository
-sets the order. A chapter in `SUBJECT/CHAPTER.md` has the address
-`/handbook/SUBJECT/CHAPTER/`. Each old chapter address redirects to the
-same chapter in its subject. The old names `failure` and `hkt` lead to
-`failure/errors-in-programs` and `types/type-constructors`. When a subject index occupies an old address,
-its redirect must take precedence over the generated page. The site checks
-these redirects and their destinations, the chapters on disk, the contents,
-the search index and the previous and next links.
+The contents in `docs/handbook/README.md` of the compiler repository set the
+groups and order. A source file `SUBJECT/CHAPTER.md` becomes
+`/handbook/SUBJECT/CHAPTER/`. Its title, introduction and specification
+links come from the front matter. The current group stays open in the
+chapter list. Previous and next links follow the contents across groups.
+
+When moving a chapter, update `netlify.toml` so both its original short
+address and its previous address point straight to the new one. If a
+generated subject page occupies an old address, set `force = true` on the
+redirect. The tests check the original addresses, their destinations,
+chapter order, search results and links within the site.
 
 ## Build
 
-The site is made with [Tsumo](https://github.com/tsoniclang/tsumo). Put the
-repositories `tsonic` and `tsumo` beside this one and build Tsumo first:
+Put `tsonic` and [Tsumo](https://github.com/tsoniclang/tsumo) beside this
+repository. Build Tsumo first. Set `TSUMO` to its repository folder to use
+a build from another location.
 
 ```sh
 cd ../tsumo && npm install && npm run build
 cd ../tsonic.org && npm run build && npm test
 ```
 
-`TSUMO` names another folder for Tsumo. To see changes while writing:
+To see changes while writing, run the server from the site repository.
 
 ```sh
 node ../tsumo/out/js/start.mjs server
@@ -33,28 +37,34 @@ node ../tsumo/out/js/start.mjs server
 
 | File | Contents |
 | --- | --- |
-| `docs/home/README.md` | the first page |
-| `layouts/` | the templates |
-| `static/` | style, search and icon |
-| `tsumo.docs.json` | the folders with documents |
-| `test/handbook/chapters.mjs` | order of the contents and complete chapter inventory |
-| `test/handbook/pages.test.mjs` | page links, navigation, search, samples and reproducibility |
-| `netlify.toml` | hosting settings and permanent redirects for existing links |
-| `public/` | the result, committed |
-| `handbook.commit` | the commit of `tsonic` with the handbook that is in `public/` |
+| `layouts/` | Page templates and rendering of examples |
+| `static/` | Style sheet, browser script and icon |
+| `tsumo.docs.json` | Handbook location and search settings |
+| `test/handbook/chapters.mjs` | Chapter inventory and contents order |
+| `test/handbook/pages.test.mjs` | Navigation, links, redirects, samples, search and reproducibility |
+| `netlify.toml` | Hosting settings and permanent redirects |
+| `public/` | Committed site |
+| `handbook.commit` | Last compiler repository commit that changed the handbook used for this build |
 
-## Samples
+## Examples
 
-`npm run samples` compiles and runs the samples of the first page.
-`TSONIC_JS` names the compiler, as for `scripts/handbook.mjs` in `tsonic`,
-which does the same for the handbook. With `--write` it replaces the error
-messages in the text.
+Set `TSONIC_JS` to `dist/start.mjs` in a built `tsonic-js`. Run
+`npm run samples` for the overview. To check the full handbook, put
+`node-js`, `globals-js` and `libs` beside `tsonic` or point
+`TSONIC_NODE_JS`, `TSONIC_GLOBALS_JS` and `TSONIC_JSON` at their package
+folders. The default JSON package folder is `../libs/json`.
 
-A template removes the lines above `// ---` from a sample.
+```sh
+node ../tsonic/scripts/handbook.mjs
+```
+
+An example shows the entire file. Copy and download use the displayed
+source. A refused example shows the compiler message below it. Run the
+checker with `--write` to update the messages after confirming the expected
+codes.
 
 ## Deployment
 
-Netlify publishes the committed `public/` folder and builds nothing. After a
-change of the handbook the site has to be built again. `npm test` builds it
-into an empty folder, compares every file with `public/`, and names both
-commits if the committed site has an older handbook.
+Netlify serves the committed `public/` folder. After a handbook change,
+rebuild the site and commit `public/` and `handbook.commit` together.
+`npm test` builds into an empty folder and compares every file.

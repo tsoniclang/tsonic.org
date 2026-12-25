@@ -1,20 +1,43 @@
+{{- $page := . -}}
+{{- if .IsHome }}{{ $page = .Site.GetPage "/handbook/start/overview/" }}{{ end -}}
 <!doctype html>
 <html lang="{{ .Site.LanguageCode }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}Tsonic{{ else }}{{ .Title }} - Tsonic{{ end }}</title>
+<title>{{ .Title }}{{ if not .IsHome }} · Tsonic{{ end }}</title>
+{{ with $page.Description }}<meta name="description" content="{{ . }}">{{ end }}
 <link rel="icon" href="{{ relURL "favicon.svg" }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ relURL "style.css" }}">
-<script defer src="{{ relURL "search.js" }}"></script>
+<script src="{{ relURL "search.js" }}"></script>
 </head>
-<body{{ if not .IsHome }} class="book"{{ end }}>
-<header>
-<a href="{{ relURL "/" }}">Tsonic</a>
-<a href="{{ relURL "/handbook/" }}">Handbook</a>
-<a href="https://github.com/tsoniclang/tsonic">Source</a>
-<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
-</header>
-{{ block "main" . }}{{ end }}
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters">{{ partial "icon.html" "menu" }}</button>
+<a class="brand" href="{{ relURL "/" }}"><img src="{{ relURL "favicon.svg" }}" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="{{ relURL "/handbook/" }}">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">{{ partial "icon.html" "search" }}<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub">{{ partial "icon.html" "git" }}<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">{{ partial "contents.html" $page }}</nav>
+<main id="article" tabindex="-1">
+{{ block "main" $page }}{{ end }}
+</main>
+<aside aria-label="Page outline and references">
+{{ with $page.TableOfContents }}<h2>On this page</h2>{{ . }}{{ end }}
+{{ with $page.Params.spec }}<section class="references"><h2>Specification</h2>
+{{ range . }}<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/{{ . }}">{{ if eq . "HLD.md" }}High-level design{{ else }}{{ replaceRE "^[0-9]+-" "" (path.BaseName .) | lower | humanize }}{{ end }} {{ partial "icon.html" "external" }}</a>{{ end }}
+</section>{{ end }}
+{{ with $page.Params.editURL }}<a class="source" href="{{ . }}">Page source {{ partial "icon.html" "external" }}</a>{{ end }}
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog">{{ partial "icon.html" "search" }}<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search">{{ partial "icon.html" "close" }}</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
 </body>
 </html>

@@ -1,24 +1,3 @@
 {{ define "main" }}
-<nav class="side" aria-label="Chapters">{{ partial "contents.html" (dict "page" .) }}</nav>
-<main>
-{{ .Content }}
-{{- $here := .RelPermalink -}}
-{{- $before := "" -}}
-{{- $after := "" -}}
-{{- $last := "" -}}
-{{- range where .Site.Mounts "Name" "Handbook" -}}
-{{- range .Nav -}}
-{{- range .Children -}}
-{{- if eq .Url $here }}{{ $before = $last }}{{ end -}}
-{{- if and $last (eq $last.Url $here) }}{{ $after = . }}{{ end -}}
-{{- $last = . -}}
-{{- end -}}
-{{- end -}}
-{{- end }}
-<p class="step">
-{{ with $before }}Previous: <a href="{{ .Url }}">{{ .Title }}</a><br>{{ end }}
-{{ with $after }}Next: <a href="{{ .Url }}">{{ .Title }}</a><br>{{ end }}
-{{ with .Params.editURL }}<a href="{{ . }}">Source of this page</a>{{ end }}
-</p>
-</main>
+{{ partial "chapter.html" . }}
 {{ end }}
