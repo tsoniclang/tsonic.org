@@ -4,6 +4,14 @@ The source of [tsonic.org](https://tsonic.org). The site has the first page
 (`docs/home`) and the handbook of the language, which is in the `tsonic`
 repository in `docs/handbook`.
 
+## Handbook navigation
+
+The contents page in `docs/handbook/README.md` of the compiler repository
+sets the order. A chapter in `SUBJECT/CHAPTER.md` has the address
+`/handbook/SUBJECT/CHAPTER/`. Each old chapter address redirects to the
+same chapter in its subject. The site checks all chapters on disk, in the
+contents, in the search index and in the previous and next links.
+
 ## Build
 
 The site is made with [Tsumo](https://github.com/tsoniclang/tsumo). Put the
@@ -26,6 +34,9 @@ node ../tsumo/out/js/start.mjs server
 | `layouts/` | the templates |
 | `static/` | style, search and icon |
 | `tsumo.docs.json` | the folders with documents |
+| `test/handbook/chapters.mjs` | order of the contents and complete chapter inventory |
+| `test/handbook/pages.test.mjs` | page links, navigation, search, samples and reproducibility |
+| `netlify.toml` | hosting settings and permanent redirects for existing links |
 | `public/` | the result, committed |
 | `handbook.commit` | the commit of `tsonic` with the handbook that is in `public/` |
 
