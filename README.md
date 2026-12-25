@@ -10,8 +10,10 @@ The contents page in `docs/handbook/README.md` of the compiler repository
 sets the order. A chapter in `SUBJECT/CHAPTER.md` has the address
 `/handbook/SUBJECT/CHAPTER/`. Each old chapter address redirects to the
 same chapter in its subject. The old names `failure` and `hkt` lead to
-`failure/errors-in-programs` and `types/type-constructors`. The site checks all chapters on disk, in the
-contents, in the search index and in the previous and next links.
+`failure/errors-in-programs` and `types/type-constructors`. When a subject index occupies an old address,
+its redirect must take precedence over the generated page. The site checks
+these redirects and their destinations, the chapters on disk, the contents,
+the search index and the previous and next links.
 
 ## Build
 

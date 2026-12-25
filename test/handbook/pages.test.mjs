@@ -52,6 +52,23 @@ test("every link inside the site leads to a page and a heading", () => {
     assert.deepEqual(missing, []);
 });
 
+test("a generated subject page cannot hide a permanent redirect from an old chapter", () => {
+    const config = readFileSync(join(root, "netlify.toml"), "utf8");
+    const redirects = new Map();
+    for (const rule of config.split(/^\s*\[\[redirects\]\]\s*$/m).slice(1)) {
+        const from = /^\s*from\s*=\s*"([^"]+)"/m.exec(rule)?.[1];
+        if (!from?.startsWith("/handbook/")) continue;
+        const to = /^\s*to\s*=\s*"([^"]+)"/m.exec(rule)?.[1];
+        assert.ok(to && existsSync(join(site, to, "index.html")), from);
+        assert.match(rule, /^\s*status\s*=\s*301\s*$/m, from);
+        if (existsSync(join(site, from, "index.html"))) assert.match(rule, /^\s*force\s*=\s*true\s*$/m, from);
+        redirects.set(from, to);
+    }
+    assert.equal(redirects.get("/handbook/failure/"), "/handbook/failure/errors-in-programs/");
+    assert.equal(redirects.get("/handbook/ownership/"), "/handbook/ownership/ownership/");
+    assert.equal(redirects.get("/handbook/types/"), "/handbook/reference/types/");
+});
+
 test("samples hide their declarations and refused ones show the error", () => {
     for (const page of pages) assert.doesNotMatch(read(page), /\/\/ ---<\/span>/, page);
     for (const chapter of chapters) {
