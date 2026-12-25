@@ -10,32 +10,40 @@ const site = join(root, "public");
 const read = path => readFileSync(join(site, path), "utf8");
 const pages = readdirSync(site, { recursive: true }).filter(name => name.endsWith(".html"));
 
-test("every chapter is a page and is in the contents", () => {
-    assert.ok(chapters.length > 40);
-    const redirects = readFileSync(join(root, "netlify.toml"), "utf8");
-    const previous = new Map([["failure/errors-in-programs", "failure"], ["types/type-constructors", "hkt"]]);
-    for (const chapter of chapters) {
-        const old = previous.get(chapter) ?? chapter.split("/").at(-1);
-        assert.ok(redirects.includes(`from = "/handbook/${old}/"\n  to = "/handbook/${chapter}/"\n  status = 301`), chapter);
+test("the home page shows the first chapter and its navigation", () => {
+    const main = path => /<main [^>]+>([^]*?)<\/main>/.exec(read(path))?.[1] ?? assert.fail(path);
+    assert.equal(chapters[0], "start/overview");
+    assert.equal(main("index.html"), main("handbook/start/overview/index.html"));
+});
+
+test("the complete contents follow the handbook order and open the current group", () => {
+    assert.ok(chapters.length > 100);
+    for (const chapter of [null, ...chapters]) {
+        const page = read(chapter ? `handbook/${chapter}/index.html` : "handbook/index.html");
+        const nav = /<nav id="chapters"[^>]*>([^]*?)<\/nav>/.exec(page)?.[1] ?? assert.fail(chapter);
+        const listed = [...nav.matchAll(/<a href="\/handbook\/([^"]+)\/"/g)].map(link => link[1]);
+        assert.deepEqual(listed, chapters, chapter);
+        if (!chapter) continue;
+        const open = [...nav.matchAll(/<details open>([^]*?)<\/details>/g)];
+        assert.equal(open.length, 1, chapter);
+        const current = `href="/handbook/${chapter}/" aria-current="page"`;
+        assert.ok(open[0][1].includes(current), chapter);
+        assert.equal(nav.match(/aria-current="page"/g)?.length, 1, chapter);
+        assert.ok(page.includes("<h2>On this page</h2>"), chapter);
+        assert.ok(page.includes("<h2>Specification</h2>"), chapter);
     }
-    for (const place of ["index.html", "handbook/index.html"]) {
-        const contents = read(place);
-        for (const chapter of chapters) assert.ok(contents.includes(`href="/handbook/${chapter}/"`), `${place}: ${chapter}`);
-    }
-    for (const chapter of chapters) assert.match(read(`handbook/${chapter}/index.html`), /<b aria-current="page">/);
+    const home = read("index.html");
+    for (const chapter of chapters) assert.ok(home.includes(`href="/handbook/${chapter}/"`), chapter);
 });
 
 test("previous and next lead through all chapters", () => {
-    const seen = [];
-    let next = chapters[0];
-    while (next !== undefined) {
-        assert.ok(!seen.includes(next), next);
-        const page = read(`handbook/${next}/index.html`);
-        assert.equal(/Previous: <a href="\/handbook\/([^"]+)\/">/.exec(page)?.[1], seen.at(-1), next);
-        seen.push(next);
-        next = /Next: <a href="\/handbook\/([^"]+)\/">/.exec(page)?.[1];
+    for (const [index, chapter] of chapters.entries()) {
+        const page = read(`handbook/${chapter}/index.html`);
+        const previous = /<a rel="prev" href="\/handbook\/([^"]+)\/">/.exec(page)?.[1];
+        const next = /<a rel="next" href="\/handbook\/([^"]+)\/">/.exec(page)?.[1];
+        assert.equal(previous, chapters[index - 1], chapter);
+        assert.equal(next, chapters[index + 1], chapter);
     }
-    assert.deepEqual(seen, chapters);
 });
 
 test("every link inside the site leads to a page and a heading", () => {
@@ -52,7 +60,24 @@ test("every link inside the site leads to a page and a heading", () => {
     assert.deepEqual(missing, []);
 });
 
-test("a generated subject page cannot hide a permanent redirect from an old chapter", () => {
+// Published chapter addresses before and after the introduction of subject folders.
+const previous = [
+    "basics/absence", "basics/classes", "basics/control", "basics/functions", "basics/modules",
+    "basics/numbers", "basics/regular-expressions", "basics/text", "basics/variables",
+    "collections/arrays", "collections/lists", "collections/maps", "collections/slices",
+    "compile-time/ast", "compile-time/code", "compile-time/comptime", "compile-time/static",
+    "concurrency/async", "concurrency/locks", "concurrency/sequences", "concurrency/shared", "concurrency/threads",
+    "failure/cleanup", "failure/errors-in-programs", "failure/finish",
+    "libraries/embedding", "libraries/external", "libraries/packages",
+    "ownership/closures", "ownership/copying", "ownership/origins", "ownership/ownership",
+    "ownership/partial", "ownership/places", "ownership/views",
+    "reference/errors", "reference/library", "reference/targets", "reference/types",
+    "start/from-typescript", "start/install", "start/restrictions",
+    "types/generics", "types/interfaces", "types/operators", "types/overloads", "types/patterns",
+    "types/records", "types/type-constructors", "types/unions"
+];
+
+test("both published addresses reach the same chapter in at most one redirect", () => {
     const config = readFileSync(join(root, "netlify.toml"), "utf8");
     const redirects = new Map();
     for (const rule of config.split(/^\s*\[\[redirects\]\]\s*$/m).slice(1)) {
@@ -62,18 +87,67 @@ test("a generated subject page cannot hide a permanent redirect from an old chap
         assert.ok(to && existsSync(join(site, to, "index.html")), from);
         assert.match(rule, /^\s*status\s*=\s*301\s*$/m, from);
         if (existsSync(join(site, from, "index.html"))) assert.match(rule, /^\s*force\s*=\s*true\s*$/m, from);
+        assert.ok(!redirects.has(from), from);
         redirects.set(from, to);
     }
-    assert.equal(redirects.get("/handbook/failure/"), "/handbook/failure/errors-in-programs/");
+    const active = new Set(chapters.map(name => `/handbook/${name}/`));
+    for (const [from, to] of redirects) {
+        assert.ok(!active.has(from), from);
+        assert.ok(active.has(to), to);
+    }
+    const aliases = { "failure/errors-in-programs": "failure", "types/type-constructors": "hkt" };
+    for (const chapter of previous) {
+        const old = `/handbook/${chapter}/`;
+        const early = `/handbook/${aliases[chapter] ?? chapter.split("/").at(-1)}/`;
+        assert.equal(redirects.get(early), active.has(old) ? old : redirects.get(old), early);
+        assert.ok(active.has(redirects.get(early)), early);
+    }
+    assert.equal(redirects.get("/handbook/failure/"), "/handbook/errors/throwing/");
     assert.equal(redirects.get("/handbook/ownership/"), "/handbook/ownership/ownership/");
     assert.equal(redirects.get("/handbook/types/"), "/handbook/reference/types/");
+    assert.equal(redirects.get("/handbook/library/"), "/handbook/reference/names/");
 });
 
-test("samples hide their declarations and refused ones show the error", () => {
-    for (const page of pages) assert.doesNotMatch(read(page), /\/\/ ---<\/span>/, page);
+function plain(html) {
+    return html.replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">")
+        .replaceAll("&quot;", '"').replaceAll("&apos;", "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+        .replaceAll("&amp;", "&");
+}
+
+test("copy and download use complete source files and refusals show the compiler message", () => {
     for (const chapter of chapters) {
-        const refused = readFileSync(join(book, chapter + ".md"), "utf8").match(/^```ts fails/gm)?.length ?? 0;
-        assert.equal(read(`handbook/${chapter}/index.html`).match(/<pre class="said">/g)?.length ?? 0, refused, chapter);
+        const source = readFileSync(join(book, chapter + ".md"), "utf8");
+        const page = read(`handbook/${chapter}/index.html`);
+        const blocks = [...source.matchAll(/^```([^\n]+)\n([^]*?)^```$/gm)];
+        const examples = blocks.filter(([, info]) => info !== "errors");
+        const rendered = [...page.matchAll(/<figure class="example"([^>]*)>([^]*?)<\/figure>/g)];
+        assert.equal(rendered.length, examples.length, chapter);
+        for (const [i, [, info, code]] of examples.entries()) {
+            const [, attributes, figure] = rendered[i];
+            const where = chapter + " " + info;
+            const unescaped = info.replace(/\\([\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e])/g, "$1");
+            const attributesOf = [...unescaped.matchAll(/(\w+)=(?:"([^"]*)"|'([^']*)')/g)];
+            const fields = Object.fromEntries(attributesOf.map(([, key, first, second]) => [key, first ?? second]));
+            const { file, call, gives, throws, prints, refused, result } = fields;
+            assert.equal(/data-file="([^"]+)"/.exec(attributes)?.[1], file, where);
+            assert.equal(figure.includes("data-download"), !!file, where);
+            assert.ok(figure.includes("data-copy"), where);
+            const displayed = /<pre\b[^>]*><code\b[^>]*>([^]*?)<\/code><\/pre>/.exec(figure)?.[1] ?? assert.fail(where);
+            assert.doesNotMatch(code, /^\/\/ ---$/m, where);
+            assert.equal(plain(displayed), code, where);
+            if (call) {
+                assert.equal(plain(/<code>([^]*?)<\/code>/.exec(figure)?.[1] ?? ""), call, where);
+                assert.ok(figure.includes(throws === undefined ? "<span>gives</span>" : "<span>throws</span>"), where);
+            }
+            const value = gives ?? throws ?? (prints === "" ? "nothing" : prints?.replaceAll("\\n", "\n"));
+            if (value !== undefined) assert.equal(plain(/<samp>([^]*?)<\/samp>/.exec(figure)?.[1] ?? ""), value, where);
+            if (result) assert.ok(figure.includes("Compiles"), where);
+            if (refused) assert.ok(figure.includes(`Refused <samp>${refused}</samp>`), where);
+        }
+        const errors = blocks.filter(([, info]) => info === "errors").map(([, , text]) => text.trimEnd());
+        assert.equal(errors.length, examples.filter(([, info]) => /\brefused=/.test(info)).length, chapter);
+        const shown = [...page.matchAll(/<div class="diagnostic"><strong>[^]*?Compiler error<\/strong><pre[^>]*>([^]*?)<\/pre>/g)];
+        assert.deepEqual(shown.map(match => plain(match[1])), errors, chapter);
     }
 });
 

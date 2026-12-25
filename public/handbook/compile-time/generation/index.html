@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generating a function for a type · Tsonic</title>
+<meta name="description" content="A library can inspect one type at compile time and generate operations for its fields. The running program then uses ordinary field access on each value.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/search.js"></script>
+</head>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
+<ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
+</ul>
+</details>
+<details>
+<summary>Basics</summary>
+<ul>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
+</ul>
+</details>
+<details>
+<summary>Functions and control flow</summary>
+<ul>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
+</ul>
+</details>
+<details>
+<summary>Collections</summary>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
+</ul>
+</details>
+<details>
+<summary>Generics</summary>
+<ul>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
+</ul>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
+<ul>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
+</ul>
+</details>
+<details>
+<summary>Async and threads</summary>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
+</ul>
+</details>
+<details open>
+<summary>Compile time</summary>
+<ul>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/" aria-current="page">Generating a function for a type</a></li>
+</ul>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details>
+<summary>Reference</summary>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
+</ul>
+</details>
+</nav>
+<main id="article" tabindex="-1">
+
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Compile time</div>
+
+<h1>Generating a function for a type</h1>
+<p class="lead">A library can inspect one type at compile time and generate operations for its fields. The running program then uses ordinary field access on each value.</p>
+<article><h2 id="choose-an-operation-for-each-type">Choose an operation for each type <a class="anchor" href="#choose-an-operation-for-each-type" aria-label="Link to Choose an operation for each type">#</a></h2>
+<p>The helper below produces a function for a list or a fixed array. A list needs a read of its current count. A fixed array already has a length in its type.</p>
+<figure class="example" data-file="length.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">length.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download length.ts" title="Download length.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">lengthBody</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="nc">Source</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;items =&gt; items.count&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">`items =&gt; ${type.length}`</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a list or array&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> length<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">lengthBody</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>items<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sizes</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">10</span><span class="p">,</span> <span class="m">20</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> row <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${length(list)} and ${length(row)}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>sizes()</code> <span>gives</span> <samp>&#34;2 and 3&#34;</samp></div>
+</figure>
+<p>The compiler checks <code>length</code> with the declared function type. Once <code>T</code> is known, it checks the generated arrow with that particular type. The two calls produce different bodies.</p>
+<h2 id="stop-when-a-type-cannot-be-handled">Stop when a type cannot be handled <a class="anchor" href="#stop-when-a-type-cannot-be-handled" aria-label="Link to Stop when a type cannot be handled">#</a></h2>
+<p>Throw a clear error in the helper when its input has the wrong form. The compiler reports it at the request. This prevents a missing case from silently producing a wrong answer.</p>
+<figure class="example" data-file="unsupported.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">unsupported.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download unsupported.ts" title="Download unsupported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">size</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a list&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;items =&gt; items.count&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">length</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">size</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>CONST04</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">const read = code&lt;(n: int32) =&gt; uint32&gt;(size(ast&lt;int32&gt;()));
+             ^ CONST04 found Throw A required compile-time evaluation failed. Expected a list</pre></div>
+<h2 id="give-an-unnamed-type-a-local-name">Give an unnamed type a local name <a class="anchor" href="#give-an-unnamed-type-a-local-name" aria-label="Link to Give an unnamed type a local name">#</a></h2>
+<p>Put references from the description into <code>types</code>. The names before the arrow correspond to those references in order. Here <code>Column</code> stands for the exact type of the first field, even though the field type has no alias.</p>
+<figure class="example" data-file="column.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">column.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download column.ts" title="Download column.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Row</span> <span class="o">=</span> <span class="p">{</span> items<span class="o">:</span> <span class="p">{</span> price<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">readItems</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="nc">Source</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> field<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">FieldAst</span><span class="o">&gt;</span> <span class="o">=</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        text<span class="o">:</span> <span class="s">&quot;&lt;Column&gt;(row) =&gt; { const c: borrow&lt;Column&gt; = row.items; return c.count; }&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        types<span class="o">:</span> <span class="p">[</span>field<span class="p">.</span><span class="k">type</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> length <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">Row</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">readItems</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">Row</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">length</span><span class="p">(</span><span class="p">{</span> items<span class="o">:</span> <span class="p">[</span><span class="p">{</span> price<span class="o">:</span> <span class="m">30</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span> price<span class="o">:</span> <span class="m">45</span> <span class="p">}</span><span class="p">]</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>count()</code> <span>gives</span> <samp>2</samp></div>
+</figure>
+<p>The generated function has fixed types. Its leading names do not introduce generic parameters. Use parentheses around its inputs when supplying names. A duplicate name, a name already visible here or a different number of names and references gives <code>CODE05</code>.</p>
+<h2 id="check-the-number-of-names">Check the number of names <a class="anchor" href="#check-the-number-of-names" aria-label="Link to Check the number of names">#</a></h2>
+<p>This text introduces <code>Column</code> without supplying a reference. Supply the reference as above or leave out the name when the text never uses it.</p>
+<figure class="example" data-file="names.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">names.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download names.ts" title="Download names.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="kt">number</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">        text<span class="o">:</span> <span class="s">&quot;&lt;Column&gt;(n) =&gt; n&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        types<span class="o">:</span> <span class="p">[</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>CODE05</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">const read = code&lt;(n: int32) =&gt; int32&gt;({
+             ^ CODE05 The names in &lt; and &gt; do not fit the types of this `code`. Write one name in &lt; and &gt; for each type that `code` gets.</pre></div>
+<h2 id="write-a-csv-file-from-a-record">Write a CSV file from a record <a class="anchor" href="#write-a-csv-file-from-a-record" aria-label="Link to Write a CSV file from a record">#</a></h2>
+<p>A spreadsheet needs one heading for each field and one cell for each value in the same order. The <a href="/handbook/compile-time/fields/">record description</a> supplies both. The compiler builds the header and chooses how to write each field. The program supplies the actual data.</p>
+<figure class="example" data-file="csv.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">csv.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download csv.ts" title="Download csv.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">cell</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>text<span class="p">.</span><span class="nf">contains</span><span class="p">(</span><span class="s">&quot;,&quot;</span><span class="p">)</span> <span class="o">|</span><span class="o">|</span> text<span class="p">.</span><span class="nf">contains</span><span class="p">(</span><span class="s">'&quot;'</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">|</span><span class="o">|</span> text<span class="p">.</span><span class="nf">contains</span><span class="p">(</span><span class="s">&quot;\r&quot;</span><span class="p">)</span> <span class="o">|</span><span class="o">|</span> text<span class="p">.</span><span class="nf">contains</span><span class="p">(</span><span class="s">&quot;\n&quot;</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">'&quot;'</span> <span class="o">+</span> text<span class="p">.</span><span class="nf">replaceAll</span><span class="p">(</span><span class="s">'&quot;'</span><span class="p">,</span> <span class="s">'&quot;&quot;'</span><span class="p">)</span> <span class="o">+</span> <span class="s">'&quot;'</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> text<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">header</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> field <span class="k">of</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">)</span> names<span class="p">.</span><span class="nf">add</span><span class="p">(</span>field<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> names<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;,&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">writer</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="nc">Source</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> parts<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> field <span class="k">of</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> kind <span class="o">=</span> <span class="nf">ast</span><span class="p">(</span>field<span class="p">.</span><span class="k">type</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span>kind<span class="p">)</span> <span class="o">|</span><span class="o">|</span> kind<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;null&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Cannot write CSV field &quot;</span> <span class="o">+</span> field<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> read <span class="o">=</span> <span class="s">&quot;row.&quot;</span> <span class="o">+</span> field<span class="p">.</span>name<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>kind<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;string&quot;</span><span class="p">)</span> parts<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;cell(&quot;</span> <span class="o">+</span> read <span class="o">+</span> <span class="s">&quot;)&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">else</span> parts<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">'`${'</span> <span class="o">+</span> read <span class="o">+</span> <span class="s">'}`'</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;row =&gt; &quot;</span> <span class="o">+</span> parts<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">' + &quot;,&quot; + '</span><span class="p">)</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> csv<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> write <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">writer</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">write</span><span class="p">(</span>row<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> table<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">header</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="s">&quot;\r\n&quot;</span> <span class="o">+</span> <span class="nf">csv</span><span class="p">(</span>row<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">stock</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">table</span><span class="p">(</span><span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Tea, black&quot;</span><span class="p">,</span> open<span class="o">:</span> <span class="kc">true</span><span class="p">,</span> count<span class="o">:</span> <span class="m">12</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>stock()</code> <span>gives</span> <samp>&#34;count,name,open\r\n12,\&#34;Tea, black\&#34;,true&#34;</samp></div>
+</figure>
+<p>The fields arrive in name order. The generated function uses template strings for the number <code>count</code> and the boolean <code>open</code>. Only <code>name</code> needs <code>cell</code>. The comma in the name stays inside one pair of quotes. Any quote inside the name is doubled.</p>
+<p>For more rows of the same type, write the header once and call <code>csv</code> for each row. A list, a nested record or a field that can be absent stops compilation with the field name.</p>
+<h2 id="follow-generated-calls">Follow generated calls <a class="anchor" href="#follow-generated-calls" aria-label="Link to Follow generated calls">#</a></h2>
+<p>A generated body can call a generic helper that itself needs a generated function. The compiler processes newly requested bodies in rounds. It reuses a request for the same location and enclosing application. Different locations have distinct bodies even when the text matches.</p>
+<p>A shop groups daily receipts by till. A till contains a list of amounts in cents. Generate a loop for each layer of lists. One amount needs no loop.</p>
+<figure class="example" data-file="tills.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">tills.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download tills.ts" title="Download tills.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">addition</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="nc">Source</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span> <span class="o">&amp;</span><span class="o">&amp;</span> <span class="k">type</span><span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;int32&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;amount =&gt; amount&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> loop <span class="o">=</span> <span class="s">&quot;&lt;Part&gt;(items) =&gt; { let sum = 0; &quot;</span>
+</span></span><span class="line"><span class="cl">            <span class="o">+</span> <span class="s">&quot;for (const item of items) sum += total&lt;Part&gt;(item); &quot;</span>
+</span></span><span class="line"><span class="cl">            <span class="o">+</span> <span class="s">&quot;return sum; }&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span> text<span class="o">:</span> loop<span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="k">type</span><span class="p">.</span>element<span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected cents or a list of receipts&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> total<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> add <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">addition</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">add</span><span class="p">(</span>items<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">day</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> tills<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">[</span><span class="m">100</span><span class="p">,</span> <span class="m">80</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="m">300</span><span class="p">]</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">total</span><span class="p">(</span>tills<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>day()</code> <span>gives</span> <samp>480</samp></div>
+</figure>
+<p>The first loop calls <code>total&lt;int32[]&gt;</code> for each till. The second calls <code>total&lt;int32&gt;</code> for each amount. At that point the generated function returns its argument. The compiler needs three functions regardless of how many tills the shop opens.</p>
+<p>A generator that requests a larger type on every round cannot finish. The <a href="/handbook/command-line/limits/">project limits</a> apply to the text, its evaluation, the new functions and the depth of these rounds.</p>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/compile-time/code/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Functions from text</a>
+<a rel="next" href="/handbook/modules/imports/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Files, imports and exports</a>
+</nav>
+
+
+</main>
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#choose-an-operation-for-each-type">Choose an operation for each type</a></li>
+    <li><a href="#stop-when-a-type-cannot-be-handled">Stop when a type cannot be handled</a></li>
+    <li><a href="#give-an-unnamed-type-a-local-name">Give an unnamed type a local name</a></li>
+    <li><a href="#check-the-number-of-names">Check the number of names</a></li>
+    <li><a href="#write-a-csv-file-from-a-record">Write a CSV file from a record</a></li>
+    <li><a href="#follow-generated-calls">Follow generated calls</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/23-code.md">Code <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/22-ast.md">Ast <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/07-evaluation.md">Evaluation <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/compile-time/generation.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

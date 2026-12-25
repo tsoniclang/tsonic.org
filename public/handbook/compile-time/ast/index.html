@@ -3,325 +3,489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading types and expressions in the compiler - Tsonic</title>
+<title>Reading types with ast · Tsonic</title>
+<meta name="description" content="A library that writes JSON, builds a query or checks a form needs the names and types of your fields. `ast` gives them to code that runs in the compiler.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script defer src="/search.js"></script>
+<script src="/search.js"></script>
 </head>
-<body class="book">
-<header>
-<a href="/">Tsonic</a>
-<a href="/handbook/">Handbook</a>
-<a href="https://github.com/tsoniclang/tsonic">Source</a>
-<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
-</header>
-
-<nav class="side" aria-label="Chapters">
-<p>Start</p>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
 <ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
-<li><a href="/handbook/start/install/">Installing and running</a></li>
-<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
 </ul>
-<p>Basics</p>
+</details>
+<details>
+<summary>Basics</summary>
 <ul>
-<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
-<li><a href="/handbook/basics/variables/">Variables</a></li>
-<li><a href="/handbook/basics/numbers/">Numbers</a></li>
-<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
 <li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
-<li><a href="/handbook/basics/absence/">null and undefined</a></li>
-<li><a href="/handbook/basics/functions/">Functions</a></li>
-<li><a href="/handbook/basics/control/">Control flow</a></li>
-<li><a href="/handbook/basics/classes/">Classes</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
 </ul>
-<p>Types</p>
+</details>
+<details>
+<summary>Functions and control flow</summary>
 <ul>
-<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
 <li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
-<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
-<li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
-<li><a href="/handbook/types/overloads/">Overloads</a></li>
-<li><a href="/handbook/types/operators/">Operators</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
 </ul>
-<p>Compile time</p>
+</details>
+<details>
+<summary>Collections</summary>
 <ul>
-<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
-<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
-<li><b aria-current="page">Reading types and expressions in the compiler</b></li>
-<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
-</ul>
-<p>Collections</p>
-<ul>
-<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
 <li><a href="/handbook/collections/lists/">Lists</a></li>
-<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
-<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
 </ul>
-<p>Ownership</p>
+</details>
+<details>
+<summary>Generics</summary>
 <ul>
-<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
-<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
-<li><a href="/handbook/ownership/places/">Returning a place</a></li>
-<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
 <li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
-<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
-<li><a href="/handbook/ownership/closures/">Closures</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
 </ul>
-<p>Failure</p>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
 <ul>
-<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
-<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
 </ul>
-<p>Concurrency</p>
+</details>
+<details>
+<summary>Async and threads</summary>
 <ul>
-<li><a href="/handbook/concurrency/async/">Async functions</a></li>
-<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
-<li><a href="/handbook/concurrency/threads/">Threads</a></li>
-<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
 </ul>
-<p>Outside code</p>
+</details>
+<details open>
+<summary>Compile time</summary>
 <ul>
-<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
-<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
-<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/" aria-current="page">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
 </ul>
-<p>Reference</p>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details>
+<summary>Reference</summary>
 <ul>
 <li><a href="/handbook/reference/types/">List of types</a></li>
-<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
 <li><a href="/handbook/reference/errors/">Compiler errors</a></li>
-<li><a href="/handbook/reference/targets/">Targets</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
 </ul>
+</details>
 </nav>
-<main>
-<h1 id="reading-types-and-expressions-in-the-compiler">Reading types and expressions in the compiler</h1>
-<p><code>ast&lt;T&gt;()</code> gives the structure of the type <code>T</code> as an object: its kind, its fields, its elements. Code that runs <a href="/handbook/compile-time/comptime/">in the compiler</a> can read this object and work something out from it.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">names</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;a row has to be a record&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> all<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> field <span class="k">of</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">)</span> all<span class="p">.</span><span class="nf">add</span><span class="p">(</span>field<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> all<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="p">;</span>
+<main id="article" tabindex="-1">
+
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Compile time</div>
+
+<h1>Reading types with ast</h1>
+<p class="lead">A library that writes JSON, builds a query or checks a form needs the names and types of your fields. `ast` gives them to code that runs in the compiler.</p>
+<article><h2 id="get-the-name-of-a-basic-type">Get the name of a basic type <a class="anchor" href="#get-the-name-of-a-basic-type" aria-label="Link to Get the name of a basic type">#</a></h2>
+<p>An abstract syntax tree, or AST, describes the structure of a type or an expression. Use <code>ast&lt;T&gt;()</code> to inspect a type without constructing a value of it. The result has type <code>TypeAst</code>. This is a union of descriptions. Check which description you have before reading its fields. Throw an error for a kind your code cannot handle.</p>
+<figure class="example" data-file="name.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">name.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download name.ts" title="Download name.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">basic</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="k">type</span><span class="p">.</span>name<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a basic measurement type&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">User</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">unit</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">basic</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="kt">uint16</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>unit()</code> <span>gives</span> <samp>&#34;uint16&#34;</samp></div>
+</figure>
+<p>A <code>BasicType</code> names a number type, <code>boolean</code>, <code>string</code> or <code>null</code>. The <code>comptime</code> expression leaves an ordinary string for the running program.</p>
+<h2 id="read-one-level-at-a-time">Read one level at a time <a class="anchor" href="#read-one-level-at-a-time" aria-label="Link to Read one level at a time">#</a></h2>
+<p>An <code>ArrayType</code> describes a fixed array by its length and element type. The element is a <code>TypeReference</code>, a reference to another type description. Call <code>ast</code> with the reference to inspect the next level.</p>
+<figure class="example" data-file="array.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">array.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download array.ts" title="Download array.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a fixed array&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> item <span class="o">=</span> <span class="nf">ast</span><span class="p">(</span><span class="k">type</span><span class="p">.</span>element<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span>item<span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a basic element&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${type.length} ${item.name}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">names</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">User</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// the output contains only the text</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>&ldquo;AST&rdquo; is short for abstract syntax tree, the form in which a compiler keeps a program. The object exists only while the program is compiled. A running program cannot ask for the fields of a type, and nothing in the output describes your types.</p>
-<h2 id="the-kinds-of-types">The kinds of types</h2>
-<p><code>ast&lt;T&gt;()</code> returns a <code>TypeAst</code>. That is a union, so <code>is</code> or <code>switch</code> finds the kind.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Class</th>
-					<th>For</th>
-					<th>Fields</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>BasicType</code></td>
-					<td><code>boolean</code>, numbers, <code>string</code>, <code>null</code></td>
-					<td><code>name</code>, such as <code>&quot;int32&quot;</code></td>
-			</tr>
-			<tr>
-					<td><code>ListType</code></td>
-					<td><code>T[]</code></td>
-					<td><code>element</code></td>
-			</tr>
-			<tr>
-					<td><code>ArrayType</code></td>
-					<td><code>T[N]</code></td>
-					<td><code>element</code>, <code>length</code></td>
-			</tr>
-			<tr>
-					<td><code>MapType</code></td>
-					<td><code>Map&lt;K, V&gt;</code></td>
-					<td><code>key</code>, <code>value</code></td>
-			</tr>
-			<tr>
-					<td><code>UnionType</code></td>
-					<td><code>A | B</code></td>
-					<td><code>members</code> without <code>null</code>, and <code>absent</code>, which is <code>true</code> if the union has <code>null</code></td>
-			</tr>
-			<tr>
-					<td><code>RecordType</code></td>
-					<td><code>{ … }</code></td>
-					<td><code>fields</code>, in the order of the letters</td>
-			</tr>
-			<tr>
-					<td><code>ClassType</code></td>
-					<td>a class</td>
-					<td><code>fields</code> in the order of the class, <code>construction</code>, <code>hidden</code>, <code>drop</code>, <code>finish</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>A field has a <code>name</code> and a <code>type</code>.</p>
-<p>These names need no import. A class of your own with the same name comes first.</p>
-<h2 id="going-down">Going down</h2>
-<p>The type of a field, an element or a member is a <code>TypeReference</code>. <code>ast(reference)</code> gives its structure. So a function goes down one level at a time.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Address</span> <span class="o">=</span> <span class="p">{</span> city<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> street<span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">User</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> address<span class="o">:</span> <span class="nc">Address</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">columns</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">,</span> before<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;a row has to be a record&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> all<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> field <span class="k">of</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">const</span> inner <span class="o">=</span> <span class="nf">ast</span><span class="p">(</span>field<span class="p">.</span><span class="k">type</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span>inner<span class="p">)</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="p">(</span><span class="k">const</span> name <span class="k">of</span> <span class="nf">columns</span><span class="p">(</span>inner<span class="p">,</span> before <span class="o">+</span> field<span class="p">.</span>name <span class="o">+</span> <span class="s">&quot;_&quot;</span><span class="p">)</span><span class="p">)</span> all<span class="p">.</span><span class="nf">add</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            all<span class="p">.</span><span class="nf">add</span><span class="p">(</span>before <span class="o">+</span> field<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">row</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">describe</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="kt">uint8</span><span class="p">[</span><span class="m">4</span><span class="p">]</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>row()</code> <span>gives</span> <samp>&#34;4 uint8&#34;</samp></div>
+</figure>
+<p>A <code>ListType</code> also has an <code>element</code> but no fixed length. A <code>MapType</code> has references to both its <code>key</code> and its <code>value</code>.</p>
+<figure class="example" data-file="map.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">map.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download map.ts" title="Download map.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">MapType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a map&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> key <span class="o">=</span> <span class="nf">ast</span><span class="p">(</span><span class="k">type</span><span class="p">.</span>key<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> value <span class="o">=</span> <span class="nf">ast</span><span class="p">(</span><span class="k">type</span><span class="p">.</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span>key<span class="p">)</span> <span class="o">&amp;</span><span class="o">&amp;</span> <span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span>value<span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> key<span class="p">.</span>name <span class="o">+</span> <span class="s">&quot; to a list&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>all<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected basic keys and lists&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">columns</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">User</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s">&quot;&quot;</span><span class="p">)</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A type can contain itself through a list, such as <code>children: Menu[]</code> in a class <code>Menu</code>. A function that goes down by itself has to stop there. <code>a.same(b)</code> says whether two references lead to one type.</p>
-<h2 id="always-have-an-answer-for-other-kinds">Always have an answer for other kinds</h2>
-<p>A later version of the language can have a kind of type that does not exist today. The compiler therefore asks for a way that is taken when no kind fits. Throw an error there. The error is found when the program is compiled, at the place that asked.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kind</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">indexKind</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">describe</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>indexKind()</code> <span>gives</span> <samp>&#34;string to a list&#34;</samp></div>
+</figure>
+<h2 id="separate-absence-from-other-alternatives">Separate absence from other alternatives <a class="anchor" href="#separate-absence-from-other-alternatives" aria-label="Link to Separate absence from other alternatives">#</a></h2>
+<p>A <code>UnionType</code> keeps <code>null</code> in the flag <code>absent</code>. Its list <code>members</code> contains the other types, each once. Their order is independent of how the union was written.</p>
+<figure class="example" data-file="union.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">union.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download union.ts" title="Download union.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">UnionType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a union&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> member <span class="k">of</span> <span class="k">type</span><span class="p">.</span>members<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> part <span class="o">=</span> <span class="nf">ast</span><span class="p">(</span>member<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span>part<span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a basic type&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        names<span class="p">.</span><span class="nf">add</span><span class="p">(</span>part<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">type</span><span class="p">.</span>absent<span class="p">)</span> names<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;absent&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> names<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">choices</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">describe</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="kt">string</span> <span class="o">|</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>choices()</code> <span>gives</span> <samp>&#34;int32, string, absent&#34;</samp></div>
+</figure>
+<p>The order goes from basic types to arrays, lists, maps, records, classes and unions. Within one kind the compiler compares the parts in a fixed order. Adding a member can change every later position. Never use that position as an identifier in a file or on a network.</p>
+<h2 id="keep-the-description-in-the-compiler">Keep the description in the compiler <a class="anchor" href="#keep-the-description-in-the-compiler" aria-label="Link to Keep the description in the compiler">#</a></h2>
+<p>A helper with <code>TypeAst</code> in its signature runs in the compiler. A function that returns ordinary text still needs a compile-time context for a call to that helper.</p>
+<figure class="example" data-file="runtime.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">runtime.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download runtime.ts" title="Download runtime.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">basic</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="k">type</span><span class="p">.</span>name<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;a list&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;this kind of type has no name here&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a basic type&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">kind</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="p">{</span> a<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">return comptime(kind(ast&lt;{ a: int32 }&gt;()));
-       ^ CONST04 found Throw A required compile-time evaluation failed. this kind of type has no name here</pre>
-<p>A function that returns a guess instead gives wrong results for a type that it does not know.</p>
-<h2 id="in-a-generic-function">In a generic function</h2>
-<p><code>T</code> can be a type parameter. Each type that the function is used with has a result of its own.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kind</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;a &quot;</span> <span class="o">+</span> <span class="k">type</span><span class="p">.</span>name<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;only basic types&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">name</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">basic</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> describe<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">kind</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">describe</span><span class="p">(</span><span class="s">&quot;bird&quot;</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<p><code>comptime</code> is needed in <code>describe</code>, because <code>describe</code> runs with the program and <code>kind</code> does not. Without it the compiler reports AST01.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kind</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="k">type</span><span class="p">.</span>name<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;only basic types&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">kind</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">return kind(ast&lt;int32&gt;());
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>AST01 AST01</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return basic(ast&lt;int32&gt;());
        ^ AST01 This can stand only where the compiler runs code. It has no value when the program runs. Work the result out with comptime(...), or write a parameter or a result with a type of an AST, so that only the compiler runs this function.
-return kind(ast&lt;int32&gt;());
-            ^ AST01 This can stand only where the compiler runs code. It has no value when the program runs. Work the result out with comptime(...), or write a parameter or a result with a type of an AST, so that only the compiler runs this function.</pre>
-<h2 id="classes">Classes</h2>
-<p>A class shows its public fields. <code>construction</code> says how it can be built again from them: <code>inputs</code> has the inputs of the constructor in their order, and <code>missing</code> has the public fields for which there is no input. <code>rest</code> says that an input takes <a href="/handbook/basics/functions/#any-number-of-arguments">any number of arguments</a>, so a text for <code>code</code> writes <code>...</code> before its value. An input belongs to the field with the same name and type. What the constructor does with it is not looked at. Only public constructors for which every input matches a field and none is <code>mut</code> are considered. Of these the one with the most matching fields wins. With no match or a tie, <code>construction</code> is <code>null</code>.</p>
-<p><code>hidden</code> says that there are private fields. It does not say how many or what they are called. <code>drop</code> and <code>finish</code> say that the class has a <a href="/handbook/failure/cleanup/">cleanup</a> method or one that <a href="/handbook/failure/finish/">has to be called</a>.</p>
-<h2 id="expressions">Expressions</h2>
-<p>A parameter with the type <code>ast&lt;F&gt;</code> receives the structure of an arrow function instead of the function. The caller writes an ordinary arrow function, and it is checked like one.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">User</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">text</span><span class="p">(</span>e<span class="o">:</span> <span class="nc">ExpressionAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">FieldRead</span><span class="o">&gt;</span><span class="p">(</span>e<span class="p">)</span><span class="p">)</span> <span class="k">return</span> e<span class="p">.</span>name<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">WrittenValue</span><span class="o">&gt;</span><span class="p">(</span>e<span class="p">)</span><span class="p">)</span> <span class="k">return</span> e<span class="p">.</span>text<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">OperationAst</span><span class="o">&gt;</span><span class="p">(</span>e<span class="p">)</span> <span class="o">&amp;</span><span class="o">&amp;</span> e<span class="p">.</span>inputs<span class="p">.</span>count <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">`${text(e.inputs[0])} ${e.name} ${text(e.inputs[1])}`</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;this expression is not supported&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> where<span class="o">&lt;</span><span class="nc">Row</span><span class="o">&gt;</span><span class="p">(</span>test<span class="o">:</span> ast<span class="o">&lt;</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">Row</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">boolean</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">text</span><span class="p">(</span>test<span class="p">.</span>result<span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> where<span class="o">&lt;</span><span class="nc">User</span><span class="o">&gt;</span><span class="p">(</span>u <span class="o">=</span><span class="o">&gt;</span> u<span class="p">.</span>age <span class="o">&gt;</span><span class="o">=</span> <span class="m">18</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The arrow function never runs, and it is not in the output. <code>where</code> has no parameter when the program runs.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Class</th>
-					<th>For</th>
-					<th>Fields</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>FunctionAst</code></td>
-					<td>the arrow function</td>
-					<td><code>inputs</code>, <code>result</code></td>
-			</tr>
-			<tr>
-					<td><code>InputRead</code></td>
-					<td>a parameter</td>
-					<td><code>position</code>, <code>type</code></td>
-			</tr>
-			<tr>
-					<td><code>FieldRead</code></td>
-					<td><code>x.name</code></td>
-					<td><code>object</code>, <code>name</code>, <code>type</code></td>
-			</tr>
-			<tr>
-					<td><code>WrittenValue</code></td>
-					<td>a number, a text, <code>true</code>, <code>false</code>, <code>null</code></td>
-					<td><code>text</code>, <code>type</code></td>
-			</tr>
-			<tr>
-					<td><code>OperationAst</code></td>
-					<td>an operation</td>
-					<td><code>name</code>, <code>inputs</code>, <code>type</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>The operations are</p>
-<ul>
-<li><code>equal</code>, <code>different</code>, <code>less</code>, <code>lessOrEqual</code>, <code>greater</code>, <code>greaterOrEqual</code>,</li>
-<li><code>and</code>, <code>or</code>, <code>not</code>,</li>
-<li><code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code>, <code>remainder</code>, <code>negate</code>, and <code>convert</code> for <code>int64(x)</code> and the like,</li>
-<li><code>coalesce</code> for <code>??</code>,</li>
-<li><code>join</code> for <code>+</code> with texts, <code>contains</code>, <code>startsWith</code>, <code>endsWith</code>.</li>
-</ul>
-<p>An arrow function with anything else is refused where it is written, with AST04.</p>
-<p>It cannot use a variable of the function around it either, because the value is known only when the program runs. Give the value its own parameter.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">User</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> where<span class="o">&lt;</span><span class="nc">Row</span><span class="o">&gt;</span><span class="p">(</span>test<span class="o">:</span> ast<span class="o">&lt;</span><span class="p">(</span>row<span class="o">:</span> <span class="nc">Row</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">boolean</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span>test<span class="p">.</span>inputs<span class="p">.</span>count<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>limit<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> where<span class="o">&lt;</span><span class="nc">User</span><span class="o">&gt;</span><span class="p">(</span>u <span class="o">=</span><span class="o">&gt;</span> u<span class="p">.</span>age <span class="o">&gt;</span><span class="o">=</span> limit<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">return where&lt;User&gt;(u =&gt; u.age &gt;= limit);
-                                 ^ AST04 The code for an ast parameter cannot have this. The code of an arrow for an ast parameter knows only the parameters of the arrow. Pass the value as an input of the function.</pre>
-<h2 id="restrictions">Restrictions</h2>
-<ul>
-<li>The structure can be read only in code that the compiler runs: in <code>comptime</code>, in the value of a module constant, in the argument of <a href="/handbook/compile-time/code/"><code>code</code></a>, and in functions that have it as a parameter or a result. Everything else is AST01.</li>
-<li>These types have no structure to read, and are AST02: functions, interfaces, classes with <code>@reference</code>, classes of a target, everything that holds a <a href="/handbook/ownership/views/">borrow</a>, <code>Task</code>, sequences, <code>Shared</code>, <code>Weak</code>, <code>Mutex</code>, <code>Atomic</code>, <code>Set</code>, <code>Error</code>, <code>Unknown</code>, <code>Position</code>, <code>Index</code>, <code>void</code>, <code>never</code> and the types of regular expressions.</li>
-<li>Names of classes and aliases, private fields, type arguments and positions in a source are not shown.</li>
-<li>The order of fields and of the members of a union is the same for every target. A position in it is not a stable number for a file or a network, because a new member moves the others.</li>
-<li>An argument for <code>ast&lt;F&gt;</code> is an arrow function with one expression, written at the call. A function with such a parameter cannot be used as a value or implement a member of an interface.</li>
-</ul>
+return basic(ast&lt;int32&gt;());
+             ^ AST01 This can stand only where the compiler runs code. It has no value when the program runs. Work the result out with comptime(...), or write a parameter or a result with a type of an AST, so that only the compiler runs this function.</pre></div>
+<p>The first message marks the call to the helper and the second marks the request for the type. Wrap the calculation in <a href="/handbook/compile-time/comptime/">comptime</a> as in the first example. A module constant or the argument of <a href="/handbook/compile-time/code/">code</a> also provides a place for this calculation. An AST itself cannot leave that place, even inside a record.</p>
+<h2 id="check-the-types-a-description-reaches">Check the types a description reaches <a class="anchor" href="#check-the-types-a-description-reaches" aria-label="Link to Check the types a description reaches">#</a></h2>
+<p>The compiler follows public fields, elements, keys, values and union members. An unsupported type on that path is an error even when the helper inspects only the outer kind.</p>
+<figure class="example" data-file="unsupported.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">unsupported.ts</span>
 
-<p class="step">
-Previous: <a href="/handbook/compile-time/static/">Values as type parameters</a><br>
-Next: <a href="/handbook/compile-time/code/">Functions from a text</a><br>
-<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/compile-time/ast.md">Source of this page</a>
-</p>
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download unsupported.ts" title="Download unsupported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">fields</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">fields</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="p">{</span> tags<span class="o">:</span> <span class="nc">Set</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>AST02</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return comptime(fields(ast&lt;{ tags: Set&lt;string&gt; }&gt;()));
+                           ^ AST02 &#34;Set&lt;string&gt;&#34; An AST cannot show this type. This type of the language is not shown. The way to it: field tags.</pre></div>
+<p>Use a description of the data you want to examine. A list of strings is supported here.</p>
+<figure class="example" data-file="supported.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">supported.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download supported.ts" title="Download supported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">fields</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">type</span><span class="p">.</span>fields<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">fields</span><span class="p">(</span>ast<span class="o">&lt;</span><span class="p">{</span> tags<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>count()</code> <span>gives</span> <samp>1</samp></div>
+</figure>
+<p>Along with the types above, <code>RecordType</code> and <code>ClassType</code> show <a href="/handbook/compile-time/fields/">fields</a>. Descriptions exclude identity and platform classes, interfaces, functions, loans, tasks, sequences, synchronization objects, <code>Unknown</code>, sets, errors, regular expressions, matches, positions, index types, <code>void</code> and <code>never</code>. A loan can prevent description even when it occurs in a private field.</p>
+<p>An unused type argument does not by itself prevent a description. It can still decide the order of two members of a union. If that comparison needs an unsupported kind of type, the compiler reports <code>AST02</code>. The <a href="/handbook/command-line/limits/">project limit</a> on instances also bounds the number of distinct types a single request can visit. Exceeding it gives <code>AST06</code>.</p>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/compile-time/static/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Inputs known at compile time</a>
+<a rel="next" href="/handbook/compile-time/fields/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Classes and records as data</a>
+</nav>
+
+
 </main>
-
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#get-the-name-of-a-basic-type">Get the name of a basic type</a></li>
+    <li><a href="#read-one-level-at-a-time">Read one level at a time</a></li>
+    <li><a href="#separate-absence-from-other-alternatives">Separate absence from other alternatives</a></li>
+    <li><a href="#keep-the-description-in-the-compiler">Keep the description in the compiler</a></li>
+    <li><a href="#check-the-types-a-description-reaches">Check the types a description reaches</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/22-ast.md">Ast <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/07-evaluation.md">Evaluation <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/GENERICS.md">Generics <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/compile-time/ast.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
 </body>
 </html>

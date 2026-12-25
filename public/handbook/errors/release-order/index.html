@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order of release · Tsonic</title>
+<meta name="description" content="Follow the order in which locals, arguments, fields and elements leave a program. See what a handler can still observe when cleanup fails.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/search.js"></script>
+</head>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
+<ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
+</ul>
+</details>
+<details>
+<summary>Basics</summary>
+<ul>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
+</ul>
+</details>
+<details>
+<summary>Functions and control flow</summary>
+<ul>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
+</ul>
+</details>
+<details>
+<summary>Collections</summary>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
+</ul>
+</details>
+<details>
+<summary>Generics</summary>
+<ul>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
+</ul>
+</details>
+<details open>
+<summary>Errors and cleanup</summary>
+<ul>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/" aria-current="page">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
+</ul>
+</details>
+<details>
+<summary>Async and threads</summary>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
+</ul>
+</details>
+<details>
+<summary>Compile time</summary>
+<ul>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
+</ul>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details>
+<summary>Reference</summary>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
+</ul>
+</details>
+</nav>
+<main id="article" tabindex="-1">
+
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Errors and cleanup</div>
+
+<h1>The order of release</h1>
+<p class="lead">Follow the order in which locals, arguments, fields and elements leave a program. See what a handler can still observe when cleanup fails.</p>
+<article><h2 id="release-the-last-owner-first">Release the last owner first <a class="anchor" href="#release-the-last-owner-first" aria-label="Link to Release the last owner first">#</a></h2>
+<p>When leaving a block, the program releases the values it still owns in reverse order of declaration. This example records the room numbers in the order their passes expire. A <a href="/handbook/concurrency/shared/">shared counter</a> lets both passes write into one log. All the work here takes place on one thread. Room 2 closes first, then room 1, so appending the two digits gives 21.</p>
+<figure class="example" data-file="passes.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">passes.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download passes.ts" title="Download passes.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Log</span> <span class="o">=</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pass</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    room<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    log<span class="o">:</span> <span class="nc">Log</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>room<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> log<span class="o">:</span> <span class="nc">Log</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>room <span class="o">=</span> room<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>log <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>log<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nd">@drop</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Pass</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> last <span class="o">=</span> <span class="k">this</span><span class="p">.</span>log<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>log<span class="p">.</span>value<span class="p">.</span><span class="nf">store</span><span class="p">(</span><span class="m">10</span> <span class="o">*</span> last <span class="o">+</span> <span class="k">this</span><span class="p">.</span>room<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">closeRooms</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> log <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> first <span class="o">=</span> <span class="k">new</span> <span class="nc">Pass</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> log<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> second <span class="o">=</span> <span class="k">new</span> <span class="nc">Pass</span><span class="p">(</span><span class="m">2</span><span class="p">,</span> log<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> log<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>closeRooms()</code> <span>gives</span> <samp>21</samp></div>
+</figure>
+<p>An inner scope ends before an outer one. A loop jump only ends the scopes it leaves. A <a href="/handbook/ownership/ownership/">move</a> transfers the obligation to release the value.</p>
+<h2 id="replace-a-value">Replace a value <a class="anchor" href="#replace-a-value" aria-label="Link to Replace a value">#</a></h2>
+<p>Assignment first makes the new value. Once that succeeds it releases the old value and installs the new one. It keeps the variable in its original position in the release order.</p>
+<figure class="example" data-file="labels.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">labels.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download labels.ts" title="Download labels.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">replacement</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;No paper&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> text <span class="o">=</span> <span class="s">&quot;Keep&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        text <span class="o">=</span> <span class="nf">replacement</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> text<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;Updated&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>label()</code> <span>gives</span> <samp>&#34;Keep&#34;</samp></div>
+</figure>
+<p>A call prepares its arguments from left to right. If a later one throws, the call never starts. The program releases any values it already took in reverse order. A moved input stays moved. If the call does start, the receiving function takes responsibility for the arguments it owns, even when it throws.</p>
+<h2 id="release-the-parts-of-a-value">Release the parts of a value <a class="anchor" href="#release-the-parts-of-a-value" aria-label="Link to Release the parts of a value">#</a></h2>
+<p>The <a href="/handbook/errors/cleanup/"><code>@drop</code> method</a> runs before the fields. An object releases fields in reverse declaration order. A union releases the alternative that is actually there.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Value or operation</th>
+					<th>Order</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Fixed array or list</td>
+					<td>Last element to first</td>
+			</tr>
+			<tr>
+					<td>Map</td>
+					<td>Last inserted entry to first, value before key</td>
+			</tr>
+			<tr>
+					<td>Clear a list or map</td>
+					<td>The same order as releasing the whole collection</td>
+			</tr>
+			<tr>
+					<td>Shrink a list</td>
+					<td>Last element down to the new length</td>
+			</tr>
+			<tr>
+					<td>Replace a list item or map entry</td>
+					<td>Release the old value and keep its place</td>
+			</tr>
+			<tr>
+					<td>Remove an item and return it</td>
+					<td>The caller takes it over</td>
+			</tr>
+			<tr>
+					<td>Function with owned captures</td>
+					<td>Last value acquired to first</td>
+			</tr>
+	</tbody>
+</table>
+<p>Removing and reinserting a map key puts it last. Growing a list leaves the existing items alive. A temporary nobody takes lasts to the end of the full expression, including when that expression is the condition of a loop. The last temporary acquired goes first.</p>
+<p>Releasing recursive data does not need a deeper native stack for each link. Closing a chain of tasks waiting on one another does make nested calls and can reach the stack limit.</p>
+<h2 id="catch-an-error-from-closing-a-task">Catch an error from closing a task <a class="anchor" href="#catch-an-error-from-closing-a-task" aria-label="Link to Catch an error from closing a task">#</a></h2>
+<p>A <a href="/handbook/concurrency/async/">task</a> can be waiting when its owner goes away. Closing it runs its <code>finally</code>. If that throws, the remaining releases still happen. The last error replaces any earlier error on the way to the handler.</p>
+<figure class="example" data-file="cancel.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">cancel.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download cancel.ts" title="Download cancel.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">upload</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">lastError</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> first <span class="o">=</span> <span class="nf">upload</span><span class="p">(</span><span class="s">&quot;first&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> second <span class="o">=</span> <span class="nf">upload</span><span class="p">(</span><span class="s">&quot;second&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;stop&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span>error<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> error<span class="p">.</span>message<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>lastError()</code> <span>gives</span> <samp>&#34;first&#34;</samp></div>
+</figure>
+<p>The second upload closes first, replacing <code>stop</code> with <code>second</code>. The first upload closes last. Its message reaches the handler. The same rule applies to a <a href="/handbook/concurrency/sequences/">sequence</a>.</p>
+<p>Replacement also finishes before an error from cleanup reaches the handler. The old task has gone and the handler finds <code>null</code>. After a failed release during a clear, the collection is empty.</p>
+<figure class="example" data-file="replace.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">replace.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download replace.ts" title="Download replace.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Incomplete&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cancel</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> pending<span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="nf">send</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        pending <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> pending <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>cancel()</code> <span>gives</span> <samp>true</samp></div>
+</figure>
+<p>The same rule applies to a shorter list after <code>resize</code>. Here the last <a href="/handbook/concurrency/shared/">shared owner</a> of a pending task goes away. Even when that task throws during close, the handler sees the requested length. The extra argument gives <code>resize</code> a value to copy if it needs to grow the list.</p>
+<figure class="example" data-file="shrink.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">shrink.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download shrink.ts" title="Download shrink.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Cancelled&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">left</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> work<span class="o">:</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="nf">copy</span><span class="p">(</span>first<span class="p">)</span><span class="p">,</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">send</span><span class="p">(</span><span class="p">)</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        work<span class="p">.</span><span class="nf">resize</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> first<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> work<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>left()</code> <span>gives</span> <samp>1</samp></div>
+</figure>
+<p>A <code>return</code> first prepares a result. If a release fails on the way out or <a href="/handbook/errors/finally/"><code>finally</code></a> chooses another exit, the program releases the discarded result too. It refuses to abandon a result that <a href="/handbook/errors/finish/">must be finished</a>.</p>
+<h2 id="count-the-parts-a-constructor-installed">Count the parts a constructor installed <a class="anchor" href="#count-the-parts-a-constructor-installed" aria-label="Link to Count the parts a constructor installed">#</a></h2>
+<p>A failed constructor only releases fields it has installed, last installed first. As soon as all fields are present, the object has its ordinary cleanup, even if a later check fails.</p>
+<p>Even after setting the last field, a constructor must give <code>this</code> to its caller. Moving it to another owner inside the constructor is a mistake.</p>
+<figure class="example" data-file="handoff.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">handoff.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download handoff.ts" title="Download handoff.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Parcel</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    weight<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>weight<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>weight <span class="o">=</span> weight<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nf">send</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">send</span><span class="p">(</span>parcel<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Parcel</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>FIELD03</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">send(move(this));
+          ^ FIELD03 The receiver is unavailable or would escape before initialization.</pre></div>
+<p>Give the parcel away after the constructor returns. To move out just one field later, follow the <a href="/handbook/ownership/partial/">partial move rules</a>. A read-only field cannot be taken that way.</p>
+<figure class="example" data-file="parcel.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">parcel.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download parcel.ts" title="Download parcel.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Parcel</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    weight<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>weight<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>weight <span class="o">=</span> weight<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">send</span><span class="p">(</span>parcel<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Parcel</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> parcel<span class="p">.</span>weight<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">post</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> ready <span class="o">=</span> <span class="k">new</span> <span class="nc">Parcel</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">send</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>ready<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>post()</code> <span>gives</span> <samp>5</samp></div>
+</figure>
+<h2 id="watch-the-cleanup-of-an-incomplete-scanner">Watch the cleanup of an incomplete scanner <a class="anchor" href="#watch-the-cleanup-of-an-incomplete-scanner" aria-label="Link to Watch the cleanup of an incomplete scanner">#</a></h2>
+<p>In this example, building the scanner takes one power supply. The supply records 1 on release. A complete scanner records 2 before the supply goes. A failed test before the serial number is installed leaves only the power supply to release.</p>
+<figure class="example" data-file="scanner.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">scanner.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download scanner.ts" title="Download scanner.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Log</span> <span class="o">=</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Power</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    log<span class="o">:</span> <span class="nc">Log</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>log<span class="o">:</span> <span class="nc">Log</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>log <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>log<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nd">@drop</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">off</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Power</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> cell <span class="o">=</span> <span class="k">this</span><span class="p">.</span>log<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>log<span class="p">.</span>value<span class="p">.</span><span class="nf">store</span><span class="p">(</span>cell <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Scanner</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    power<span class="o">:</span> <span class="nc">Power</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    serial<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>log<span class="o">:</span> <span class="nc">Log</span><span class="p">,</span> numbered<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>power <span class="o">=</span> <span class="k">new</span> <span class="nc">Power</span><span class="p">(</span>log<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span>numbered<span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;No number&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>serial <span class="o">=</span> <span class="m">120</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Test failed&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nd">@drop</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">stop</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Scanner</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>power<span class="p">.</span>log<span class="p">.</span>value<span class="p">.</span><span class="nf">store</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">inspect</span><span class="p">(</span>numbered<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> log <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> scanner <span class="o">=</span> <span class="k">new</span> <span class="nc">Scanner</span><span class="p">(</span>log<span class="p">,</span> numbered<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> log<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>[inspect(false), inspect(true)]</code> <span>gives</span> <samp>[1, 21]</samp></div>
+</figure>
+<p>The second inspection fails after assigning <code>serial</code>. It runs <code>stop</code> and then <code>off</code>, giving 21.</p>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/errors/cleanup/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Automatic cleanup with @drop</a>
+<a rel="next" href="/handbook/errors/finish/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Values that must be finished</a>
+</nav>
+
+
+</main>
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#release-the-last-owner-first">Release the last owner first</a></li>
+    <li><a href="#replace-a-value">Replace a value</a></li>
+    <li><a href="#release-the-parts-of-a-value">Release the parts of a value</a></li>
+    <li><a href="#catch-an-error-from-closing-a-task">Catch an error from closing a task</a></li>
+    <li><a href="#count-the-parts-a-constructor-installed">Count the parts a constructor installed</a></li>
+    <li><a href="#watch-the-cleanup-of-an-incomplete-scanner">Watch the cleanup of an incomplete scanner</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/RESOURCES.md">Resources <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/00-core-and-program.md">Core and program <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/08-failure.md">Failure <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/09-concurrency.md">Concurrency <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/errors/release-order.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

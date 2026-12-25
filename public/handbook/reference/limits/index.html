@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits on programs and compilation · Tsonic</title>
+<meta name="description" content="Use these limits to interpret a compiler report or choose a representation. A limit on compiler work applies to one build. It places no corresponding limit on calls in the finished program.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/search.js"></script>
+</head>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
+<ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
+</ul>
+</details>
+<details>
+<summary>Basics</summary>
+<ul>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
+</ul>
+</details>
+<details>
+<summary>Functions and control flow</summary>
+<ul>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
+</ul>
+</details>
+<details>
+<summary>Collections</summary>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
+</ul>
+</details>
+<details>
+<summary>Generics</summary>
+<ul>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
+</ul>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
+<ul>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
+</ul>
+</details>
+<details>
+<summary>Async and threads</summary>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
+</ul>
+</details>
+<details>
+<summary>Compile time</summary>
+<ul>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
+</ul>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details open>
+<summary>Reference</summary>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/limits/" aria-current="page">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
+</ul>
+</details>
+</nav>
+<main id="article" tabindex="-1">
+
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Reference</div>
+
+<h1>Limits on programs and compilation</h1>
+<p class="lead">Use these limits to interpret a compiler report or choose a representation. A limit on compiler work applies to one build. It places no corresponding limit on calls in the finished program.</p>
+<article><h2 id="select-a-range">Select a range <a class="anchor" href="#select-a-range" aria-label="Link to Select a range">#</a></h2>
+<p>The <a href="/handbook/basics/numbers/#choose-a-range">number table</a> gives all integer ranges. Width is fixed on every target. An index, an element count and a byte count have type <code>uint32</code>. That type has room for 4,294,967,295, but a particular machine may have much less space.</p>
+<figure class="example" data-file="bytes.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">bytes.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download bytes.ts" title="Download bytes.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">largest</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">4_294_967_295</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>largest()</code> <span>gives</span> <samp>4294967295</samp></div>
+</figure>
+<p>The greatest representable index is different from the greatest valid index of a particular collection. Three entries give positions zero through two.</p>
+<figure class="example" data-file="shelf.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">shelf.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download shelf.ts" title="Download shelf.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">last</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> labels <span class="o">=</span> <span class="p">[</span><span class="s">&quot;A&quot;</span><span class="p">,</span> <span class="s">&quot;B&quot;</span><span class="p">,</span> <span class="s">&quot;C&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> labels<span class="p">[</span><span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>INDEX01</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return labels[3];
+              ^ INDEX01 expected 3 found 3 The index is outside the collection bounds.</pre></div>
+<p>Use <a href="/handbook/collections/indexes/">Index.from</a> to check an input before reading. The type of the index records the size it was checked against.</p>
+<figure class="example" data-file="shelf.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">shelf.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download shelf.ts" title="Download shelf.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span><span class="kt">number</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> labels <span class="o">=</span> <span class="p">[</span><span class="s">&quot;A&quot;</span><span class="p">,</span> <span class="s">&quot;B&quot;</span><span class="p">,</span> <span class="s">&quot;C&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> position <span class="o">=</span> <span class="nc">Index</span><span class="p">.</span><span class="k">from</span><span class="o">&lt;</span><span class="m">3</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">number</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>position <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;Missing&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> labels<span class="p">[</span>position<span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>[label(2), label(3)]</code> <span>gives</span> <samp>[&#34;C&#34;, &#34;Missing&#34;]</samp></div>
+</figure>
+<h2 id="check-a-character-or-a-pattern">Check a character or a pattern <a class="anchor" href="#check-a-character-or-a-pattern" aria-label="Link to Check a character or a pattern">#</a></h2>
+<p>A character number runs from zero through <code>0x10FFFF</code>, excluding the range <code>0xD800</code> through <code>0xDFFF</code> reserved for surrogate halves. Use <a href="/handbook/reference/members/#convert-characters-and-numbers">string.fromCode</a> for a number supplied by the user.</p>
+<figure class="example" data-file="character.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">character.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download character.ts" title="Download character.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">valid</span><span class="p">(</span><span class="kt">number</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">string</span><span class="p">.</span><span class="nf">fromCode</span><span class="p">(</span><span class="kt">number</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>[valid(0x10FFFF), valid(0x110000), valid(0xD800)]</code> <span>gives</span> <samp>[true, false, false]</samp></div>
+</figure>
+<p>A <a href="/handbook/basics/regular-expressions/">regular expression</a> can nest groups 256 levels deep and have at most 32,767 groups. For a pattern literal the compiler reports a mistake at the source. A pattern built from a string can throw when the constructor runs.</p>
+<h2 id="check-the-project-settings">Check the project settings <a class="anchor" href="#check-the-project-settings" aria-label="Link to Check the project settings">#</a></h2>
+<p>The <a href="/handbook/command-line/limits/#find-which-limit-applies">command</a> lists the budgets for a build. One settings or rules file can use 1 MiB and 64 levels of nesting. One MiB is 1,048,576 bytes.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>Where to look</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>SET01</code></td>
+					<td>Check UTF-8, syntax, depth and size of the named settings or rules file.</td>
+			</tr>
+			<tr>
+					<td><code>SET02</code></td>
+					<td>Remove an unknown or repeated field.</td>
+			</tr>
+			<tr>
+					<td><code>SET03</code></td>
+					<td>Supply a required field or correct its value.</td>
+			</tr>
+			<tr>
+					<td><code>FILE01</code></td>
+					<td>Include the selected target in the package settings.</td>
+			</tr>
+			<tr>
+					<td><code>FILE02</code></td>
+					<td>Put a target-only file in an application or a library for that one target.</td>
+			</tr>
+			<tr>
+					<td><code>FILE03</code></td>
+					<td>Reduce the combined source size to 64 MiB or less.</td>
+			</tr>
+			<tr>
+					<td><code>FILE04</code></td>
+					<td>Choose a separate <a href="/handbook/command-line/build/">output folder</a> that the command can write.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="read-the-cost-of-a-constant">Read the cost of a constant <a class="anchor" href="#read-the-cost-of-a-constant" aria-label="Link to Read the cost of a constant">#</a></h2>
+<p>A required calculation in <a href="/handbook/compile-time/comptime/">comptime</a> shares its allowance with the other calculations in the project. This includes work needed to generate functions. The three allowances measure different things.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Allowance</th>
+					<th style="text-align: right">Limit</th>
+					<th>What counts</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Steps</td>
+					<td style="text-align: right">10,000,000</td>
+					<td>Operations, repeat visits to a loop, cleanup and work on data</td>
+			</tr>
+			<tr>
+					<td>Frames</td>
+					<td style="text-align: right">256</td>
+					<td>Open calls, including ones waiting for another calculation</td>
+			</tr>
+			<tr>
+					<td>Bytes</td>
+					<td style="text-align: right">33,554,432</td>
+					<td>Storage charged for calls and for values such as objects and text</td>
+			</tr>
+	</tbody>
+</table>
+<p>Returning from a call frees a frame. Steps and bytes already charged stay on the account. Even a loop with an empty body uses steps. A limit report gives the amount already used and the next request. See <a href="/handbook/command-line/limits/#read-a-limit-on-a-calculation">an example with nested calls</a>.</p>
+<figure class="example" data-file="labels.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">labels.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download labels.ts" title="Download labels.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">foldedCards</span><span class="p">(</span>packs<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> cards <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> pack <span class="o">=</span> <span class="m">0</span><span class="p">;</span> pack <span class="o">&lt;</span> packs<span class="p">;</span> pack<span class="o">+</span><span class="o">+</span><span class="p">)</span> cards <span class="o">+</span><span class="o">=</span> <span class="m">12</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> cards<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cards</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">foldedCards</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>cards()</code> <span>gives</span> <samp>120</samp></div>
+</figure>
+<p>A limit report has no compiler error code. A failed calculation within the allowance can instead give <code>CONST04</code>. For example, a required division by zero fails during compilation.</p>
+<figure class="example" data-file="cost.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">cost.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download cost.ts" title="Download cost.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cost</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="m">120</span> <span class="o">/</span> <span class="m">0</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>CONST04</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return comptime(120 / 0);
+       ^ CONST04 found ZeroDivisor A required compile-time evaluation failed. Division by zero</pre></div>
+<p>Check the divisor first if no units is a valid input.</p>
+<figure class="example" data-file="cost.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">cost.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download cost.ts" title="Download cost.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">each</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> units<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>units <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> cents <span class="o">/</span> units<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cost</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">each</span><span class="p">(</span><span class="m">120</span><span class="p">,</span> <span class="m">0</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>cost()</code> <span>gives</span> <samp>0</samp></div>
+</figure>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/reference/errors/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Compiler errors</a>
+<a rel="next" href="/handbook/reference/targets/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Compilation targets</a>
+</nav>
+
+
+</main>
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#select-a-range">Select a range</a></li>
+    <li><a href="#check-a-character-or-a-pattern">Check a character or a pattern</a></li>
+    <li><a href="#check-the-project-settings">Check the project settings</a></li>
+    <li><a href="#read-the-cost-of-a-constant">Read the cost of a constant</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/VALUES.md">Values <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/07-evaluation.md">Evaluation <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/11-interface.md">Interface <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/19-regular-expressions.md">Regular expressions <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/21-command.md">Command <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/reference/limits.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

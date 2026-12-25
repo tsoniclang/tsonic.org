@@ -3,236 +3,556 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Copying and identity - Tsonic</title>
+<title>Copies and copy permissions · Tsonic</title>
+<meta name="description" content="A type determines whether assignment can copy its value. A class can opt into automatic copies or require the caller to write `copy`.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script defer src="/search.js"></script>
+<script src="/search.js"></script>
 </head>
-<body class="book">
-<header>
-<a href="/">Tsonic</a>
-<a href="/handbook/">Handbook</a>
-<a href="https://github.com/tsoniclang/tsonic">Source</a>
-<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
-</header>
-
-<nav class="side" aria-label="Chapters">
-<p>Start</p>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
 <ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
-<li><a href="/handbook/start/install/">Installing and running</a></li>
-<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
 </ul>
-<p>Basics</p>
+</details>
+<details>
+<summary>Basics</summary>
 <ul>
-<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
-<li><a href="/handbook/basics/variables/">Variables</a></li>
-<li><a href="/handbook/basics/numbers/">Numbers</a></li>
-<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
 <li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
-<li><a href="/handbook/basics/absence/">null and undefined</a></li>
-<li><a href="/handbook/basics/functions/">Functions</a></li>
-<li><a href="/handbook/basics/control/">Control flow</a></li>
-<li><a href="/handbook/basics/classes/">Classes</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
 </ul>
-<p>Types</p>
+</details>
+<details>
+<summary>Functions and control flow</summary>
 <ul>
-<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
 <li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
-<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
-<li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
-<li><a href="/handbook/types/overloads/">Overloads</a></li>
-<li><a href="/handbook/types/operators/">Operators</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
 </ul>
-<p>Compile time</p>
+</details>
+<details>
+<summary>Collections</summary>
 <ul>
-<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
-<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
-<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
-<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
-</ul>
-<p>Collections</p>
-<ul>
-<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
 <li><a href="/handbook/collections/lists/">Lists</a></li>
-<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
-<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
 </ul>
-<p>Ownership</p>
+</details>
+<details>
+<summary>Generics</summary>
 <ul>
-<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
-<li><b aria-current="page">Copying and identity</b></li>
-<li><a href="/handbook/ownership/places/">Returning a place</a></li>
-<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details open>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/" aria-current="page">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
 <li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
-<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
-<li><a href="/handbook/ownership/closures/">Closures</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
 </ul>
-<p>Failure</p>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
 <ul>
-<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
-<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
 </ul>
-<p>Concurrency</p>
+</details>
+<details>
+<summary>Async and threads</summary>
 <ul>
-<li><a href="/handbook/concurrency/async/">Async functions</a></li>
-<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
-<li><a href="/handbook/concurrency/threads/">Threads</a></li>
-<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
 </ul>
-<p>Outside code</p>
+</details>
+<details>
+<summary>Compile time</summary>
 <ul>
-<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
-<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
-<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
 </ul>
-<p>Reference</p>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details>
+<summary>Reference</summary>
 <ul>
 <li><a href="/handbook/reference/types/">List of types</a></li>
-<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
 <li><a href="/handbook/reference/errors/">Compiler errors</a></li>
-<li><a href="/handbook/reference/targets/">Targets</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
 </ul>
+</details>
 </nav>
-<main>
-<h1 id="copying-and-identity">Copying and identity</h1>
-<h2 id="what-assignment-does">What assignment does</h2>
-<p><code>const b = a</code> needs a value for <code>b</code>. There are three ways to get one.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Written</th>
-					<th>Meaning</th>
-					<th><code>a</code> afterwards</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>const b = a</code></td>
-					<td>An implicit copy, if the type allows it</td>
-					<td>unchanged</td>
-			</tr>
-			<tr>
-					<td><code>const b = copy(a)</code></td>
-					<td>A copy that you asked for, if the type allows it</td>
-					<td>unchanged</td>
-			</tr>
-			<tr>
-					<td><code>const b = move(a)</code></td>
-					<td>The value itself</td>
-					<td>empty</td>
-			</tr>
-	</tbody>
-</table>
-<p>The result is always two independent values, or one value with a new owner. It is never two names for one object that can be changed through both.</p>
-<p>Numbers, booleans and strings are copied implicitly. For a class, you decide.</p>
-<h2 id="implicit-copies">Implicit copies</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Point</span> <span class="k">implements</span> <span class="nc">ImplicitlyCopyable</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    x<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    y<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>x <span class="o">=</span> x<span class="p">;</span> <span class="k">this</span><span class="p">.</span>y <span class="o">=</span> y<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> a <span class="o">=</span> <span class="k">new</span> <span class="nc">Point</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> b <span class="o">=</span> a<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    b<span class="p">.</span>x <span class="o">=</span> <span class="m">10</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> a<span class="p">.</span>x<span class="p">;</span>               <span class="c">// 1</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p><code>ImplicitlyCopyable</code> suits small values such as points, colours and ids. All fields must be implicitly copyable too.</p>
-<p>A plain parameter of such a type gets a copy too unless it is <a href="/handbook/ownership/ownership/#inside-one-statement">an origin of the result</a>, so the function does not see what the caller changes during the call:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">step</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> n <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="k">return</span> n<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">both</span><span class="p">(</span>before<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> after<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> before <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> after<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> n<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">both</span><span class="p">(</span>n<span class="p">,</span> <span class="nf">step</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>  <span class="c">// 1 and 2</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The compiler leaves such a copy out where nobody could notice it.</p>
-<h2 id="copies-by-name">Copies by name</h2>
-<p><code>Copyable</code> allows <code>copy(x)</code>. It suits larger values, where a copy should be visible in the code.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Style</span> <span class="k">implements</span> <span class="nc">Copyable</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    weight<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>size<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> weight<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>size <span class="o">=</span> size<span class="p">;</span> <span class="k">this</span><span class="p">.</span>weight <span class="o">=</span> weight<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Theme</span> <span class="k">implements</span> <span class="nc">Copyable</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    title<span class="o">:</span> <span class="nc">Style</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    text<span class="o">:</span> <span class="nc">Style</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>title <span class="o">=</span> <span class="k">new</span> <span class="nc">Style</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">700</span><span class="p">)</span><span class="p">;</span> <span class="k">this</span><span class="p">.</span>text <span class="o">=</span> <span class="k">new</span> <span class="nc">Style</span><span class="p">(</span><span class="m">2</span><span class="p">,</span> <span class="m">400</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> theme <span class="o">=</span> <span class="k">new</span> <span class="nc">Theme</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> old <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>theme<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    theme<span class="p">.</span>title<span class="p">.</span>size <span class="o">=</span> <span class="m">9</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> old<span class="p">.</span>title<span class="p">.</span>size<span class="p">;</span>    <span class="c">// 1</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A copy is made by copying every field. The constructor does not run, and you cannot write your own copy function for this. If you need another kind of copy, write a method with a name.</p>
-<h2 id="only-moves">Only moves</h2>
-<p>A class that says nothing can only be moved. This is the right choice for things that exist once: a file, a connection, a large buffer.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Buffer</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>size<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>size <span class="o">=</span> size<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> a <span class="o">=</span> <span class="k">new</span> <span class="nc">Buffer</span><span class="p">(</span><span class="m">1024</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> b <span class="o">=</span> a<span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">const b = a;
-          ^ BODY04 expected ImplicitlyCopyable found Buffer This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away. A return does not do that by itself either.</pre>
-<p>A class with a method for <a href="/handbook/failure/cleanup/">cleanup</a>, or one that <a href="/handbook/failure/finish/">must be finished</a>, cannot be <code>Copyable</code>. Two copies would be cleaned up twice.</p>
-<h2 id="reading-needs-no-copy">Reading needs no copy</h2>
-<p>A plain parameter of a type without implicit copying reads the caller’s value. Even a large buffer can be lent this way.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Buffer</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>size<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>size <span class="o">=</span> size<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sizeOf</span><span class="p">(</span>buffer<span class="o">:</span> <span class="nc">Buffer</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> buffer<span class="p">.</span>size<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> buffer <span class="o">=</span> <span class="k">new</span> <span class="nc">Buffer</span><span class="p">(</span><span class="m">1024</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sizeOf</span><span class="p">(</span>buffer<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A copy happens where a new owner is needed: in an assignment, in a field, for an <code>owned&lt;T&gt;</code> parameter, and for the result of a function.</p>
-<h2 id="identity">Identity</h2>
-<p>Values have no identity: two points with the same fields cannot be told apart. <code>@reference</code> marks a class whose objects are individuals.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="nd">@reference</span>
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Camera</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    online<span class="o">:</span> <span class="kt">boolean</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>online <span class="o">=</span> <span class="kc">false</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">same</span><span class="p">(</span>a<span class="o">:</span> <span class="nc">Camera</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">Camera</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> a <span class="o">=</span><span class="o">=</span><span class="o">=</span> b<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">const</span> c <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">return</span> <span class="nf">same</span><span class="p">(</span>c<span class="p">,</span> c<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">second</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">const</span> c <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">const</span> d <span class="o">=</span> <span class="k">new</span> <span class="nc">Camera</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="k">return</span> <span class="nf">same</span><span class="p">(</span>c<span class="p">,</span> d<span class="p">)</span><span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
-<ul>
-<li><code>===</code> asks whether two such objects are the same one.</li>
-<li>An object with identity is never copied, only moved. It stays the same object when it moves.</li>
-<li>It still has one owner. <code>@reference</code> does not make it shared. To have several owners, put it into a <a href="/handbook/concurrency/shared/"><code>Shared</code></a>.</li>
-</ul>
-<h2 id="restrictions">Restrictions</h2>
-<ul>
-<li>A class says <code>implements Copyable</code> itself. Having copyable fields is not enough.</li>
-<li>Mutable <a href="/handbook/ownership/views/">borrows</a> cannot be copied, so a class that holds one is not copyable.</li>
-<li>An array cannot be copied. Neither can a class that has one as a field. Move it, or copy the elements one by one.</li>
-<li><code>===</code> does not work on objects without <code>@reference</code>.</li>
-</ul>
+<main id="article" tabindex="-1">
 
-<p class="step">
-Previous: <a href="/handbook/ownership/ownership/">Owning, reading and changing</a><br>
-Next: <a href="/handbook/ownership/places/">Returning a place</a><br>
-<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/ownership/copying.md">Source of this page</a>
-</p>
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Ownership</div>
+
+<h1>Copies and copy permissions</h1>
+<p class="lead">A type determines whether assignment can copy its value. A class can opt into automatic copies or require the caller to write `copy`.</p>
+<article><h2 id="change-a-copy-independently">Change a copy independently <a class="anchor" href="#change-a-copy-independently" aria-label="Link to Change a copy independently">#</a></h2>
+<p>The fields of a record determine whether it allows an implicit copy. A number, a boolean and a string all qualify.</p>
+<figure class="example" data-file="label.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">label.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download label.ts" title="Download label.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">labels</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> <span class="p">{</span> row<span class="o">:</span> <span class="s">&quot;A&quot;</span><span class="p">,</span> <span class="kt">number</span><span class="o">:</span> <span class="m">1</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> second <span class="o">=</span> first<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    second<span class="p">.</span><span class="kt">number</span><span class="o">+</span><span class="o">+</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${first.row}${first.number} ${second.row}${second.number}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>labels()</code> <span>gives</span> <samp>&#34;A1 A2&#34;</samp></div>
+</figure>
+<p>The same rule applies to a union when every alternative allows implicit copying. A class needs a declaration even when its fields are all numbers.</p>
+<h2 id="allow-automatic-copies-of-a-class">Allow automatic copies of a class <a class="anchor" href="#allow-automatic-copies-of-a-class" aria-label="Link to Allow automatic copies of a class">#</a></h2>
+<p>Declare <code>implements ImplicitlyCopyable</code> for a value such as a coordinate. Every field has to permit the same operation.</p>
+<figure class="example" data-file="cell.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">cell.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download cell.ts" title="Download cell.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cell</span> <span class="k">implements</span> <span class="nc">ImplicitlyCopyable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    column<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>column<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>column <span class="o">=</span> column<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">columns</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> start <span class="o">=</span> <span class="k">new</span> <span class="nc">Cell</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> cursor <span class="o">=</span> start<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    cursor<span class="p">.</span>column<span class="o">+</span><span class="o">+</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${start.column} ${cursor.column}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>columns()</code> <span>gives</span> <samp>&#34;4 5&#34;</samp></div>
+</figure>
+<p>The copy includes each field in declaration order. It does not run the constructor. A compiler can avoid a physical copy when the result is indistinguishable.</p>
+<h2 id="require-a-request-for-each-copy">Require a request for each copy <a class="anchor" href="#require-a-request-for-each-copy" aria-label="Link to Require a request for each copy">#</a></h2>
+<p>With <code>Copyable</code>, the caller can write <code>copy</code> to obtain a second value. A plain assignment that needs its own owner is refused.</p>
+<figure class="example" data-file="backup.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">backup.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download backup.ts" title="Download backup.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="k">implements</span> <span class="nc">Copyable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">restore</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> saved <span class="o">=</span> <span class="k">new</span> <span class="nc">Settings</span><span class="p">(</span><span class="m">80</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> current <span class="o">=</span> saved<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> current<span class="p">.</span>width<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>BODY04</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">let current = saved;
+              ^ BODY04 expected ImplicitlyCopyable found Settings This place needs a value of its own, and a value of this type is not copied by itself. Write move(…) to give it away, or copy(…) to keep it. A return does not do that by itself either.</pre></div>
+<p>Write the copy where you create the independent owner. Reading an input still needs no copy.</p>
+<figure class="example" data-file="settings.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">settings.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download settings.ts" title="Download settings.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Settings</span> <span class="k">implements</span> <span class="nc">Copyable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>width<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>width <span class="o">=</span> width<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">restore</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> saved <span class="o">=</span> <span class="k">new</span> <span class="nc">Settings</span><span class="p">(</span><span class="m">80</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> current <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>saved<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    current<span class="p">.</span>width <span class="o">=</span> <span class="m">120</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> saved<span class="p">.</span>width<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>restore()</code> <span>gives</span> <samp>80</samp></div>
+</figure>
+<p>A class with its own cleanup or required completion cannot request this operation. A stored exclusive borrow cannot be duplicated. A copy of a <a href="/handbook/ownership/views/">read view</a> still depends on the original source.</p>
+<h2 id="copy-a-view-through-a-local-name">Copy a view through a local name <a class="anchor" href="#copy-a-view-through-a-local-name" aria-label="Link to Copy a view through a local name">#</a></h2>
+<p>A display stores a borrow of the current reading. Copying it through a short-lived local copies the borrow. The new display needs the reading to stay alive, even after the local has gone away.</p>
+<figure class="example" data-file="display.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">display.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download display.ts" title="Download display.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="k">implements</span> <span class="nc">Copyable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>current<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>value <span class="o">=</span> current<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">reading</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> current <span class="o">=</span> <span class="m">18</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> <span class="k">new</span> <span class="nc">Display</span><span class="p">(</span>current<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> second<span class="o">:</span> <span class="nc">Display</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> alias<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">Display</span><span class="o">&gt;</span> <span class="o">=</span> first<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        second <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>alias<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> second<span class="p">.</span>value<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>reading()</code> <span>gives</span> <samp>18</samp></div>
+</figure>
+<h2 id="build-a-fresh-list">Build a fresh list <a class="anchor" href="#build-a-fresh-list" aria-label="Link to Build a fresh list">#</a></h2>
+<p>A list cannot be copied with <code>copy</code>. A record or class containing one cannot use fieldwise copying either.</p>
+<figure class="example" data-file="list.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">list.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download list.ts" title="Download list.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">length</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s">&quot;Min&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> more <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>names<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> more<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>CAP04</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">const more = copy(names);
+                  ^ CAP04 The value does not support the requested copy.</pre></div>
+<p>When elements permit automatic copying, a spread makes the work of building a new list visible.</p>
+<figure class="example" data-file="spread.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">spread.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download spread.ts" title="Download spread.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">length</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s">&quot;Min&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> more <span class="o">=</span> <span class="p">[</span><span class="p">.</span><span class="p">.</span><span class="p">.</span>names<span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    more<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">&quot;Ali&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${names.count} and ${more.count}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>length()</code> <span>gives</span> <samp>&#34;1 and 2&#34;</samp></div>
+</figure>
+<h2 id="observe-a-copy-at-a-call">Observe a copy at a call <a class="anchor" href="#observe-a-copy-at-a-call" aria-label="Link to Observe a copy at a call">#</a></h2>
+<p>A read argument that permits implicit copying gets its value when its turn comes. The second input here changes the original while the first keeps the earlier number.</p>
+<figure class="example" data-file="before.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">before.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download before.ts" title="Download before.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">record</span><span class="p">(</span>before<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> actual<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    actual <span class="o">+</span><span class="o">=</span> <span class="m">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${before} then ${actual}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> amount <span class="o">=</span> <span class="m">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">record</span><span class="p">(</span>amount<span class="p">,</span> amount<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>price()</code> <span>gives</span> <samp>&#34;5 then 8&#34;</samp></div>
+</figure>
+<p>An input named as the <a href="/handbook/ownership/origins/">origin of a result</a> is lent instead. The signature used for the call decides this even through an interface or a function value. A method always borrows its read receiver. For a type parameter, its <a href="/handbook/generics/capabilities/">bounds</a> determine the available copies.</p>
+<h2 id="read-an-input-before-changing-its-source">Read an input before changing its source <a class="anchor" href="#read-an-input-before-changing-its-source" aria-label="Link to Read an input before changing its source">#</a></h2>
+<p>A concrete <code>int32</code> input gets a copy. In a generic function the bound must promise that copy, even if every call in the program happens to supply a number.</p>
+<figure class="example" data-file="open.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">open.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download open.ts" title="Download open.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> store<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>previous<span class="o">:</span> <span class="nc">T</span><span class="p">,</span> target<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> save<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">store</span><span class="p">(</span>value<span class="p">,</span> value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>ACCESS03</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">store(value, value);
+             ^ ACCESS03 Two parts of this statement use the same value, and one of them changes it or takes it away.</pre></div>
+<p>Give <code>T</code> a bound that allows the first argument to be copied. The same operation then works for every allowed type.</p>
+<figure class="example" data-file="snapshot.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">snapshot.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download snapshot.ts" title="Download snapshot.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> store<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">ImplicitlyCopyable</span><span class="o">&gt;</span><span class="p">(</span>previous<span class="o">:</span> <span class="nc">T</span><span class="p">,</span> target<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    target <span class="o">=</span> previous<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> keep<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">ImplicitlyCopyable</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">store</span><span class="p">(</span>value<span class="p">,</span> value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">save</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> value <span class="o">=</span> <span class="m">9</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">keep</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> value<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>save()</code> <span>gives</span> <samp>9</samp></div>
+</figure>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/ownership/replace/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Replacing and swapping</a>
+<a rel="next" href="/handbook/ownership/reference/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Classes with identity</a>
+</nav>
+
+
 </main>
-
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#change-a-copy-independently">Change a copy independently</a></li>
+    <li><a href="#allow-automatic-copies-of-a-class">Allow automatic copies of a class</a></li>
+    <li><a href="#require-a-request-for-each-copy">Require a request for each copy</a></li>
+    <li><a href="#copy-a-view-through-a-local-name">Copy a view through a local name</a></li>
+    <li><a href="#build-a-fresh-list">Build a fresh list</a></li>
+    <li><a href="#observe-a-copy-at-a-call">Observe a copy at a call</a></li>
+    <li><a href="#read-an-input-before-changing-its-source">Read an input before changing its source</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/OWNERSHIP.md">Ownership <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/03-ownership.md">Ownership <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/17-arrays.md">Arrays <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/ownership/copying.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
 </body>
 </html>

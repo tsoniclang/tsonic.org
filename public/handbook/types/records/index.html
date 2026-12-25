@@ -3,225 +3,588 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Objects without a class - Tsonic</title>
+<title>Records · Tsonic</title>
+<meta name="description" content="A record keeps related values together. Each field has a name and a type, and every record of the same type has exactly the same fields.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script defer src="/search.js"></script>
+<script src="/search.js"></script>
 </head>
-<body class="book">
-<header>
-<a href="/">Tsonic</a>
-<a href="/handbook/">Handbook</a>
-<a href="https://github.com/tsoniclang/tsonic">Source</a>
-<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
-</header>
-
-<nav class="side" aria-label="Chapters">
-<p>Start</p>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
 <ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
-<li><a href="/handbook/start/install/">Installing and running</a></li>
-<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
 </ul>
-<p>Basics</p>
+</details>
+<details>
+<summary>Basics</summary>
 <ul>
-<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
-<li><a href="/handbook/basics/variables/">Variables</a></li>
-<li><a href="/handbook/basics/numbers/">Numbers</a></li>
-<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
 <li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
-<li><a href="/handbook/basics/absence/">null and undefined</a></li>
-<li><a href="/handbook/basics/functions/">Functions</a></li>
-<li><a href="/handbook/basics/control/">Control flow</a></li>
-<li><a href="/handbook/basics/classes/">Classes</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
 </ul>
-<p>Types</p>
+</details>
+<details>
+<summary>Functions and control flow</summary>
 <ul>
-<li><b aria-current="page">Objects without a class</b></li>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details open>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/" aria-current="page">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
 <li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
-<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
-<li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
-<li><a href="/handbook/types/overloads/">Overloads</a></li>
-<li><a href="/handbook/types/operators/">Operators</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
 </ul>
-<p>Compile time</p>
+</details>
+<details>
+<summary>Collections</summary>
 <ul>
-<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
-<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
-<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
-<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
-</ul>
-<p>Collections</p>
-<ul>
-<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
 <li><a href="/handbook/collections/lists/">Lists</a></li>
-<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
-<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
 </ul>
-<p>Ownership</p>
+</details>
+<details>
+<summary>Generics</summary>
 <ul>
-<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
-<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
-<li><a href="/handbook/ownership/places/">Returning a place</a></li>
-<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
 <li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
-<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
-<li><a href="/handbook/ownership/closures/">Closures</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
 </ul>
-<p>Failure</p>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
 <ul>
-<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
-<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
 </ul>
-<p>Concurrency</p>
+</details>
+<details>
+<summary>Async and threads</summary>
 <ul>
-<li><a href="/handbook/concurrency/async/">Async functions</a></li>
-<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
-<li><a href="/handbook/concurrency/threads/">Threads</a></li>
-<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
 </ul>
-<p>Outside code</p>
+</details>
+<details>
+<summary>Compile time</summary>
 <ul>
-<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
-<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
-<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
 </ul>
-<p>Reference</p>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details>
+<summary>Reference</summary>
 <ul>
 <li><a href="/handbook/reference/types/">List of types</a></li>
-<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
 <li><a href="/handbook/reference/errors/">Compiler errors</a></li>
-<li><a href="/handbook/reference/targets/">Targets</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
 </ul>
+</details>
 </nav>
-<main>
-<h1 id="objects-without-a-class">Objects without a class</h1>
-<p>An object literal makes a value with exactly the fields that are written. Its type is a <strong>record</strong>: the names of the fields and their types.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> person <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">55</span> <span class="p">}</span><span class="p">;</span>     <span class="c">// { name: string, age: int32 }</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${person.name} is ${person.age}`</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<h2 id="record-types">Record types</h2>
-<p><code>type</code> gives a record type a name. It makes no new type: two record types are the same if they have the same fields with the same types, in any order and in any module.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Point</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sum</span><span class="p">(</span>point<span class="o">:</span> <span class="nc">Point</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> point<span class="p">.</span>x <span class="o">+</span> point<span class="p">.</span>y<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> x<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span><span class="p">{</span> y<span class="o">:</span> <span class="m">4</span><span class="p">,</span> x <span class="p">}</span><span class="p">)</span><span class="p">;</span>      <span class="c">// `x` is short for `x: x`</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A field more, a field less, or another type of a field makes another type. A literal has to have exactly the fields that are expected.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Point</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Point</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">1</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">return { x: 1 };
-       ^ RECORD01 &#34;y&#34; The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</pre>
-<p>Without an expected type each value has the type that it has alone: <code>55</code> is an <code>int32</code>. <code>{ size: uint8(5) }</code> says something else.</p>
-<h2 id="a-record-is-a-value">A record is a value</h2>
-<p>A record has one owner, like an object of a class. It is copied by assignment if all its fields are, and has to be moved or copied by name otherwise. It changes only through <code>let</code> or <code>mut</code>.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> a <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">1</span><span class="p">,</span> y<span class="o">:</span> <span class="m">2</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">let</span> b <span class="o">=</span> a<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    b<span class="p">.</span>x <span class="o">=</span> <span class="m">10</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> a<span class="p">.</span>x<span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>A record has no methods, implements no <a href="/handbook/types/interfaces/">interface</a> and cannot be compared with <code>===</code>. Use a class if values need any of these, or if two types with the same fields must not be mixed up.</p>
-<h2 id="the-fields-of-another-value">The fields of another value</h2>
-<p><code>...</code> before a record or an object of a class puts its public fields into the literal. A field that is written after it replaces the one with the same name. The result is a new record.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Person</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">older</span><span class="p">(</span>person<span class="o">:</span> <span class="nc">Person</span><span class="p">)</span><span class="o">:</span> <span class="nc">Person</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>person<span class="p">,</span> age<span class="o">:</span> person<span class="p">.</span>age <span class="o">+</span> <span class="m">1</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> mira <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">55</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> next <span class="o">=</span> <span class="nf">older</span><span class="p">(</span>mira<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${next.name} is ${next.age}, ${mira.name} is ${mira.age}`</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<ul>
-<li>The literal has exactly the fields that are expected, as every other literal. Without an expected type fields can be added: <code>{ ...person, floor: 5 }</code>.</li>
-<li>The fields are copied if they are copied by themselves. Otherwise the value is given away as a whole, as in <code>{ ...move(person), age: 56 }</code>, or the field gets a value of its own after the <code>...</code>. A field that is replaced needs no copy.</li>
-<li>Of a class only the public fields are taken. The result is a record and no object of the class.</li>
-<li>A field written before a <code>...</code> that also gives it is RECORD01. If two sources give the same name, write the replacement after both of them, as in <code>{ ...a, ...b, id: 5 }</code>. Otherwise this too is RECORD01.</li>
-</ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Point</span> <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Point</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> place <span class="o">=</span> <span class="p">{</span> x<span class="o">:</span> <span class="m">1</span><span class="p">,</span> y<span class="o">:</span> <span class="m">2</span><span class="p">,</span> name<span class="o">:</span> <span class="s">&quot;door&quot;</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>place<span class="p">,</span> x<span class="o">:</span> <span class="m">5</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">return { ...place, x: 5 };
-            ^ RECORD01 &#34;name&#34; The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</pre>
-<p>To leave a field out, take it away with a pattern first: <code>const { name, ...point } = move(place);</code>.</p>
-<h2 id="names-for-the-fields">Names for the fields</h2>
-<p>A pattern takes fields out of a record by their names. <code>...others</code> collects the rest in a new record.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="p">{</span> name<span class="p">,</span> <span class="p">.</span><span class="p">.</span><span class="p">.</span>others <span class="p">}</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">55</span><span class="p">,</span> floor<span class="o">:</span> <span class="m">5</span> <span class="p">}</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>name <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Mira&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> others<span class="p">.</span>age <span class="o">+</span> others<span class="p">.</span>floor<span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The rules are in <a href="/handbook/basics/variables/#several-names-from-one-value">Several names from one value</a>.</p>
-<h2 id="asking-for-fields">Asking for fields</h2>
-<p><code>is&lt;T&gt;</code> asks which members of a union match the <a href="/handbook/types/patterns/">type pattern</a>. <code>has&lt;{ … }&gt;</code> asks for every member that has at least these public fields with these types, whether it is a record or a class.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cat</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    age<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    lives<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>age<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> lives<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>age <span class="o">=</span> age<span class="p">;</span> <span class="k">this</span><span class="p">.</span>lives <span class="o">=</span> lives<span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">ageOf</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Cat</span> <span class="o">|</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>has<span class="o">&lt;</span><span class="p">{</span> age<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>value<span class="p">)</span><span class="p">)</span> <span class="k">return</span> value<span class="p">.</span>age<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span> <span class="nf">ageOf</span><span class="p">(</span><span class="k">new</span> <span class="nc">Cat</span><span class="p">(</span><span class="m">9</span><span class="p">,</span> <span class="m">7</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="k">return</span> <span class="nf">ageOf</span><span class="p">(</span><span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span> age<span class="o">:</span> <span class="m">30</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">ageOf</span><span class="p">(</span><span class="s">&quot;nobody&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The compiler knows which members fit. While the program runs, nothing looks for fields. A question whose answer is already known is an error, because the name or the type in it is wrong, or the question is not needed.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>value<span class="o">:</span> <span class="p">{</span> x<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> has<span class="o">&lt;</span><span class="p">{</span> y<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>value<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<pre class="said">return has&lt;{ y: int32 }&gt;(value);
-           ^ SHAPE01 &#34;Never&#34; The answer of this has is known: no member of the value has these fields, or every member has them.</pre>
-<h2 id="fields-as-a-bound">Fields as a bound</h2>
-<p>A type parameter can ask for fields. Records and classes fit if they have them.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Cat</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>name <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> label<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">copy</span><span class="p">(</span>value<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> cat <span class="o">=</span> <span class="k">new</span> <span class="nc">Cat</span><span class="p">(</span><span class="s">&quot;Tom&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${label({ name: &quot;Mira&quot;, age: 55 })}, ${label(cat)}`</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
-<p>The function can read these fields. It cannot change them or move them out.</p>
-<h2 id="restrictions">Restrictions</h2>
-<ul>
-<li>There is no empty record, and no optional or <code>readonly</code> field. A field that may have no value has a type with <code>null</code>.</li>
-<li>Computed names and names in quotes are not possible in a literal.</li>
-<li>A record type cannot contain itself, not even through a list. Use a class for that.</li>
-</ul>
+<main id="article" tabindex="-1">
 
-<p class="step">
-Previous: <a href="/handbook/basics/classes/">Classes</a><br>
-Next: <a href="/handbook/types/unions/">Unions and narrowing</a><br>
-<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/types/records.md">Source of this page</a>
-</p>
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Data types</div>
+
+<h1>Records</h1>
+<p class="lead">A record keeps related values together. Each field has a name and a type, and every record of the same type has exactly the same fields.</p>
+<article><h2 id="make-a-record-and-read-a-field">Make a record and read a field <a class="anchor" href="#make-a-record-and-read-a-field" aria-label="Link to Make a record and read a field">#</a></h2>
+<p>Put the fields between braces. Separate a name from its value with <code>:</code> and use a dot to read it. A shop can keep the quantity and the price per item together on one line of a receipt.</p>
+<figure class="example" data-file="receipt.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">receipt.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download receipt.ts" title="Download receipt.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> line <span class="o">=</span> <span class="p">{</span> item<span class="o">:</span> <span class="s">&quot;pear&quot;</span><span class="p">,</span> units<span class="o">:</span> <span class="m">3</span><span class="p">,</span> cents<span class="o">:</span> <span class="m">125</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> line<span class="p">.</span>units <span class="o">*</span> line<span class="p">.</span>cents<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>total()</code> <span>gives</span> <samp>375</samp></div>
+</figure>
+<p>Here <code>item</code> is a <code>string</code> and the two numbers are <code>int32</code>. Without an expected type the compiler gives each field the type its value would have on its own. A price of <code>1.25</code> would give that field the type <code>float64</code>.</p>
+<p>Use at least one field. Write each name once, as an identifier. For example, write <code>item</code> in place of <code>&quot;item&quot;</code> or <code>[key]</code>, and <code>line.item</code> in place of <code>line[&quot;item&quot;]</code>.</p>
+<h2 id="give-the-fields-a-type">Give the fields a type <a class="anchor" href="#give-the-fields-a-type" aria-label="Link to Give the fields a type">#</a></h2>
+<p>Use <code>type</code> to name a record you need in several places. The name is an alias. Two aliases can name the same record, even in different files. The order of the fields makes no difference.</p>
+<figure class="example" data-file="subtotal.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">subtotal.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download subtotal.ts" title="Download subtotal.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Price</span> <span class="o">=</span> <span class="p">{</span> cents<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> units<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Order</span> <span class="o">=</span> <span class="p">{</span> units<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">cost</span><span class="p">(</span>line<span class="o">:</span> <span class="nc">Price</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> line<span class="p">.</span>units <span class="o">*</span> line<span class="p">.</span>cents<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">subtotal</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> units <span class="o">=</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> order<span class="o">:</span> <span class="nc">Order</span> <span class="o">=</span> <span class="p">{</span> units<span class="p">,</span> cents<span class="o">:</span> <span class="m">125</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">cost</span><span class="p">(</span>order<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>subtotal()</code> <span>gives</span> <samp>250</samp></div>
+</figure>
+<p>The short form <code>{ units }</code> means <code>{ units: units }</code>. It reads the variable once. The usual rules for copying and moving apply.</p>
+<p>An alias can take types as inputs, as in <a href="/handbook/types/aliases/"><code>type Pair&lt;A, B&gt; = { first: A, second: B }</code></a>.</p>
+<h2 id="add-up-a-list-of-records">Add up a list of records <a class="anchor" href="#add-up-a-list-of-records" aria-label="Link to Add up a list of records">#</a></h2>
+<p>A record can contain another record. Here the price belongs to a product and each line adds a quantity. The type <code>Line[]</code> tells the compiler to make a list.</p>
+<figure class="example" data-file="basket.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">basket.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download basket.ts" title="Download basket.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Product</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Line</span> <span class="o">=</span> <span class="p">{</span> product<span class="o">:</span> <span class="nc">Product</span><span class="p">,</span> units<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">basket</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> lines<span class="o">:</span> <span class="nc">Line</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="p">{</span> product<span class="o">:</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;pear&quot;</span><span class="p">,</span> cents<span class="o">:</span> <span class="m">125</span> <span class="p">}</span><span class="p">,</span> units<span class="o">:</span> <span class="m">2</span> <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">{</span> product<span class="o">:</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;melon&quot;</span><span class="p">,</span> cents<span class="o">:</span> <span class="m">200</span> <span class="p">}</span><span class="p">,</span> units<span class="o">:</span> <span class="m">1</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> line <span class="k">of</span> lines<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        total <span class="o">+</span><span class="o">=</span> line<span class="p">.</span>product<span class="p">.</span>cents <span class="o">*</span> line<span class="p">.</span>units<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> total<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>basket()</code> <span>gives</span> <samp>450</samp></div>
+</figure>
+<h2 id="say-when-a-value-is-missing">Say when a value is missing <a class="anchor" href="#say-when-a-value-is-missing" aria-label="Link to Say when a value is missing">#</a></h2>
+<p>A field whose type allows <code>null</code> still needs a value. Leaving it out gives an error.</p>
+<figure class="example" data-file="missing.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">missing.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download missing.ts" title="Download missing.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Delivery</span> <span class="o">=</span> <span class="p">{</span> street<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> gate<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">address</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Delivery</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span> street<span class="o">:</span> <span class="s">&quot;Market Road&quot;</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>RECORD01</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return { street: &#34;Market Road&#34; };
+       ^ RECORD01 &#34;gate&#34; The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</pre></div>
+<p>Write <code>null</code> when there is no gate number. An expected type also lets you start with an empty list and choose the type of a number. Here <code>2</code> fits in a <code>uint8</code>.</p>
+<figure class="example" data-file="delivery.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">delivery.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download delivery.ts" title="Download delivery.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Delivery</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    street<span class="o">:</span> <span class="kt">string</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    gate<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    bags<span class="o">:</span> <span class="kt">uint8</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    notes<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> stop<span class="o">:</span> <span class="nc">Delivery</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        street<span class="o">:</span> <span class="s">&quot;Market Road&quot;</span><span class="p">,</span> gate<span class="o">:</span> <span class="kc">null</span><span class="p">,</span> bags<span class="o">:</span> <span class="m">2</span><span class="p">,</span> notes<span class="o">:</span> <span class="p">[</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> entrance <span class="o">=</span> stop<span class="p">.</span>gate <span class="o">?</span><span class="o">?</span> <span class="s">&quot;front door&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${stop.street}, ${entrance} (${stop.bags} bags)`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>label()</code> <span>gives</span> <samp>&#34;Market Road, front door (2 bags)&#34;</samp></div>
+</figure>
+<p>Without a type for <code>stop</code>, neither <code>null</code> nor <code>[]</code> tells the compiler what the field can hold. Replace <code>gate?: string</code> with <code>gate: string | null</code>. For a <code>readonly</code> field use a <a href="/handbook/types/members/">class</a>. For an index signature like <code>[street: string]: int32</code>, use <code>Map&lt;string, int32&gt;</code>.</p>
+<h2 id="pass-exactly-the-fields-a-function-expects">Pass exactly the fields a function expects <a class="anchor" href="#pass-exactly-the-fields-a-function-expects" aria-label="Link to Pass exactly the fields a function expects">#</a></h2>
+<p>In TypeScript a variable with extra fields can often stand in for a smaller object. In Tsonic an extra field changes the type, even when the function never reads it.</p>
+<figure class="example" data-file="extra.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">extra.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download extra.ts" title="Download extra.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">cost</span><span class="p">(</span>line<span class="o">:</span> <span class="p">{</span> units<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> line<span class="p">.</span>units <span class="o">*</span> line<span class="p">.</span>cents<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> line <span class="o">=</span> <span class="p">{</span> item<span class="o">:</span> <span class="s">&quot;pear&quot;</span><span class="p">,</span> units<span class="o">:</span> <span class="m">3</span><span class="p">,</span> cents<span class="o">:</span> <span class="m">125</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">cost</span><span class="p">(</span>line<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>CALL03</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return cost(line);
+            ^ CALL03 expected { cents: int32, units: int32 } found { cents: int32, item: string, units: int32 } The argument does not match its parameter.</pre></div>
+<p>Give <code>cost</code> the smaller record with <code>return cost({ units: line.units, cents: line.cents })</code>. Field types must match too, all the way down through nested records.</p>
+<p>If the function should accept any value with those fields, use a <a href="/handbook/generics/fields/">field bound</a>.</p>
+<h2 id="change-a-copy-and-compare-the-fields">Change a copy and compare the fields <a class="anchor" href="#change-a-copy-and-compare-the-fields" aria-label="Link to Change a copy and compare the fields">#</a></h2>
+<p>A record is copied on assignment if all its fields are copied that way. Use <code>let</code> for a record you want to change, or <code>mut</code> for an input you want to change in the caller.</p>
+<figure class="example" data-file="discount.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">discount.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download discount.ts" title="Download discount.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">discount</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="p">{</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    line<span class="p">.</span>cents <span class="o">-</span><span class="o">=</span> <span class="m">25</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">samePrice</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> regular <span class="o">=</span> <span class="p">{</span> cents<span class="o">:</span> <span class="m">125</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sale <span class="o">=</span> regular<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">discount</span><span class="p">(</span>sale<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> regular<span class="p">.</span>cents <span class="o">=</span><span class="o">=</span><span class="o">=</span> sale<span class="p">.</span>cents<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>samePrice()</code> <span>gives</span> <samp>false</samp></div>
+</figure>
+<p>The sale price is 100 cents. The regular price stays at 125. You cannot use <code>===</code> on whole records, so compare the fields that matter to your decision.</p>
+<p>A list and a record containing one both have to move to change owners. To keep the original, <a href="/handbook/types/spread/#decide-who-owns-the-fields">build a new list</a> from elements that allow an implicit copy. When you <a href="/handbook/ownership/partial/">move just one field</a>, fill its place again on every path.</p>
+<p>A field can hold a <a href="/handbook/ownership/views/">class that stores a borrow</a>. A direct borrow or a <code>Slice</code> cannot itself be a record field. The fields also determine whether the record can cross a thread boundary or needs to be finished.</p>
+<h2 id="evaluate-the-fields-in-order">Evaluate the fields in order <a class="anchor" href="#evaluate-the-fields-in-order" aria-label="Link to Evaluate the fields in order">#</a></h2>
+<p>Values run from left to right, as in <a href="/handbook/functions/assignment/">a call with several inputs</a>. The <a href="/handbook/errors/release-order/">order of release</a> depends on whether a later field throws or the record is complete.</p>
+<h2 id="call-a-function-in-a-field">Call a function in a field <a class="anchor" href="#call-a-function-in-a-field" aria-label="Link to Call a function in a field">#</a></h2>
+<p>A field can hold a <a href="/handbook/functions/callbacks/">function</a>. If <code>packing</code> holds a field <code>charge</code> of type <code>(cents: int32) =&gt; int32</code>, call it with <code>packing.charge(375)</code>. The expression that produces the record runs once.</p>
+<p>A record has no methods of its own and cannot implement an interface. Use a <a href="/handbook/types/classes/">class</a> for those features.</p>
+<h2 id="refer-back-to-a-record">Refer back to a record <a class="anchor" href="#refer-back-to-a-record" aria-label="Link to Refer back to a record">#</a></h2>
+<p>A record alias cannot name itself, even inside a list. Here the compiler finds <code>Section</code> again while working out what <code>Section</code> means.</p>
+<figure class="example" data-file="cycle.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">cycle.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download cycle.ts" title="Download cycle.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Section</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> children<span class="o">:</span> <span class="nc">Section</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>BIND03</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">type Section = { name: string, children: Section[] };
+                                         ^ BIND03 Expanding this type alias leads back to its own definition.</pre></div>
+<p>Give the children a class of their own. The class has a name that can stand in the record before the compiler knows the types of all the class fields. The list keeps the children outside their parent.</p>
+<figure class="example" data-file="catalogue.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">catalogue.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download catalogue.ts" title="Download catalogue.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Section</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> children<span class="o">:</span> <span class="nc">Category</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Category</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    section<span class="o">:</span> <span class="nc">Section</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>section <span class="o">=</span> <span class="p">{</span> name<span class="p">,</span> children<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sections</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> shop <span class="o">=</span> <span class="k">new</span> <span class="nc">Category</span><span class="p">(</span><span class="s">&quot;Food&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    shop<span class="p">.</span>section<span class="p">.</span>children<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="k">new</span> <span class="nc">Category</span><span class="p">(</span><span class="s">&quot;Fruit&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> shop<span class="p">.</span>section<span class="p">.</span>children<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>sections()</code> <span>gives</span> <samp>1</samp></div>
+</figure>
+<h2 id="print-an-order-confirmation">Print an order confirmation <a class="anchor" href="#print-an-order-confirmation" aria-label="Link to Print an order confirmation">#</a></h2>
+<p>The shop keeps each item and its quantity in a line. An order has a customer and a list of lines. The total function reads the list so that the confirmation can still use the customer&rsquo;s name.</p>
+<figure class="example" data-file="order.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">order.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download order.ts" title="Download order.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Item</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Line</span> <span class="o">=</span> <span class="p">{</span> item<span class="o">:</span> <span class="nc">Item</span><span class="p">,</span> quantity<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Order</span> <span class="o">=</span> <span class="p">{</span> customer<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> lines<span class="o">:</span> <span class="nc">Line</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">amount</span><span class="p">(</span>order<span class="o">:</span> <span class="nc">Order</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> line <span class="k">of</span> order<span class="p">.</span>lines<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        sum <span class="o">+</span><span class="o">=</span> line<span class="p">.</span>item<span class="p">.</span>cents <span class="o">*</span> line<span class="p">.</span>quantity<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">confirmation</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> tea<span class="o">:</span> <span class="nc">Item</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;tea&quot;</span><span class="p">,</span> cents<span class="o">:</span> <span class="m">250</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> milk<span class="o">:</span> <span class="nc">Item</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="s">&quot;milk&quot;</span><span class="p">,</span> cents<span class="o">:</span> <span class="m">150</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> order<span class="o">:</span> <span class="nc">Order</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        customer<span class="o">:</span> <span class="s">&quot;Mira&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        lines<span class="o">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="p">{</span> item<span class="o">:</span> tea<span class="p">,</span> quantity<span class="o">:</span> <span class="m">2</span> <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="p">{</span> item<span class="o">:</span> milk<span class="p">,</span> quantity<span class="o">:</span> <span class="m">1</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> cents <span class="o">=</span> <span class="nf">amount</span><span class="p">(</span>order<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> count <span class="o">=</span> order<span class="p">.</span>lines<span class="p">.</span>count<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${order.customer}, ${count} lines, ${cents} cents`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>confirmation()</code> <span>gives</span> <samp>&#34;Mira, 2 lines, 650 cents&#34;</samp></div>
+</figure>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/types/aliases/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Type aliases</a>
+<a rel="next" href="/handbook/types/spread/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>New records from existing fields</a>
+</nav>
+
+
 </main>
-
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#make-a-record-and-read-a-field">Make a record and read a field</a></li>
+    <li><a href="#give-the-fields-a-type">Give the fields a type</a></li>
+    <li><a href="#add-up-a-list-of-records">Add up a list of records</a></li>
+    <li><a href="#say-when-a-value-is-missing">Say when a value is missing</a></li>
+    <li><a href="#pass-exactly-the-fields-a-function-expects">Pass exactly the fields a function expects</a></li>
+    <li><a href="#change-a-copy-and-compare-the-fields">Change a copy and compare the fields</a></li>
+    <li><a href="#evaluate-the-fields-in-order">Evaluate the fields in order</a></li>
+    <li><a href="#call-a-function-in-a-field">Call a function in a field</a></li>
+    <li><a href="#refer-back-to-a-record">Refer back to a record</a></li>
+    <li><a href="#print-an-order-confirmation">Print an order confirmation</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/20-records-and-patterns.md">Records and patterns <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/LANGUAGE.md">Language <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/OWNERSHIP.md">Ownership <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/types/records.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
 </body>
 </html>

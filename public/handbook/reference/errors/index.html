@@ -3,929 +3,1142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compiler errors - Tsonic</title>
+<title>Compiler errors · Tsonic</title>
+<meta name="description" content="Find a code in the tables and check the marked place in the source. Start with the first error because later ones can follow from it.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script defer src="/search.js"></script>
+<script src="/search.js"></script>
 </head>
-<body class="book">
-<header>
-<a href="/">Tsonic</a>
-<a href="/handbook/">Handbook</a>
-<a href="https://github.com/tsoniclang/tsonic">Source</a>
-<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
-</header>
-
-<nav class="side" aria-label="Chapters">
-<p>Start</p>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
 <ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
-<li><a href="/handbook/start/install/">Installing and running</a></li>
-<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
 </ul>
-<p>Basics</p>
+</details>
+<details>
+<summary>Basics</summary>
 <ul>
-<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
-<li><a href="/handbook/basics/variables/">Variables</a></li>
-<li><a href="/handbook/basics/numbers/">Numbers</a></li>
-<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
 <li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
-<li><a href="/handbook/basics/absence/">null and undefined</a></li>
-<li><a href="/handbook/basics/functions/">Functions</a></li>
-<li><a href="/handbook/basics/control/">Control flow</a></li>
-<li><a href="/handbook/basics/classes/">Classes</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
 </ul>
-<p>Types</p>
+</details>
+<details>
+<summary>Functions and control flow</summary>
 <ul>
-<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
 <li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
-<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
 <li><a href="/handbook/types/interfaces/">Interfaces</a></li>
-<li><a href="/handbook/types/generics/">Generics</a></li>
-<li><a href="/handbook/types/type-constructors/">Higher-kinded types</a></li>
-<li><a href="/handbook/types/overloads/">Overloads</a></li>
-<li><a href="/handbook/types/operators/">Operators</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
 </ul>
-<p>Compile time</p>
+</details>
+<details>
+<summary>Collections</summary>
 <ul>
-<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
-<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
-<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
-<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
-</ul>
-<p>Collections</p>
-<ul>
-<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
 <li><a href="/handbook/collections/lists/">Lists</a></li>
-<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
-<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
 </ul>
-<p>Ownership</p>
+</details>
+<details>
+<summary>Generics</summary>
 <ul>
-<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
-<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
-<li><a href="/handbook/ownership/places/">Returning a place</a></li>
-<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
 <li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
-<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
-<li><a href="/handbook/ownership/closures/">Closures</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
 </ul>
-<p>Failure</p>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
 <ul>
-<li><a href="/handbook/failure/errors-in-programs/">Errors</a></li>
-<li><a href="/handbook/failure/cleanup/">Cleanup</a></li>
-<li><a href="/handbook/failure/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
 </ul>
-<p>Concurrency</p>
+</details>
+<details>
+<summary>Async and threads</summary>
 <ul>
-<li><a href="/handbook/concurrency/async/">Async functions</a></li>
-<li><a href="/handbook/concurrency/sequences/">Sequences</a></li>
-<li><a href="/handbook/concurrency/threads/">Threads</a></li>
-<li><a href="/handbook/concurrency/locks/">Atomic and Mutex</a></li>
-<li><a href="/handbook/concurrency/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
 </ul>
-<p>Outside code</p>
+</details>
+<details>
+<summary>Compile time</summary>
 <ul>
-<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
-<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
-<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
 </ul>
-<p>Reference</p>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details open>
+<summary>Reference</summary>
 <ul>
 <li><a href="/handbook/reference/types/">List of types</a></li>
-<li><a href="/handbook/reference/library/">Names of the language</a></li>
-<li><b aria-current="page">Compiler errors</b></li>
-<li><a href="/handbook/reference/targets/">Targets</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
+<li><a href="/handbook/reference/errors/" aria-current="page">Compiler errors</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
 </ul>
+</details>
 </nav>
-<main>
-<h1 id="compiler-errors">Compiler errors</h1>
-<p>An error has the position of the code it is about, a code and one line of text. <code>related</code> lines point to other places that matter, such as the earlier <code>move</code> or the declaration of a parameter.</p>
-<p>One mistake can cause several errors. Start with the first. <code>LOCAL01</code> in particular often follows from another error in the line that declares the variable.</p>
-<h2 id="input">Input</h2>
-<p>The files and options given to the compiler.</p>
+<main id="article" tabindex="-1">
+
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ Reference</div>
+
+<h1>Compiler errors</h1>
+<p class="lead">Find a code in the tables and check the marked place in the source. Start with the first error because later ones can follow from it.</p>
+<article><h2 id="read-the-first-error">Read the first error <a class="anchor" href="#read-the-first-error" aria-label="Link to Read the first error">#</a></h2>
+<p>A price in cents can exceed the maximum of <code>uint8</code>.</p>
+<figure class="example" data-file="price.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">price.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download price.ts" title="Download price.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint8</span> <span class="p">{</span> <span class="k">return</span> <span class="m">350</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>NUM01</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">export function price(): uint8 { return 350; }
+                                        ^ NUM01 expected uint8 found Integer The numeric literal does not fit the required type.</pre></div>
+<p>Choose a wider <a href="/handbook/basics/numbers/">number type</a>.</p>
+<figure class="example" data-file="price.ts">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">price.ts</span>
+
+<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+<button data-download aria-label="Download price.ts" title="Download price.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
+</button></div>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">350</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>price()</code> <span>gives</span> <samp>350</samp></div>
+</figure>
+<p>See <a href="/handbook/start/diagnostics/">reading compiler errors</a> for a report with several locations. The command also reports <a href="/handbook/reference/limits/">limits</a> and <a href="/handbook/reference/targets/">target errors</a> separately.</p>
+<h2 id="project-inputs">Project inputs <a class="anchor" href="#project-inputs" aria-label="Link to Project inputs">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>IN01</code></td>
-					<td>The project has an invalid root, input list or limit configuration.</td>
+					<td>Choose a root and supply the required project inputs and limits.</td>
 			</tr>
 			<tr>
 					<td><code>IN02</code></td>
-					<td>A project budget must be an unsigned 32-bit integer.</td>
+					<td>Give each budget a whole number between zero and 4,294,967,295.</td>
 			</tr>
 			<tr>
 					<td><code>IN03</code></td>
-					<td>A source input has a missing or invalid field.</td>
+					<td>Check the package, module and source fields of the input.</td>
 			</tr>
 			<tr>
 					<td><code>IN04</code></td>
-					<td>Two inputs have the same package and module key.</td>
+					<td>Give each source in a package a distinct module name.</td>
 			</tr>
 			<tr>
 					<td><code>IN05</code></td>
-					<td>The source bytes are not valid UTF-8.</td>
+					<td>Save the source as UTF-8.</td>
 			</tr>
 			<tr>
 					<td><code>IN06</code></td>
-					<td>The requested root has no matching source input.</td>
+					<td>Add the file named by the application or library root.</td>
 			</tr>
 			<tr>
 					<td><code>IN07</code></td>
-					<td>A library root was supplied more than once.</td>
+					<td>List a library root only once.</td>
 			</tr>
 			<tr>
 					<td><code>IN08</code></td>
-					<td>Check the module mapping, its package and its destination.</td>
+					<td>Make the module mapping point at the intended package and file.</td>
 			</tr>
 			<tr>
 					<td><code>IN10</code></td>
-					<td>This was added after its time, or the description of a library or native file contradicts itself or the file.</td>
+					<td>Supply a consistent <a href="/handbook/modules/external/">library description</a> before the compiler needs it.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="syntax">Syntax</h2>
-<p>See <a href="/handbook/start/restrictions/">everything Tsonic leaves out</a>.</p>
+<h2 id="source-text-and-regular-expressions">Source text and regular expressions <a class="anchor" href="#source-text-and-regular-expressions" aria-label="Link to Source text and regular expressions">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>SYN01</code></td>
-					<td>Close the block comment with */.</td>
+					<td>End the open comment with <code>*/</code>.</td>
 			</tr>
 			<tr>
 					<td><code>SYN02</code></td>
-					<td>This character cannot start a token here.</td>
+					<td>Check the marked character and the token just before it.</td>
 			</tr>
 			<tr>
 					<td><code>SYN03</code></td>
-					<td>The next token does not match the required syntax.</td>
+					<td>Supply the expected punctuation, name or other syntax shown in the message.</td>
 			</tr>
 			<tr>
 					<td><code>SYN04</code></td>
-					<td>Provide a body for this function.</td>
+					<td>Write the implementation of the function.</td>
 			</tr>
 			<tr>
 					<td><code>SYN05</code></td>
-					<td>Choose a binding name that is not reserved.</td>
+					<td>Replace the reserved word with an available name.</td>
 			</tr>
 			<tr>
 					<td><code>SYN06</code></td>
-					<td>This is not part of the language here.</td>
+					<td>Use a <a href="/handbook/start/restrictions/">supported form</a> at this point.</td>
 			</tr>
 			<tr>
 					<td><code>SYN07</code></td>
-					<td>Check the Unicode escape and its position in the identifier.</td>
+					<td>Check the Unicode number and whether that character can stand here in a name.</td>
 			</tr>
 			<tr>
 					<td><code>SYN08</code></td>
-					<td>Check the digits and separators in this numeric literal.</td>
+					<td>Check the base, digits and separators of the <a href="/handbook/basics/numbers/">number</a>.</td>
 			</tr>
 			<tr>
 					<td><code>SYN09</code></td>
-					<td>Close the string literal. Only a template can go over the end of a line.</td>
+					<td>Close the quotes on this line or continue with a backslash.</td>
 			</tr>
 			<tr>
 					<td><code>SYN10</code></td>
-					<td>Use a valid escape sequence in this string.</td>
+					<td>Complete the <a href="/handbook/basics/strings/">escape</a> and check the character number.</td>
 			</tr>
 			<tr>
 					<td><code>SYN11</code></td>
-					<td>Unknown string escape. Use the character directly or double the backslash.</td>
+					<td>Remove the unexpected backslash or write two to keep one.</td>
 			</tr>
 			<tr>
 					<td><code>SYN12</code></td>
-					<td>Start the return value on the same line as return, or write return; for a bare return.</td>
+					<td>Start the result beside <code>return</code>. For an empty return, end it with a semicolon.</td>
 			</tr>
 			<tr>
 					<td><code>SYN13</code></td>
-					<td>Write the closing <code>/</code> of the pattern on the same line.</td>
+					<td>Finish the regular expression before the line break.</td>
 			</tr>
 			<tr>
 					<td><code>REG01</code></td>
-					<td>The reason says what is wrong with the pattern.</td>
+					<td>Check the groups, ranges and repetitions of the <a href="/handbook/basics/regular-expressions/">pattern</a>.</td>
 			</tr>
 			<tr>
 					<td><code>REG02</code></td>
-					<td>Use only the flags <code>i</code>, <code>m</code> and <code>s</code>, each once. <code>u</code> is always on.</td>
+					<td>Choose from <code>i</code>, <code>m</code> and <code>s</code>. Leave out repeats and any other flags.</td>
 			</tr>
 	</tbody>
 </table>
-<p>Version 0.2.0 does not have <code>SYN11</code> and <code>SYN12</code> yet. It accepts an unknown escape such as <code>&quot;\d&quot;</code>, and reports a value below <code>return</code> as <code>BODY02</code>.</p>
-<h2 id="names-and-modules">Names and modules</h2>
-<p>See <a href="/handbook/basics/modules/">modules and programs</a>.</p>
+<h2 id="names-and-modules">Names and modules <a class="anchor" href="#names-and-modules" aria-label="Link to Names and modules">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>BIND01</code></td>
-					<td>This name is already declared in the same scope, or one assignment writes this place twice.</td>
+					<td>Declare a name once per scope. Assign to each destination once per assignment.</td>
 			</tr>
 			<tr>
 					<td><code>BIND02</code></td>
-					<td>No type with this name is visible here.</td>
+					<td>Declare or import the missing type.</td>
 			</tr>
 			<tr>
 					<td><code>BIND03</code></td>
-					<td>Expanding this type alias leads back to its own definition.</td>
+					<td>Break the <a href="/handbook/types/aliases/">alias cycle</a> with a class where appropriate.</td>
 			</tr>
 			<tr>
 					<td><code>BIND04</code></td>
-					<td>No value with this name is visible here.</td>
+					<td>Check spelling and import the missing value.</td>
 			</tr>
 			<tr>
 					<td><code>BIND05</code></td>
-					<td>Check the decorator identity and where it is allowed.</td>
+					<td>Put a <a href="/handbook/reference/names/">decorator</a> on a declaration it can describe.</td>
 			</tr>
 			<tr>
 					<td><code>LINK01</code></td>
-					<td>The module path does not resolve to an available source.</td>
+					<td>Check the import path against the package contents.</td>
 			</tr>
 			<tr>
 					<td><code>LINK02</code></td>
-					<td>More than one source matches this module path, or this name in the ambient modules. For a path, two <a href="/handbook/basics/modules/">installed libraries</a> have the name: remove one. For a name, import it from the module that you want. In <code>tsonic.json</code>: an ambient module cannot have a name of the language.</td>
+					<td>Remove the ambiguity between sources for the same module.</td>
 			</tr>
 			<tr>
 					<td><code>LINK03</code></td>
-					<td>The selected module does not export this name.</td>
+					<td>Export the requested name or import the name actually offered.</td>
 			</tr>
 			<tr>
 					<td><code>LINK04</code></td>
-					<td>Following this re-export leads back to the same binding.</td>
+					<td>Trace the chain of re-exports back to a declaration.</td>
 			</tr>
 			<tr>
 					<td><code>LINK05</code></td>
-					<td>The requested type-only binding supplies only a value.</td>
+					<td>Select a type for a type-only import.</td>
 			</tr>
 			<tr>
 					<td><code>LINK06</code></td>
-					<td>Import the value before using it at runtime.</td>
+					<td>Remove <code>type</code> on the import of a value the program uses.</td>
 			</tr>
 			<tr>
 					<td><code>LINK07</code></td>
-					<td>No installed library and no library of the target has this name. The place can be an entry of <code>ambient</code> in <code>tsonic.json</code>. It is also reported for a module that <a href="/handbook/basics/modules/#modules-that-only-the-package-can-import">only its own package can import</a>.</td>
+					<td>Install the package and check its name and target.</td>
 			</tr>
 			<tr>
 					<td><code>LINK08</code></td>
-					<td>A module with a file for this target has to offer what its file for all targets says. Change one of the two so that names, types and values agree.</td>
+					<td>Match the common exports of the <a href="/handbook/modules/targets/">target file</a>, including constants.</td>
 			</tr>
 			<tr>
 					<td><code>LINK09</code></td>
-					<td>This module exists for one target only, and a module for all targets imports it.</td>
+					<td>Import a target-only module from a file for that target.</td>
 			</tr>
 			<tr>
 					<td><code>LINK10</code></td>
-					<td>The library has this, but it cannot be used from Tsonic, or this call could mean a form of it that cannot be used. The message has the reason.</td>
+					<td>Choose a supported library operation and signature.</td>
 			</tr>
 			<tr>
 					<td><code>LINK11</code></td>
-					<td><code>export *</code> stands before a module of the target, such as <code>&quot;System.IO&quot;</code>. The target describes only the names that a program asks for, so there is no list of all of them. Name them, as in <code>export { File } from &quot;System.IO&quot;</code>.</td>
+					<td>Re-export the selected names of the target module explicitly.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY01</code></td>
-					<td>Export a main function from the application root.</td>
+					<td>Export <code>main</code> from the file selected in the <a href="/handbook/modules/programs/">program settings</a>.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY02</code></td>
-					<td>The application entry must return <code>void</code> or <code>Task&lt;void&gt;</code>.</td>
+					<td>Return <code>void</code> or <code>Task&lt;void&gt;</code> from <code>main</code>.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY03</code></td>
-					<td>The application entry cannot take parameters.</td>
+					<td>Read arguments inside <code>main</code> instead of declaring parameters.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY04</code></td>
-					<td>The application needs a single unambiguous main function.</td>
+					<td>Keep one implementation of <code>main</code> without overloads.</td>
 			</tr>
 			<tr>
 					<td><code>ENTRY05</code></td>
-					<td>The application entry cannot have type parameters.</td>
+					<td>Put generic work in a helper called by <code>main</code>.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="types-and-declarations">Types and declarations</h2>
-<p>See <a href="/handbook/types/generics/">generics</a>, <a href="/handbook/types/interfaces/">interfaces</a> and <a href="/handbook/types/operators/">operators</a>.</p>
+<h2 id="types-and-generic-arguments">Types and generic arguments <a class="anchor" href="#types-and-generic-arguments" aria-label="Link to Types and generic arguments">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>SIG01</code></td>
-					<td>This position needs a value type such as int32 or boolean. It cannot be void, even through a type argument.</td>
+					<td>Use <code>void</code> only where an absent result makes sense.</td>
 			</tr>
 			<tr>
 					<td><code>SIG02</code></td>
-					<td>Each union arm must have a value type.</td>
+					<td>Replace <code>void</code> in a union with a value type such as <code>null</code>.</td>
 			</tr>
 			<tr>
 					<td><code>SIG03</code></td>
-					<td>Supply the number of type arguments required by this declaration.</td>
+					<td>Count the required type arguments, including any defaults that apply.</td>
 			</tr>
 			<tr>
 					<td><code>SIG04</code></td>
-					<td>This type cannot be applied as a type constructor.</td>
+					<td>Apply arguments to a generic type or <a href="/handbook/generics/type-constructors/">type constructor</a>.</td>
 			</tr>
 			<tr>
 					<td><code>SIG05</code></td>
-					<td>This storage position requires a value type.</td>
+					<td>Use a type that can be stored here.</td>
 			</tr>
 			<tr>
 					<td><code>SIG06</code></td>
-					<td>This type contains a recursive path with no finite storage layout.</td>
+					<td>Break the chain of inline values, for example with a list of children.</td>
 			</tr>
 			<tr>
 					<td><code>SIG07</code></td>
-					<td>Check the receiver type, access mode and position.</td>
+					<td>Check the type of <code>this</code>, its access and its place as the first input.</td>
 			</tr>
 			<tr>
 					<td><code>SIG08</code></td>
-					<td>This access convention is invalid in this position.</td>
+					<td>Put the <a href="/handbook/ownership/ownership/">access convention</a> on an eligible input or result.</td>
 			</tr>
 			<tr>
 					<td><code>SIG09</code></td>
-					<td>The self type is unavailable in this context.</td>
+					<td>Use the enclosing type&rsquo;s name where <code>this</code> cannot denote that type.</td>
 			</tr>
 			<tr>
 					<td><code>SIG10</code></td>
-					<td>Check the placement and expansion of the wildcard type.</td>
+					<td>Reserve <code>_</code> for a <a href="/handbook/types/patterns/">type pattern</a> that admits it.</td>
 			</tr>
 			<tr>
 					<td><code>SIG11</code></td>
-					<td>This type has no size, so it can only be lent.</td>
+					<td>Use a borrow for a type whose size is unknown.</td>
 			</tr>
 			<tr>
 					<td><code>SIG12</code></td>
-					<td>This type needs itself with a larger type argument each time, so it has no end.</td>
+					<td>Stop the repeated construction of larger type arguments.</td>
 			</tr>
 			<tr>
 					<td><code>KIND01</code></td>
-					<td>Use a valid generic parameter kind and compatible bounds.</td>
+					<td>Choose the right kind of parameter and combine compatible requirements.</td>
 			</tr>
 			<tr>
 					<td><code>KIND02</code></td>
-					<td>The type constructor does not match the required kind or arity.</td>
+					<td>Match the number and kinds of parameters of the required type constructor.</td>
 			</tr>
 			<tr>
 					<td><code>KIND03</code></td>
-					<td>Supply a compile-time value of the required type.</td>
+					<td>Pass a <a href="/handbook/generics/values/">static value</a> of the declared type.</td>
 			</tr>
 			<tr>
 					<td><code>BOUND01</code></td>
-					<td>The supplied type does not meet its declared bound.</td>
+					<td>Check each requirement in the parameter&rsquo;s <a href="/handbook/generics/bounds/">bound</a>.</td>
 			</tr>
 			<tr>
 					<td><code>IMPL01</code></td>
-					<td>An interface member has no matching public instance member.</td>
+					<td>Provide the missing public instance method.</td>
 			</tr>
 			<tr>
 					<td><code>IMPL02</code></td>
-					<td>The implementation signature does not match the interface requirement.</td>
+					<td>Match the interface method&rsquo;s parameter, receiver and result contracts.</td>
 			</tr>
 			<tr>
 					<td><code>OP01</code></td>
-					<td>Use a recognized operator declaration and key.</td>
+					<td>Name an available <a href="/handbook/types/operators/">operator</a> in square brackets.</td>
 			</tr>
 			<tr>
 					<td><code>OP02</code></td>
-					<td>Check the visibility and modifiers of the operator.</td>
+					<td>Check that the operator is public and static.</td>
 			</tr>
 			<tr>
 					<td><code>OP03</code></td>
-					<td>The operator signature does not match its operands or result.</td>
+					<td>Match the operands and result of the declared operator.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="expressions-and-calls">Expressions and calls</h2>
-<p>See <a href="/handbook/basics/functions/">functions</a>, <a href="/handbook/types/overloads/">overloads</a> and <a href="/handbook/basics/numbers/">numbers</a>.</p>
+<h2 id="functions-and-calls">Functions and calls <a class="anchor" href="#functions-and-calls" aria-label="Link to Functions and calls">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>BODY01</code></td>
-					<td>A reachable path ends without returning a value.</td>
+					<td>Return a value or end control on every reachable path.</td>
 			</tr>
 			<tr>
 					<td><code>BODY02</code></td>
-					<td>The value does not have the type that this place asks for.</td>
+					<td>Match the declared type of the variable, input or result.</td>
 			</tr>
 			<tr>
 					<td><code>BODY03</code></td>
-					<td>An operand has an incompatible type for this operation.</td>
+					<td>Use compatible operand types. Convert numbers explicitly.</td>
 			</tr>
 			<tr>
 					<td><code>BODY04</code></td>
-					<td>This place needs a value of its own, and a value of this type is not copied by itself.</td>
+					<td><a href="/handbook/ownership/copying/">Move or copy</a> a value that needs an independent owner.</td>
 			</tr>
 			<tr>
 					<td><code>BODY05</code></td>
-					<td>This name cannot be a value here. Call the function, write new for a class, or name what the module contains.</td>
-			</tr>
-			<tr>
-					<td><code>CALL01</code></td>
-					<td>This expression cannot be called.</td>
-			</tr>
-			<tr>
-					<td><code>CALL02</code></td>
-					<td>No signature accepts this number of arguments, or an array has another number of elements.</td>
-			</tr>
-			<tr>
-					<td><code>CALL03</code></td>
-					<td>The argument does not match its parameter.</td>
-			</tr>
-			<tr>
-					<td><code>CALL04</code></td>
-					<td>No single overload is a better match than all the others.</td>
-			</tr>
-			<tr>
-					<td><code>CALL05</code></td>
-					<td>This value cannot be used as a constructor.</td>
-			</tr>
-			<tr>
-					<td><code>CALL06</code></td>
-					<td>The type arguments cannot be worked out from this call, or two inputs contradict each other.</td>
-			</tr>
-			<tr>
-					<td><code>NUM01</code></td>
-					<td>The numeric literal does not fit the required type.</td>
-			</tr>
-			<tr>
-					<td><code>NUM02</code></td>
-					<td>More than one numeric type fits this literal equally well.</td>
-			</tr>
-			<tr>
-					<td><code>NUM03</code></td>
-					<td>This arithmetic scope has no applicable operation.</td>
-			</tr>
-			<tr>
-					<td><code>NUM04</code></td>
-					<td>The shift count is outside the operand width.</td>
-			</tr>
-			<tr>
-					<td><code>INDEX01</code></td>
-					<td>The index is outside the collection bounds.</td>
-			</tr>
-			<tr>
-					<td><code>INDEX02</code></td>
-					<td>Use an index type valid for this collection and length.</td>
-			</tr>
-			<tr>
-					<td><code>LOOP01</code></td>
-					<td>This jump has no enclosing loop in the current function.</td>
-			</tr>
-			<tr>
-					<td><code>LOOP02</code></td>
-					<td>Loop-dependent choices do not converge on a consistent operation.</td>
-			</tr>
-			<tr>
-					<td><code>LOOP03</code></td>
-					<td>Only an array, a list, a map, a set, a text, a sequence or a value with exactly one <code>Indexed&lt;T&gt;</code> can stand after <code>of</code>. After <code>for await</code> it is an <code>AsyncSequence</code>.</td>
-			</tr>
-			<tr>
-					<td><code>LOOP04</code></td>
-					<td>This label names no loop, or a second one.</td>
-			</tr>
-			<tr>
-					<td><code>RECORD01</code></td>
-					<td>The fields of a literal are not those of the expected record. The finding names the field that is missing or too much.</td>
-			</tr>
-			<tr>
-					<td><code>RECORD02</code></td>
-					<td>No member of the expected union fits the literal, or more than one does. If several fit, give a value its type, as in <code>{ n: int32(1) }</code>.</td>
-			</tr>
-			<tr>
-					<td><code>PATTERN01</code></td>
-					<td>The value has no such parts. Test a union first, use names for a record or a class and positions for an array or a list, and write as many names as there are values.</td>
-			</tr>
-			<tr>
-					<td><code>PATTERN02</code></td>
-					<td>This default is never used, no field is left for the rest, or the pattern of a module gives no name. Leave it out.</td>
-			</tr>
-			<tr>
-					<td><code>PATTERN03</code></td>
-					<td>This value cannot be taken apart, because its parts belong together or to something else.</td>
-			</tr>
-			<tr>
-					<td><code>PATTERN04</code></td>
-					<td><code>split</code> makes two parts that need names at once: <code>const [head, tail] = list.split(at);</code>. One name can be left out.</td>
-			</tr>
-			<tr>
-					<td><code>RESULT02</code></td>
-					<td>Some ways through the function give a value and others end without one. Write the result, or give a value on every way.</td>
-			</tr>
-			<tr>
-					<td><code>SHAPE01</code></td>
-					<td>The answer of this <code>has</code> is known: no member of the value has these fields, or every member has them.</td>
-			</tr>
-			<tr>
-					<td><code>SHAPE02</code></td>
-					<td><code>has</code> asks for the fields of a record type, as in <code>has&lt;{ age: int32 }&gt;(x)</code>. For another type use <code>is</code>.</td>
+					<td>Call a function, construct an object or select a name from the module.</td>
 			</tr>
 			<tr>
 					<td><code>RESULT01</code></td>
-					<td>The result of this function has to be written. The reason says why.</td>
+					<td>State the result type explicitly for the reason in the message.</td>
 			</tr>
 			<tr>
-					<td><code>ASSIGN01</code></td>
-					<td>The place of a <code>??=</code> is never <code>null</code>, so the value would never be used.</td>
+					<td><code>RESULT02</code></td>
+					<td>Make the paths agree on whether the function returns a value.</td>
 			</tr>
 			<tr>
-					<td><code>SWITCH01</code></td>
-					<td>No case takes this type. Add one for it, or <code>default</code>.</td>
+					<td><code>CALL01</code></td>
+					<td>Call a function or method. Check for a local variable hiding the function.</td>
 			</tr>
 			<tr>
-					<td><code>SWITCH02</code></td>
-					<td>Nothing can reach this case, because the cases before it take everything that it asks for, or the value never has this type.</td>
+					<td><code>CALL02</code></td>
+					<td>Count the arguments or the elements of the fixed array.</td>
 			</tr>
 			<tr>
-					<td><code>SWITCH03</code></td>
-					<td>A case ends by itself, so leave <code>break</code> out. To end a loop around the <code>switch</code>, give the loop a label and name it: <code>break rows;</code>.</td>
+					<td><code>CALL03</code></td>
+					<td>Compare the argument with the parameter at the marked position.</td>
 			</tr>
 			<tr>
-					<td><code>SWITCH04</code></td>
-					<td>A case that tests a type, fields or <code>null</code> needs a variable, a field or an element with a known index behind <code>switch</code>. Store the value in a <code>const</code> first.</td>
+					<td><code>CALL04</code></td>
+					<td>Use a more specific argument to select one <a href="/handbook/functions/selection/">overload</a>.</td>
 			</tr>
 			<tr>
-					<td><code>SWITCH05</code></td>
-					<td>A case is <code>is&lt;T&gt;</code>, <code>has&lt;…&gt;</code>, <code>null</code>, or a number or a text that the compiler knows: a literal, a constant, or a calculation with them. Use <code>if</code> for another test.</td>
+					<td><code>CALL05</code></td>
+					<td>Use <code>new</code> with a type that supplies a constructor.</td>
 			</tr>
 			<tr>
-					<td><code>TEXT01</code></td>
-					<td><code>.code</code> needs a text with exactly one character that is known here, as in <code>&quot;a&quot;.code</code>.</td>
+					<td><code>CALL06</code></td>
+					<td>State the missing type arguments or reconcile the types inferred from the inputs.</td>
 			</tr>
 			<tr>
-					<td><code>MAP01</code></td>
-					<td>A key is a string, a boolean or an integer.</td>
+					<td><code>ARROW01</code></td>
+					<td>Write the expected function type, including its parameter and result types.</td>
 			</tr>
 			<tr>
-					<td><code>MAP02</code></td>
-					<td>Write <code>.key</code> or <code>.value</code> after the name of an entry.</td>
+					<td><code>ARROW02</code></td>
+					<td>Check how long the <a href="/handbook/ownership/closures/">captured value</a> lives and who may change it.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="compile-time">Compile time</h2>
-<p>See <a href="/handbook/compile-time/comptime/">running code in the compiler</a>.</p>
+<h2 id="numbers-text-and-collections">Numbers, text and collections <a class="anchor" href="#numbers-text-and-collections" aria-label="Link to Numbers, text and collections">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>NUM01</code></td>
+					<td>Check the literal&rsquo;s range and whether it has a decimal point or exponent.</td>
+			</tr>
+			<tr>
+					<td><code>NUM02</code></td>
+					<td>Give the number an explicit type to choose between candidates.</td>
+			</tr>
+			<tr>
+					<td><code>NUM03</code></td>
+					<td>Put <code>checked</code> around an integer operation or conversion it can check.</td>
+			</tr>
+			<tr>
+					<td><code>NUM04</code></td>
+					<td>Use a shift count from zero through one less than the operand width.</td>
+			</tr>
+			<tr>
+					<td><code>INDEX01</code></td>
+					<td>Use a position below the number of elements.</td>
+			</tr>
+			<tr>
+					<td><code>INDEX02</code></td>
+					<td>Use <code>uint32</code> or an <a href="/handbook/collections/indexes/">Index</a> matching this exact array size.</td>
+			</tr>
+			<tr>
+					<td><code>TEXT01</code></td>
+					<td>Read <code>.code</code> on a single known character. For variable text use a position.</td>
+			</tr>
+			<tr>
+					<td><code>MAP01</code></td>
+					<td>Choose keys of integer, boolean or string type.</td>
+			</tr>
+			<tr>
+					<td><code>MAP02</code></td>
+					<td>Read <code>.key</code> or <code>.value</code> on the map entry.</td>
+			</tr>
+			<tr>
+					<td><code>RECORD01</code></td>
+					<td>Add the missing field or remove the unexpected one.</td>
+			</tr>
+			<tr>
+					<td><code>RECORD02</code></td>
+					<td>Match one record in the union. A type on a field can settle a tie.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN01</code></td>
+					<td>Match the <a href="/handbook/functions/destructuring/">parts</a> by field name or element position.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN02</code></td>
+					<td>Omit the unused default or rest. A module pattern needs a binding.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN03</code></td>
+					<td>Keep the value intact and read the required part separately.</td>
+			</tr>
+			<tr>
+					<td><code>PATTERN04</code></td>
+					<td>Bind both halves at the call to <a href="/handbook/collections/split/">split</a>, omitting one name if needed.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="conditions-and-loops">Conditions and loops <a class="anchor" href="#conditions-and-loops" aria-label="Link to Conditions and loops">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>What to check</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>ASSIGN01</code></td>
+					<td>Give a direct assignment when the destination can never be null.</td>
+			</tr>
+			<tr>
+					<td><code>SHAPE01</code></td>
+					<td>Use <code>has</code> only if the fields distinguish alternatives.</td>
+			</tr>
+			<tr>
+					<td><code>SHAPE02</code></td>
+					<td>Give <code>has</code> a record type. Use <code>is</code> for another type test.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH01</code></td>
+					<td>Cover the remaining type with a case or a default.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH02</code></td>
+					<td>Remove an impossible case or place it before the broader case.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH03</code></td>
+					<td>End the case without <code>break</code>. Name the loop if the jump leaves a loop.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH04</code></td>
+					<td>Store a computed value in a variable before switching on its type or fields.</td>
+			</tr>
+			<tr>
+					<td><code>SWITCH05</code></td>
+					<td>Choose a supported pattern or constant. Put other conditions in <code>if</code>.</td>
+			</tr>
+			<tr>
+					<td><code>LOOP01</code></td>
+					<td>Move the jump inside a loop of the same function.</td>
+			</tr>
+			<tr>
+					<td><code>LOOP02</code></td>
+					<td>Keep the operation and its types consistent between iterations.</td>
+			</tr>
+			<tr>
+					<td><code>LOOP03</code></td>
+					<td>Choose an <a href="/handbook/functions/for-of/">iterable collection</a> or the right kind of sequence.</td>
+			</tr>
+			<tr>
+					<td><code>LOOP04</code></td>
+					<td>Attach the label to one enclosing loop.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="compile-time-work">Compile-time work <a class="anchor" href="#compile-time-work" aria-label="Link to Compile-time work">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>CONST01</code></td>
-					<td>Constant type inference depends on itself.</td>
+					<td>State a type so that inferring it no longer depends on itself.</td>
 			</tr>
 			<tr>
 					<td><code>CONST02</code></td>
-					<td>Evaluating this constant requires its own unfinished value.</td>
+					<td>Break the dependency between unfinished constant values.</td>
 			</tr>
 			<tr>
 					<td><code>CONST03</code></td>
-					<td>This cannot be worked out while the program is compiled, or the result cannot be a constant.</td>
+					<td>Use a calculation and result the compiler can <a href="/handbook/compile-time/comptime/">evaluate</a>.</td>
 			</tr>
 			<tr>
 					<td><code>CONST04</code></td>
-					<td>A required compile-time evaluation failed.</td>
-			</tr>
-			<tr>
-					<td><code>CODE01</code></td>
-					<td><code>code</code> needs a function type and one argument with the text and the types, as in <code>code&lt;(x: User) =&gt; string&gt;({ text, types: [] })</code>. It is no value.</td>
-			</tr>
-			<tr>
-					<td><code>CODE02</code></td>
-					<td>The text of this <code>code</code> is not one plain arrow. Nothing stands around it, and it has no second arrow in it.</td>
-			</tr>
-			<tr>
-					<td><code>CODE03</code></td>
-					<td>What runs in the compiler comes to a <code>code</code>, which has no function yet. No constant, <code>comptime</code>, size or text can call a function that <code>code</code> makes.</td>
-			</tr>
-			<tr>
-					<td><code>CODE04</code></td>
-					<td><code>comptime</code>, <code>ast</code> and <code>code</code> cannot stand in the text of a <code>code</code>. Do that work in the function that writes the text.</td>
-			</tr>
-			<tr>
-					<td><code>CODE05</code></td>
-					<td>The names in <code>&lt;</code> and <code>&gt;</code> do not fit the types of this <code>code</code>: there is one for each type, each once, and none that is known at this place already.</td>
-			</tr>
-			<tr>
-					<td><code>CODE06</code></td>
-					<td>The package was not asked for this name, because no source has it. Use the name in a function of the module, and call this function in the text.</td>
-			</tr>
-			<tr>
-					<td><code>CODE07</code></td>
-					<td>The arrow in the text does not fit the function type of this <code>code</code>: the number of inputs, a type or the result.</td>
+					<td>Check the reported failure in the required calculation.</td>
 			</tr>
 			<tr>
 					<td><code>AST01</code></td>
-					<td>This can stand only where the compiler runs code: in <code>comptime</code>, in <code>code</code>, in a constant of a module, or in a function whose parameters or result have a type of an AST.</td>
+					<td>Inspect the type or expression during compilation.</td>
 			</tr>
 			<tr>
 					<td><code>AST02</code></td>
-					<td>An AST cannot show this type. The message says why, and how <code>ast</code> came to it.</td>
+					<td>Choose a type supported by <a href="/handbook/compile-time/ast/">type inspection</a>.</td>
 			</tr>
 			<tr>
 					<td><code>AST03</code></td>
-					<td>An <code>ast</code> parameter takes an arrow that is written at the call and has one expression.</td>
+					<td>Write a single-expression arrow directly at the call.</td>
 			</tr>
 			<tr>
 					<td><code>AST04</code></td>
-					<td>The code for an <code>ast</code> parameter cannot have this. It knows only the inputs of the arrow, and only the operations that an AST has.</td>
+					<td>Keep the arrow within the supported <a href="/handbook/compile-time/expressions/">expressions</a>.</td>
 			</tr>
 			<tr>
 					<td><code>AST05</code></td>
-					<td>An <code>ast</code> parameter cannot stand here, or the function cannot be used in this way because it has one.</td>
+					<td>Put the <code>ast</code> parameter on a declaration that supports it.</td>
 			</tr>
 			<tr>
 					<td><code>AST06</code></td>
-					<td>The limit for types was reached while following this class for an AST. The class leads to more types than the project can have instances.</td>
+					<td>Reduce the number of types reached while inspecting the class.</td>
+			</tr>
+			<tr>
+					<td><code>CODE01</code></td>
+					<td>Give <a href="/handbook/compile-time/code/">code</a> a function type and one description at the call.</td>
+			</tr>
+			<tr>
+					<td><code>CODE02</code></td>
+					<td>Supply one ordinary arrow in the text.</td>
+			</tr>
+			<tr>
+					<td><code>CODE03</code></td>
+					<td>Leave the generated function for the running program to call.</td>
+			</tr>
+			<tr>
+					<td><code>CODE04</code></td>
+					<td>Use a form allowed in a generated arrow.</td>
+			</tr>
+			<tr>
+					<td><code>CODE05</code></td>
+					<td>Match the names in the text with the types supplied to <code>code</code>.</td>
+			</tr>
+			<tr>
+					<td><code>CODE06</code></td>
+					<td>Refer to names that the package already requests in its source.</td>
+			</tr>
+			<tr>
+					<td><code>CODE07</code></td>
+					<td>Match the arrow&rsquo;s inputs and result to the requested function type.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="fields-and-variables">Fields and variables</h2>
-<p>See <a href="/handbook/basics/classes/">classes</a> and <a href="/handbook/basics/variables/">variables</a>.</p>
+<h2 id="fields-variables-and-ownership">Fields, variables and ownership <a class="anchor" href="#fields-variables-and-ownership" aria-label="Link to Fields, variables and ownership">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>FIELD01</code></td>
-					<td>Initialize every field on each successful constructor path.</td>
+					<td>Set every field on all successful paths through the constructor.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD02</code></td>
-					<td>This member or constructor is inaccessible here.</td>
+					<td>Use a public member or call the private one from its class.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD03</code></td>
-					<td>The receiver is unavailable or would escape before initialization.</td>
+					<td>Finish initialising the object before passing it on.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD04</code></td>
-					<td>There is no member with this name.</td>
+					<td>Check the spelling and the type on the left of the dot.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD05</code></td>
-					<td>Initialize the field before reading it.</td>
+					<td>Assign a value to this field before reading it.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD06</code></td>
-					<td>The field cannot be changed here. The variable needs <code>let</code>, or the input <code>mut&lt;T&gt;</code>, and nothing on the way may be read-only.</td>
+					<td>Check for a read-only field or parent, a constant or a read-only input.</td>
 			</tr>
 			<tr>
 					<td><code>FIELD07</code></td>
-					<td>A constructor returns the object it builds. Use a function to choose another object.</td>
+					<td>Use a separate function to choose between objects.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL01</code></td>
-					<td>This binding may be uninitialized or already consumed.</td>
+					<td>Check where the value was <a href="/handbook/start/diagnostics/">assigned or moved</a>.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL02</code></td>
-					<td>This name cannot be assigned. A variable that changes needs <code>let</code>.</td>
+					<td>Use <code>let</code> for a name that needs another value later.</td>
 			</tr>
 			<tr>
 					<td><code>LOCAL03</code></td>
-					<td>The initializer must produce a value.</td>
+					<td>Use an expression that produces a value for this declaration.</td>
 			</tr>
-	</tbody>
-</table>
-<h2 id="ownership">Ownership</h2>
-<p>See <a href="/handbook/ownership/ownership/">owning, reading and changing</a>, <a href="/handbook/ownership/copying/">copying</a>, <a href="/handbook/ownership/origins/">origins</a> and <a href="/handbook/ownership/closures/">closures</a>.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Code</th>
-					<th>Meaning</th>
-			</tr>
-	</thead>
-	<tbody>
 			<tr>
 					<td><code>ACCESS01</code></td>
-					<td>This operation changes its value. The variable needs <code>let</code>, or the input <code>mut&lt;T&gt;</code>, and nothing on the way may be read-only.</td>
+					<td>Use <code>let</code> or <code>mut&lt;T&gt;</code> and a path that permits changes.</td>
 			</tr>
 			<tr>
 					<td><code>ACCESS02</code></td>
-					<td>A mutable argument must match the storage type exactly.</td>
+					<td>Match the exact type of the storage passed for writing.</td>
 			</tr>
 			<tr>
 					<td><code>ACCESS03</code></td>
-					<td>Two parts of this statement use the same value, and one of them changes it or takes it away.</td>
+					<td>Finish the first access before changing or moving the same value.</td>
 			</tr>
 			<tr>
 					<td><code>CAP01</code></td>
-					<td>This capability cannot be used or claimed here.</td>
+					<td>Check which <a href="/handbook/generics/capabilities/">capabilities</a> this declaration can claim.</td>
 			</tr>
 			<tr>
 					<td><code>CAP02</code></td>
-					<td>This declaration cannot supply the claimed capability.</td>
+					<td>Remove a claim that the declaration cannot fulfil.</td>
 			</tr>
 			<tr>
 					<td><code>CAP03</code></td>
-					<td>The stored fields do not support the claimed capability.</td>
+					<td>Check that each stored field has the required capability.</td>
 			</tr>
 			<tr>
 					<td><code>CAP04</code></td>
-					<td>The value does not support the requested copy.</td>
+					<td>Lend or move the value if it cannot be copied.</td>
 			</tr>
 			<tr>
 					<td><code>MOVE01</code></td>
-					<td>The source does not grant ownership for this move.</td>
+					<td>Move from a value you own.</td>
 			</tr>
 			<tr>
 					<td><code>MOVE02</code></td>
-					<td>Restore the moved part before using the containing value or leaving it for cleanup.</td>
-			</tr>
-			<tr>
-					<td><code>ARROW01</code></td>
-					<td>Provide a compatible callable type for this arrow function.</td>
-			</tr>
-			<tr>
-					<td><code>ARROW02</code></td>
-					<td>The captured value cannot be used with this closure lifetime or access.</td>
+					<td>Put back the missing part before using or cleaning up the whole value.</td>
 			</tr>
 			<tr>
 					<td><code>ORIGIN01</code></td>
-					<td>It has to be clear from which input something borrowed comes.</td>
+					<td>Identify which input backs the <a href="/handbook/ownership/origins/">borrowed result</a>.</td>
 			</tr>
 			<tr>
 					<td><code>ORIGIN02</code></td>
-					<td>This value may outlive its backing storage or violate the declared origin.</td>
+					<td>Return access only to storage that lives long enough and matches the declared origin.</td>
 			</tr>
 			<tr>
 					<td><code>LOAN01</code></td>
-					<td>This cannot be lent here, or the loan does not allow what is done with it.</td>
+					<td>Check what this borrow allows and what may be lent here.</td>
 			</tr>
 			<tr>
 					<td><code>LOAN02</code></td>
-					<td>This access conflicts with a loan that is still live.</td>
+					<td>Wait until the last use of the borrow before making a conflicting access.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="resources">Resources</h2>
-<p>See <a href="/handbook/failure/cleanup/">cleanup</a>, <a href="/handbook/failure/finish/">values that must be finished</a>, <a href="/handbook/concurrency/locks/">locks</a> and <a href="/handbook/libraries/external/#values-without-a-known-type">values without a known type</a>.</p>
+<h2 id="libraries-and-native-calls">Libraries and native calls <a class="anchor" href="#libraries-and-native-calls" aria-label="Link to Libraries and native calls">#</a></h2>
 <table>
 	<thead>
 			<tr>
 					<th>Code</th>
-					<th>Meaning</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>RESOURCE01</code></td>
-					<td>Check the resource type, payload and construction arguments.</td>
-			</tr>
-			<tr>
-					<td><code>UNKNOWN01</code></td>
-					<td>Only a text, a truth value, a number, <code>null</code> or a handle of a library that is <code>Shareable</code> can become an <code>Unknown</code>. Test a value that can be <code>null</code> first.</td>
-			</tr>
-			<tr>
-					<td><code>LOCK01</code></td>
-					<td>Acquire and release this guard through its scoped using binding.</td>
-			</tr>
-			<tr>
-					<td><code>LOCK02</code></td>
-					<td>The same mutex is already held in this scope.</td>
-			</tr>
-			<tr>
-					<td><code>DROP01</code></td>
-					<td>Check the drop method declaration and receiver.</td>
-			</tr>
-			<tr>
-					<td><code>DROP02</code></td>
-					<td>A drop method is invoked by cleanup and cannot be called directly.</td>
-			</tr>
-			<tr>
-					<td><code>DROP03</code></td>
-					<td>A drop method must keep its receiver intact and prevent errors from escaping.</td>
-			</tr>
-			<tr>
-					<td><code>FINISH01</code></td>
-					<td>Check the finish method declaration and consuming receiver.</td>
-			</tr>
-			<tr>
-					<td><code>FINISH02</code></td>
-					<td>A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</td>
-			</tr>
-			<tr>
-					<td><code>FINISH03</code></td>
-					<td>This use violates the consuming finish contract.</td>
-			</tr>
-	</tbody>
-</table>
-<h2 id="suspension-and-threads">Suspension and threads</h2>
-<p>See <a href="/handbook/concurrency/async/">async functions</a>, <a href="/handbook/concurrency/sequences/">sequences</a> and <a href="/handbook/concurrency/threads/">threads</a>.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Code</th>
-					<th>Meaning</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>CLOSE01</code></td>
-					<td>Cleanup reached while closing a sequence cannot suspend again.</td>
-			</tr>
-			<tr>
-					<td><code>SUSPEND01</code></td>
-					<td>The result or an input does not fit a function that waits or yields.</td>
-			</tr>
-			<tr>
-					<td><code>SUSPEND02</code></td>
-					<td>This suspension operation is invalid in the enclosing function.</td>
-			</tr>
-			<tr>
-					<td><code>SUSPEND03</code></td>
-					<td>Something that is borrowed or locked here cannot stay so while the function waits.</td>
-			</tr>
-			<tr>
-					<td><code>SEND01</code></td>
-					<td>The value or its cleanup cannot cross this transfer boundary.</td>
-			</tr>
-	</tbody>
-</table>
-<h2 id="external-functions">External functions</h2>
-<p>See <a href="/handbook/libraries/external/">external functions and unsafe</a>.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Code</th>
-					<th>Meaning</th>
+					<th>What to check</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>EXTERNAL01</code></td>
-					<td>Nothing is stated about this function without a body.</td>
+					<td>Supply a <a href="/handbook/modules/external/">description</a> for the bodyless function.</td>
 			</tr>
 			<tr>
 					<td><code>EXTERNAL02</code></td>
-					<td>What is stated about this function does not fit its type, or something that has to be stated is missing.</td>
+					<td>Match the declared type and fill in all required parts of the description.</td>
 			</tr>
 			<tr>
 					<td><code>EXTERNAL03</code></td>
-					<td>This input needs a value from its list that is known without running a function.</td>
+					<td>Supply a permitted value from the list without calling a function.</td>
 			</tr>
 			<tr>
 					<td><code>UNSAFE01</code></td>
-					<td>Acknowledge this unsafe operation at the call site.</td>
+					<td>Mark the <a href="/handbook/modules/unsafe/">unsafe call</a> at its use.</td>
 			</tr>
 			<tr>
 					<td><code>UNSAFE02</code></td>
-					<td>The unsafe acknowledgement must cover an eligible operation directly.</td>
+					<td>Wrap the eligible operation itself.</td>
 			</tr>
 			<tr>
 					<td><code>UNSAFE03</code></td>
-					<td>A known argument violates the unsafe operation&rsquo;s precondition.</td>
+					<td>Correct the argument that violates the operation&rsquo;s requirements.</td>
+			</tr>
+			<tr>
+					<td><code>UNKNOWN01</code></td>
+					<td>Pass a scalar, null or a shareable library handle to <a href="/handbook/modules/unknown/">Unknown</a>.</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="other-codes">Other codes</h2>
-<ul>
-<li><code>SET</code> and a number: something in <a href="/handbook/start/install/#settings"><code>tsonic.json</code></a> or in a file with <a href="/handbook/libraries/external/#the-rules">rules</a> is wrong.</li>
-<li><code>FILE</code> and a number: the files of the package do not fit its settings, or the output cannot be written. <code>FILE02</code> is about a <a href="/handbook/reference/targets/#a-file-for-one-target">file for one target</a>.</li>
-<li><code>JS_</code> and a name: the JavaScript target cannot do this. See <a href="/handbook/reference/targets/#what-a-target-may-refuse">Targets</a>.</li>
-</ul>
-<h2 id="limits">Limits</h2>
-<p>The work, the nesting and the number of types of a check are limited. If a limit is reached, there is no code. The message says which limit it was, and shows the place and the calls that led there. The compiler then knows nothing about the rest of the program.</p>
+<h2 id="cleanup-and-concurrency">Cleanup and concurrency <a class="anchor" href="#cleanup-and-concurrency" aria-label="Link to Cleanup and concurrency">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Code</th>
+					<th>What to check</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>RESOURCE01</code></td>
+					<td>Match the resource&rsquo;s type, the value it holds and its constructor arguments.</td>
+			</tr>
+			<tr>
+					<td><code>LOCK01</code></td>
+					<td>Bind the guard with <a href="/handbook/concurrency/locks/">using</a> so the scope releases it.</td>
+			</tr>
+			<tr>
+					<td><code>LOCK02</code></td>
+					<td>Use the guard you hold or wait until its scope ends.</td>
+			</tr>
+			<tr>
+					<td><code>DROP01</code></td>
+					<td>Check the signature and writable receiver of the <a href="/handbook/errors/cleanup/">cleanup method</a>.</td>
+			</tr>
+			<tr>
+					<td><code>DROP02</code></td>
+					<td>Let the compiler call the cleanup method when ownership ends.</td>
+			</tr>
+			<tr>
+					<td><code>DROP03</code></td>
+					<td>Keep the receiver intact and handle every error within the cleanup method.</td>
+			</tr>
+			<tr>
+					<td><code>FINISH01</code></td>
+					<td>Check the signature and consuming receiver of the <a href="/handbook/errors/finish/">finish method</a>.</td>
+			</tr>
+			<tr>
+					<td><code>FINISH02</code></td>
+					<td>Finish or transfer the value on each exit, including failure and cancellation.</td>
+			</tr>
+			<tr>
+					<td><code>FINISH03</code></td>
+					<td>Consume the receiver as required by the finish method.</td>
+			</tr>
+			<tr>
+					<td><code>CLOSE01</code></td>
+					<td>Complete cleanup without suspending while closing the sequence.</td>
+			</tr>
+			<tr>
+					<td><code>SUSPEND01</code></td>
+					<td>Check the inputs and result of the async function or sequence.</td>
+			</tr>
+			<tr>
+					<td><code>SUSPEND02</code></td>
+					<td>Use <code>await</code> and <code>yield</code> only in functions that support them.</td>
+			</tr>
+			<tr>
+					<td><code>SUSPEND03</code></td>
+					<td>End the borrow or release the lock before waiting.</td>
+			</tr>
+			<tr>
+					<td><code>SEND01</code></td>
+					<td>Transfer only a value whose contents and cleanup can cross threads.</td>
+			</tr>
+	</tbody>
+</table>
+</article>
 
-<p class="step">
-Previous: <a href="/handbook/reference/library/">Names of the language</a><br>
-Next: <a href="/handbook/reference/targets/">Targets</a><br>
-<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/reference/errors.md">Source of this page</a>
-</p>
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/reference/members/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Members of strings and collections</a>
+<a rel="next" href="/handbook/reference/limits/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Limits on programs and compilation</a>
+</nav>
+
+
 </main>
-
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#read-the-first-error">Read the first error</a></li>
+    <li><a href="#project-inputs">Project inputs</a></li>
+    <li><a href="#source-text-and-regular-expressions">Source text and regular expressions</a></li>
+    <li><a href="#names-and-modules">Names and modules</a></li>
+    <li><a href="#types-and-generic-arguments">Types and generic arguments</a></li>
+    <li><a href="#functions-and-calls">Functions and calls</a></li>
+    <li><a href="#numbers-text-and-collections">Numbers, text and collections</a></li>
+    <li><a href="#conditions-and-loops">Conditions and loops</a></li>
+    <li><a href="#compile-time-work">Compile-time work</a></li>
+    <li><a href="#fields-variables-and-ownership">Fields, variables and ownership</a></li>
+    <li><a href="#libraries-and-native-calls">Libraries and native calls</a></li>
+    <li><a href="#cleanup-and-concurrency">Cleanup and concurrency</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/LANGUAGE.md">Language <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/11-interface.md">Interface <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/21-command.md">Command <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/reference/errors.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
 </body>
 </html>
