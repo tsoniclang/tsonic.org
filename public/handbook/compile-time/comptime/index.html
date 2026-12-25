@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running code in the compiler - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><b aria-current="page">Running code in the compiler</b></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/resources/failure/">Errors</a></li>
+<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/resources/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/suspension/async/">Async functions</a></li>
+<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="running-code-in-the-compiler">Running code in the compiler</h1>
+<p><code>comptime(expression)</code> evaluates an expression while the program is compiled. The output contains only the result.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">square</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span><span class="m">12</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// the output contains 144</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The function is an ordinary one. It can have loops, variables and calls, and it can also be used when the program runs.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> table <span class="o">=</span> <span class="k">new</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> value<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> <span class="m">8</span><span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        table<span class="p">[</span>i<span class="p">]</span> <span class="o">=</span> value<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        value <span class="o">*</span><span class="o">=</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>table<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">const</span> table<span class="o">:</span> <span class="kt">uint32</span><span class="p">[</span><span class="m">8</span><span class="p">]</span> <span class="o">=</span> <span class="nf">powers</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>i<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> table<span class="p">[</span>i<span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The value of a module constant is always worked out by the compiler, so <code>comptime</code> is not needed there.</p>
+<h2 id="where-it-helps">Where it helps</h2>
+<ul>
+<li>Tables that would otherwise be written by hand or by a script.</li>
+<li>Sizes of <a href="/handbook/collections/arrays/">fixed arrays</a> and other <a href="/handbook/compile-time/static/">values in types</a>.</li>
+<li>Work with the <a href="/handbook/compile-time/ast/">structure of a type</a>, such as the names of its fields, and <a href="/handbook/compile-time/code/">functions made from it</a>.</li>
+<li>Checks. If a thrown error escapes, compilation stops. The message tells you which check failed.</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">const</span> inputs<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="nf">channels</span><span class="p">(</span><span class="m">12</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> inputs<span class="p">;</span> <span class="p">}</span></span></span></code></pre></div>
+<pre class="said">const inputs: uint32 = channels(12);
+      ^ CONST04 found Throw A required compile-time evaluation failed. at most 8 channels</pre>
+<p>The first line names the constant or the <code>comptime</code> expression. When a particular application of a generic function fails, it names the call that selected it. The related places lead to the failing operation. Messages longer than 120 characters are shortened with <code>…</code>.</p>
+<h2 id="the-same-rules">The same rules</h2>
+<p>The compiler follows the same rules as the running program. An <code>int32</code> wraps, a <code>float32</code> is rounded to 32 bits, and objects are cleaned up in the same order. There is no separate language for compile time.</p>
+<h2 id="what-it-cannot-do">What it cannot do</h2>
+<p>Code that runs in the compiler has no outside world.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">read</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// n is known only when the program runs</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return comptime(read(n));    // n is known only when the program runs
+       ^ CONST03 This cannot be worked out while the program is compiled, or the result cannot be a constant. It uses a value that is known only when the program runs.</pre>
+<ul>
+<li>It cannot use parameters of the function around it, or variables that can change. It can use a <code>const</code> whose value the compiler knows.</li>
+<li>It cannot call external functions: no files, no clock, no network.</li>
+<li>It cannot use <code>await</code> or <code>yield</code>.</li>
+<li>The result must be plain data: numbers, booleans, strings, <code>null</code>, arrays, lists, and classes made of these. A closure, a borrow, a <code>@reference</code> object or a value with <code>@drop</code> cannot be a result.</li>
+</ul>
+<p>The work is limited. A loop without an end is reported as an error instead of stopping the compiler.</p>
+<h2 id="constants-of-a-function">Constants of a function</h2>
+<p>A request can read a <code>const</code> of the function around it. If the type of the constant is a union, the compiler knows which member the value is.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">square</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>side <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span>side<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A request always runs, also in a place that the program never reaches. A test around it only says which member is allowed. Put the test into the request if the value can be another one.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>side <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span>side<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return comptime(square(side));
+                       ^ CONST03 This cannot be worked out while the program is compiled, or the result cannot be a constant. The tested value is null here.</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">square</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span>side <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">?</span> <span class="m">0</span> <span class="o">:</span> <span class="nf">square</span><span class="p">(</span>side<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A constant that is used as a static argument has one more limit. The compiler works out its value by itself, without the tests around it, because it needs the value before it checks the body. Here it does not know that <code>side</code> is a number, so <code>area</code> has no value for <code>width&lt;area&gt;</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>side <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> area<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span>side<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> width<span class="o">&lt;</span>area<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return width&lt;area&gt;();
+             ^ KIND03 Supply a compile-time value of the required type.</pre>
+<p>With the test in the request it has one:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> width<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">square</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> side<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="m">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> area<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="kt">comptime</span><span class="p">(</span>side <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">?</span> <span class="m">0</span> <span class="o">:</span> <span class="nf">square</span><span class="p">(</span>side<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> width<span class="o">&lt;</span>area<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>An arrow function does not capture what only a request in it reads. The compiler has already run the request.</p>
+<h2 id="knowing-and-running">Knowing and running</h2>
+<p>The compiler also follows simple constants by itself, without <code>comptime</code>: literals, constants made from them, and arithmetic on these. That is why a wrong constant index is found at once.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="m">4</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> last<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">2</span> <span class="o">+</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> row<span class="p">[</span>last<span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return row[last];
+           ^ INDEX01 expected 4 found 4 The index is outside the collection bounds.</pre>
+<p>It does not call functions for this purpose unless you ask with <code>comptime</code>.</p>
+
+<p class="step">
+Previous: <a href="/handbook/types/operators/">Operators</a><br>
+Next: <a href="/handbook/compile-time/static/">Values as type parameters</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/compile-time/comptime.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interfaces - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><b aria-current="page">Interfaces</b></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/resources/failure/">Errors</a></li>
+<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/resources/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/suspension/async/">Async functions</a></li>
+<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="interfaces">Interfaces</h1>
+<p>An interface lists methods. A class that has them says so with <code>implements</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Shape</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Square</span> <span class="k">implements</span> <span class="nc">Shape</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> side<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>side<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>side <span class="o">=</span> side<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>side <span class="o">*</span> <span class="k">this</span><span class="p">.</span>side<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Bar</span> <span class="k">implements</span> <span class="nc">Shape</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> length<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>length<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>length <span class="o">=</span> length<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>length<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">total</span><span class="p">(</span>a<span class="o">:</span> <span class="nc">Shape</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">Shape</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> a<span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> b<span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">total</span><span class="p">(</span><span class="k">new</span> <span class="nc">Square</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">,</span> <span class="k">new</span> <span class="nc">Bar</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Having the right methods is not enough.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">measure</span><span class="p">(</span><span class="k">new</span> <span class="nc">Square</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>    <span class="c">// Square does not say that it is a Shape</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return measure(new Square());    // Square does not say that it is a Shape
+               ^ CALL03 expected Shape found Square The argument does not match its parameter.</pre>
+<h2 id="two-ways-to-use-one">Two ways to use one</h2>
+<p><strong>As a type.</strong> A value of type <code>Shape</code> can be an object of any class that implements it. Which <code>area</code> is called is decided when the program runs. A list, a field or a result can hold different classes.</p>
+<p><strong>As a bound.</strong> With <code>&lt;T extends Shape&gt;</code> the compiler knows the class at every call, and calls its method directly.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> measure<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">Shape</span><span class="o">&gt;</span><span class="p">(</span>shape<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> shape<span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">measure</span><span class="p">(</span><span class="k">new</span> <span class="nc">Square</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Use the type when classes are mixed, and the bound otherwise. The bound also lets a function return the same class that it was given.</p>
+<p>An interface type is never chosen for you. <code>const s = new Square(3)</code> is a <code>Square</code>. Write <code>const s: Shape = new Square(3)</code> to forget the class.</p>
+<h2 id="a-function-that-makes-one">A function that makes one</h2>
+<p>A value of an interface type can hold a borrow, because some class that implements the interface could. So the result of a function depends on the inputs that are lent to it. With one such input the compiler fills this in, and the input counts as in use for as long as the result is. With several it asks for <a href="/handbook/ownership/origins/"><code>origins&lt;Shape, …&gt;</code></a>, and a string, a number or a boolean does not count beside another one.</p>
+<p>If the result has nothing to do with the inputs, take them as <code>owned</code>. Strings are copied for it, and nobody has to write more at the call.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">make</span><span class="p">(</span>kind<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">,</span> size<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Shape</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>kind <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;square&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Square</span><span class="p">(</span>size<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">new</span> <span class="nc">Bar</span><span class="p">(</span>size<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> shapes<span class="o">:</span> <span class="nc">Shape</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nf">make</span><span class="p">(</span><span class="s">&quot;square&quot;</span><span class="p">,</span> <span class="m">4</span><span class="p">)</span><span class="p">,</span> <span class="nf">make</span><span class="p">(</span><span class="s">&quot;bar&quot;</span><span class="p">,</span> <span class="m">5</span><span class="p">)</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">[</span>shapes<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> shapes<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="p">.</span><span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="methods-that-change-the-object">Methods that change the object</h2>
+<p>An interface says what a method does with <code>this</code>, as a class does.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Counter</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">value</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">add</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="k">this</span><span class="o">&gt;</span><span class="p">,</span> n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Plain</span> <span class="k">implements</span> <span class="nc">Counter</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    count<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>count <span class="o">=</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">value</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>count<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">add</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Plain</span><span class="o">&gt;</span><span class="p">,</span> n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>count <span class="o">+</span><span class="o">=</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> twice<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">Counter</span><span class="o">&gt;</span><span class="p">(</span>counter<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    counter<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    counter<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> counter <span class="o">=</span> <span class="k">new</span> <span class="nc">Plain</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">twice</span><span class="p">(</span>counter<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> counter<span class="p">.</span><span class="nf">value</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>mut&lt;Counter&gt;</code> is a different thing. A function with such a parameter could put another class into the variable, so the variable has to be declared with the interface as its type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> counter <span class="o">=</span> <span class="k">new</span> <span class="nc">Plain</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">step</span><span class="p">(</span>counter<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">step(counter);
+     ^ ACCESS02 A mutable argument must match the storage type exactly.</pre>
+<h2 id="generic-interfaces">Generic interfaces</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">more</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">next</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="k">this</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">T</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Down</span> <span class="k">implements</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    left<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>left<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>left <span class="o">=</span> left<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">more</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>left <span class="o">&gt;</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">next</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Down</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>left <span class="o">-</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="k">this</span><span class="p">.</span>left<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> sum<span class="o">&lt;</span><span class="nc">S</span> <span class="k">extends</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>source<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">S</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span>source<span class="p">.</span><span class="nf">more</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> total <span class="o">+</span><span class="o">=</span> source<span class="p">.</span><span class="nf">next</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> total<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> source <span class="o">=</span> <span class="k">new</span> <span class="nc">Down</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span>source<span class="p">)</span><span class="p">;</span>       <span class="c">// 4 + 3 + 2 + 1 + 0</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A class can implement several interfaces: <code>implements Shape, Source&lt;int32&gt;</code>. A bound can ask for several with <code>&amp;</code>: <code>&lt;T extends Shape &amp; Source&lt;int32&gt;&gt;</code>.</p>
+<h2 id="indexed">Indexed</h2>
+<p><code>Indexed&lt;T&gt;</code> is an interface of the language, for everything that has elements with a number.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Indexed</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">at</span><span class="p">(</span>position<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="k">this</span><span class="o">&gt;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Arrays, lists and slices implement it. A class that implements it can stand in a <code>for...of</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pages</span> <span class="k">implements</span> <span class="nc">Indexed</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">readonly</span> pages<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>pages<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>pages <span class="o">=</span> <span class="nf">move</span><span class="p">(</span>pages<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>pages<span class="p">.</span>count<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">at</span><span class="p">(</span>position<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> <span class="k">this</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>pages<span class="p">[</span>position<span class="p">]</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sum</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Indexed</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> total <span class="o">+</span><span class="o">=</span> item<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> total<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> list<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">,</span> <span class="m">3</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">sum</span><span class="p">(</span><span class="k">new</span> <span class="nc">Pages</span><span class="p">(</span><span class="p">[</span><span class="m">10</span><span class="p">,</span> <span class="m">20</span><span class="p">,</span> <span class="m">30</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="nf">sum</span><span class="p">(</span>list<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The loop asks for <code>count()</code> once, before the first round, and for <code>at(position)</code> in each round. If <code>at</code> throws, the loop ends with that error. The value is borrowed until the loop is left.</p>
+<p>A list has <code>items.count</code> as before. <code>count()</code> and <code>at</code> exist only where the type is <code>Indexed&lt;T&gt;</code> or a type parameter with this bound. A slice can become an <code>Indexed&lt;T&gt;</code>, but it cannot be a type argument, because it has no size of its own.</p>
+<h2 id="interfaces-that-only-work-as-bounds">Interfaces that only work as bounds</h2>
+<p>A value of an interface type hides its class. Some methods need to know it: a method with its own type parameters, and a method that takes or returns <code>this</code> as a value.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Comparable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">same</span><span class="p">(</span>other<span class="o">:</span> <span class="k">this</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Id</span> <span class="k">implements</span> <span class="nc">Comparable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> n<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>n <span class="o">=</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">same</span><span class="p">(</span>other<span class="o">:</span> <span class="nc">Id</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span>n <span class="o">=</span><span class="o">=</span><span class="o">=</span> other<span class="p">.</span>n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> equal<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">Comparable</span><span class="o">&gt;</span><span class="p">(</span>a<span class="o">:</span> <span class="nc">T</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span> <span class="k">return</span> a<span class="p">.</span><span class="nf">same</span><span class="p">(</span>b<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">equal</span><span class="p">(</span><span class="k">new</span> <span class="nc">Id</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">,</span> <span class="k">new</span> <span class="nc">Id</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>Comparable</code> is a bound. As the type of a value it is refused, because two <code>Comparable</code> values could be of different classes.</p>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li>An interface has only methods. It has no fields and no code.</li>
+<li>An interface cannot extend another one. Ask for both with <code>&amp;</code>.</li>
+<li>The class of an interface value cannot be found out again. Use a <a href="/handbook/types/unions/">union</a> if you need that.</li>
+<li>Built-in capabilities such as <code>Copyable</code> look like interfaces. The compiler checks them itself. See <a href="/handbook/ownership/copying/">Copying and identity</a>.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/types/patterns/">Type patterns</a><br>
+Next: <a href="/handbook/types/generics/">Generics</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/types/interfaces.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

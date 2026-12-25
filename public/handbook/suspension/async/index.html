@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Async functions - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/resources/failure/">Errors</a></li>
+<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/resources/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><b aria-current="page">Async functions</b></li>
+<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><a href="/handbook/libraries/packages/">Libraries and packages</a></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="async-functions">Async functions</h1>
+<p>An <code>async</code> function returns a <code>Task</code>. <code>await</code> waits for its result.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">half</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">/</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> result <span class="o">=</span> <span class="k">await</span> <span class="nf">half</span><span class="p">(</span><span class="m">42</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> result <span class="o">+</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p><code>Task&lt;T&gt;</code> is not a JavaScript promise.</p>
+<ul>
+<li>A call runs the function up to the first <code>await</code>. The rest runs when the task there has ended. Whether other tasks run before it depends on the target, so do not rely on their order.</li>
+<li>A task has one owner, and its result is taken once. <code>await</code> uses the task up.</li>
+<li>An error in the function appears at the <code>await</code>.</li>
+<li>A task that is dropped is stopped. Its variables are cleaned up and its <code>finally</code> blocks run.</li>
+</ul>
+<p>To wait for a task that has a name, move it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="k">get</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> <span class="k">get</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> second <span class="o">=</span> <span class="k">get</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">;</span>    <span class="c">// both have started</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">move</span><span class="p">(</span>first<span class="p">)</span> <span class="o">+</span> <span class="k">await</span> <span class="nf">move</span><span class="p">(</span>second<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<h2 id="a-program-that-waits">A program that waits</h2>
+<p>The <code>main</code> of a program can return a <code>Task&lt;void&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">twice</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> result <span class="o">=</span> <span class="k">await</span> <span class="nf">twice</span><span class="p">(</span><span class="m">21</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>result <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">42</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Wrong result&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<ul>
+<li>The program calls <code>main</code> once and waits until its task has ended. Then no task of the program is left.</li>
+<li>Whether a library keeps the program alive after that, for example with an open server, depends on the platform. On Node it does, and on other platforms the program ends. Wait in <code>main</code> for what has to go on.</li>
+<li>An error that <code>main</code> throws ends the program, before an <code>await</code> and after it. The program writes <code>Error: </code> with the text to the error output, and its exit code is 1.</li>
+<li>No other result is possible, for example <code>Task&lt;int32&gt;</code>.</li>
+</ul>
+<p><code>numbers.add(await move(first))</code> is refused with <code>SUSPEND03</code>, because the call has the list for changing before the wait begins. Put the result into a <code>const</code> first: <code>const result = await move(first); numbers.add(result);</code>.</p>
+<h2 id="borrows-end-before-await">Borrows end before <code>await</code></h2>
+<p>While a function waits, other code runs. The caller of the function has gone on, and the value it lent may no longer exist. So nothing borrowed can be used after an <code>await</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pixel</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    red<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>red<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>red <span class="o">=</span> red<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>pixel<span class="o">:</span> <span class="nc">Pixel</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> n <span class="o">=</span> <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">+</span> pixel<span class="p">.</span>red<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return n &#43; pixel.red;
+           ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits. Write owned&lt;T&gt; for this input. Then the function has the value itself while it waits.</pre>
+<p>There are two ways out. Read what you need before the <code>await</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span>pixel<span class="o">:</span> <span class="nc">Pixel</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> red <span class="o">=</span> pixel<span class="p">.</span>red<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> n <span class="o">=</span> <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">+</span> red<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Or let the function own the value, with <code>owned&lt;Pixel&gt;</code>. A parameter whose type is <a href="/handbook/ownership/copying/#implicit-copies">copied implicitly</a>, such as a number or a text, needs nothing: the function has its own copy.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">greet</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`Hello, ${name}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">greet</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>A loop can wait if the function owns the source: a local value, an input that is <code>owned&lt;T&gt;</code>, or the result of a call. The items stay borrowed from round to round, also after an <code>await</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> name<span class="p">.</span>byteCount<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s">&quot;a&quot;</span><span class="p">,</span> <span class="s">&quot;bc&quot;</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> name <span class="k">of</span> names<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> sent <span class="o">=</span> <span class="k">await</span> <span class="nf">send</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        sum <span class="o">+</span><span class="o">=</span> sent<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>If the caller has lent the source, the loop cannot wait. Take the source as <code>owned&lt;T&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>name<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> name<span class="p">.</span>byteCount<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">all</span><span class="p">(</span>names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> name <span class="k">of</span> names<span class="p">)</span> <span class="k">await</span> <span class="nf">send</span><span class="p">(</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">for (const name of names) await send(name);
+                          ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits. Only a loop over a value that this function owns can wait. Take the source as owned&lt;T&gt;.</pre>
+<p>If the values are objects that the other function has to own, <a href="/handbook/collections/lists/#taking-the-values-out">take them out</a> with <code>pop</code>.</p>
+<p>The same is true of a lock. A <code>Mutex</code> that is locked during an <code>await</code> would stop everyone else for an unknown time.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">update</span><span class="p">(</span>total<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">using</span> guard <span class="o">=</span> total<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">await wait();
+^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.</pre>
+<h2 id="cleanup">Cleanup</h2>
+<p>Objects that the function owns stay alive while it waits. They are cleaned up when it ends, or when the task is dropped. A <code>@drop</code> method cannot use <code>await</code>. A value that <a href="/handbook/resources/finish/">must be finished</a> cannot be alive during an <code>await</code>, because the task could be dropped there.</p>
+<h2 id="methods-and-arrow-functions">Methods and arrow functions</h2>
+<p>A method, a static function and an arrow function can be <code>async</code> too.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Counter</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    n<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span> <span class="k">this</span><span class="p">.</span>n <span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">async</span> <span class="nf">next</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Counter</span><span class="o">&gt;</span><span class="p">,</span> step<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>n <span class="o">+</span><span class="o">=</span> step<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> now <span class="o">=</span> <span class="k">this</span><span class="p">.</span>n<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> now<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> counter <span class="o">=</span> <span class="k">new</span> <span class="nc">Counter</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> <span class="k">await</span> counter<span class="p">.</span><span class="nf">next</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> double <span class="o">=</span> <span class="k">async</span> <span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> result <span class="o">=</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> result<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> task <span class="o">=</span> <span class="nf">double</span><span class="p">(</span>first<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">move</span><span class="p">(</span>task<span class="p">)</span> <span class="o">+</span> first<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>The object of a method is borrowed like any parameter, so <code>this</code> ends at the first <code>await</code>. A method with <code>this: owned&lt;Counter&gt;</code> keeps it.</p>
+<p>What an arrow function has captured belongs to the function and not to the task. It can be used only before the first <code>await</code>, also if the function owns it. Two tasks of one function can then run at the same time.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> n<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">4</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> f <span class="o">=</span> <span class="nf">move</span><span class="p">(</span><span class="k">async</span> <span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">wait</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> n<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="nf">f</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<pre class="said">return n;
+       ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits.</pre>
+<p>With <code>const own = n;</code> before the <code>await</code> and <code>return own;</code> it is correct.</p>
+<h2 id="values-that-arrive-one-after-another">Values that arrive one after another</h2>
+<p>A function with <code>async</code> and <code>*</code> can wait between the values that it produces. Its result is an <code>AsyncSequence</code>, and <code>for await</code> reads it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">load</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> n<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span><span class="o">*</span> <span class="nf">rows</span><span class="p">(</span>count<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="nc">AsyncSequence</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span> i <span class="o">&lt;</span><span class="o">=</span> count<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="k">yield</span> <span class="k">await</span> <span class="nf">load</span><span class="p">(</span>i<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">example</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> sum<span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="k">await</span> <span class="p">(</span><span class="k">const</span> row <span class="k">of</span> <span class="nf">rows</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">)</span> sum <span class="o">+</span><span class="o">=</span> row<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<ul>
+<li>The function runs only while somebody waits for the next value. No value is prepared early.</li>
+<li>Each round of the loop waits. So nothing borrowed can be used after it, as after an <code>await</code>.</li>
+<li>After a <code>break</code>, a <code>return</code> or a <code>throw</code> in the loop, the sequence is closed and its cleanup runs.</li>
+<li><code>yield*</code> in such a function takes a <code>Sequence</code> or an <code>AsyncSequence</code>.</li>
+<li><code>for await</code> does not take a plain <a href="/handbook/suspension/sequences/">sequence</a> or a list. <code>for</code> reads a sequence, and its body can use <code>await</code>. <code>for</code> over a list that the function owns <a href="#borrows-end-before-await">can wait too</a>.</li>
+</ul>
+<h2 id="restrictions">Restrictions</h2>
+<ul>
+<li><code>await</code> and <code>for await</code> work only in an <code>async</code> function.</li>
+<li>The task that <code>await</code> takes has to be <a href="/handbook/resources/threads/"><code>Sendable</code></a>, and so its result.</li>
+<li>Constructors and the methods with <code>@drop</code> and <code>@finish</code> cannot be <code>async</code>.</li>
+<li>A value that must be finished cannot be yielded by an <code>async</code> function, because nobody may take it.</li>
+<li>There is no built-in way to wait for several tasks at once, and no timer. These come from the <a href="/handbook/libraries/external/">platform</a>.</li>
+</ul>
+
+<p class="step">
+Previous: <a href="/handbook/resources/threads/">Threads</a><br>
+Next: <a href="/handbook/suspension/sequences/">Sequences</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/suspension/async.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>

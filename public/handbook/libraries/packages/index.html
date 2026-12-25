@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libraries and packages - Tsonic</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/search.js"></script>
+</head>
+<body class="book">
+<header>
+<a href="/">Tsonic</a>
+<a href="/handbook/">Handbook</a>
+<a href="https://github.com/tsoniclang/tsonic">Source</a>
+<form role="search" hidden><input type="search" aria-label="Search the handbook" placeholder="Search"><ul hidden></ul></form>
+</header>
+
+<nav class="side" aria-label="Chapters">
+<p>Start</p>
+<ul>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/install/">Installing and running</a></li>
+<li><a href="/handbook/start/restrictions/">Everything Tsonic leaves out</a></li>
+</ul>
+<p>Basics</p>
+<ul>
+<li><a href="/handbook/basics/modules/">Modules and programs</a></li>
+<li><a href="/handbook/basics/variables/">Variables</a></li>
+<li><a href="/handbook/basics/numbers/">Numbers</a></li>
+<li><a href="/handbook/basics/text/">Strings and booleans</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/absence/">null and undefined</a></li>
+<li><a href="/handbook/basics/functions/">Functions</a></li>
+<li><a href="/handbook/basics/control/">Control flow</a></li>
+<li><a href="/handbook/basics/classes/">Classes</a></li>
+</ul>
+<p>Types</p>
+<ul>
+<li><a href="/handbook/types/records/">Objects without a class</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/generics/">Generics</a></li>
+<li><a href="/handbook/types/hkt/">Higher-kinded types</a></li>
+<li><a href="/handbook/types/overloads/">Overloads</a></li>
+<li><a href="/handbook/types/operators/">Operators</a></li>
+</ul>
+<p>Compile time</p>
+<ul>
+<li><a href="/handbook/compile-time/comptime/">Running code in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Values as type parameters</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types and expressions in the compiler</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from a text</a></li>
+</ul>
+<p>Collections</p>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays and checked indexes</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/slices/">Parts of arrays and lists</a></li>
+<li><a href="/handbook/collections/maps/">Maps and sets</a></li>
+</ul>
+<p>Ownership</p>
+<ul>
+<li><a href="/handbook/ownership/ownership/">Owning, reading and changing</a></li>
+<li><a href="/handbook/ownership/copying/">Copying and identity</a></li>
+<li><a href="/handbook/ownership/places/">Returning a place</a></li>
+<li><a href="/handbook/ownership/origins/">Origins</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving part of a value</a></li>
+<li><a href="/handbook/ownership/closures/">Closures</a></li>
+</ul>
+<p>Resources</p>
+<ul>
+<li><a href="/handbook/resources/cleanup/">Cleanup</a></li>
+<li><a href="/handbook/resources/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/resources/failure/">Errors</a></li>
+<li><a href="/handbook/resources/shared/">Shared and Weak</a></li>
+<li><a href="/handbook/resources/locks/">Atomic and Mutex</a></li>
+<li><a href="/handbook/resources/threads/">Threads</a></li>
+</ul>
+<p>Suspension</p>
+<ul>
+<li><a href="/handbook/suspension/async/">Async functions</a></li>
+<li><a href="/handbook/suspension/sequences/">Sequences</a></li>
+</ul>
+<p>Outside code</p>
+<ul>
+<li><b aria-current="page">Libraries and packages</b></li>
+<li><a href="/handbook/libraries/external/">External functions and unsafe</a></li>
+<li><a href="/handbook/libraries/embedding/">Calling Tsonic from JavaScript</a></li>
+</ul>
+<p>Reference</p>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/library/">Names of the language</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/targets/">Targets</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="libraries-and-packages">Libraries and packages</h1>
+<p>A program gets everything outside the language from libraries: files, the screen, the network. There are libraries in Tsonic, the modules of the platform, and packages from npm, which a program reaches through a native file.</p>
+<h2 id="modules-of-node">Modules of Node</h2>
+<p>The names <code>node:fs</code>, <code>node:path</code> and the others belong to a library in Tsonic, <code>@tsonic/node-js</code>. It has the same names and types on every platform, and its functions give the results of Node.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>js
+</span></span></code></pre></div>
+<p>Without it, an import of <code>node:fs</code> is <code>LINK07</code>. The message says that no installed library has the name.</p>
+<p><code>console</code>, <code>Math</code> and <code>Date</code> are in the library <code>@tsonic/globals-js</code>. Its module is called <code>js:globals</code>. The functions give the results of JavaScript on every platform: <code>Math.round(2.5)</code> is 3.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Hello&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>With <code>&quot;ambient&quot;: [&quot;js:globals&quot;]</code> in <code>tsonic.json</code>, these names <a href="/handbook/basics/modules/#names-from-a-library-in-every-file">need no import</a>.</p>
+<h2 id="the-platform-itself">The platform itself</h2>
+<p>Without the prefix, <code>&quot;fs&quot;</code>, <code>&quot;path&quot;</code> and the others are the modules of Node itself. A program that imports them can only be built for JavaScript. The compiler reads their types, which come from a package of their own:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@types</span><span class="o">/</span><span class="nb">node</span>
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> statSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;fs&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">EOL</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;os&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">report</span><span class="p">(</span>path<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${path}: ${statSync(path).size()}${EOL()}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<table>
+	<thead>
+			<tr>
+					<th>In the types of Node</th>
+					<th>In Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>number</code>, <code>string</code>, <code>boolean</code></td>
+					<td><code>float64</code>, <code>string</code>, <code>boolean</code></td>
+			</tr>
+			<tr>
+					<td><code>T | undefined</code>, <code>T | null</code></td>
+					<td><code>T | null</code></td>
+			</tr>
+			<tr>
+					<td><code>T[]</code></td>
+					<td>a <a href="/handbook/collections/slices/">slice</a> as an input, a list as a result</td>
+			</tr>
+			<tr>
+					<td><code>...paths: string[]</code></td>
+					<td>an <a href="/handbook/basics/functions/">input for the remaining arguments</a> with the type <code>Slice&lt;string&gt;</code>: <code>join(a, b)</code>, <code>join(...parts)</code>. With <code>any</code> it is <code>Slice&lt;Unknown&gt;</code>.</td>
+			</tr>
+			<tr>
+					<td><code>Uint8Array</code>, <code>Buffer</code></td>
+					<td><code>Slice&lt;uint8&gt;</code> as an input, <code>uint8[]</code> as a result</td>
+			</tr>
+			<tr>
+					<td><code>Promise&lt;T&gt;</code> as a result</td>
+					<td><a href="/handbook/suspension/async/"><code>Task&lt;T&gt;</code></a></td>
+			</tr>
+			<tr>
+					<td><code>any</code>, <code>unknown</code></td>
+					<td><a href="/handbook/libraries/external/#values-without-a-known-type"><code>Unknown</code></a>. <code>Unknown.from</code> makes one from a text, a truth value, a number or <code>null</code>.</td>
+			</tr>
+			<tr>
+					<td>an object with options</td>
+					<td>a class with these fields. Those that are not set are not passed.</td>
+			</tr>
+			<tr>
+					<td>an exception</td>
+					<td>an <a href="/handbook/resources/failure/">error</a> that can be caught</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>An exported value and a field of an object are read with a call, as <code>EOL()</code> and <code>size()</code> above. It gives the value at this moment, because the platform can change it.</li>
+<li>A type without a name is called after its place, such as <code>readFileSync_options</code> for the input <code>options</code> of <code>readFileSync</code>.</li>
+<li>What has no form in Tsonic is left out. Using it is <code>LINK10</code> with the reason. A native file can call it.</li>
+<li>A few modules of Node have only a name with the prefix, such as <code>node:sqlite</code>. If the library does not have such a module, a native file can import it.</li>
+</ul>
+<h2 id="a-wrapper-for-a-package">A wrapper for a package</h2>
+<p>The compiler does nothing for packages from npm. A <a href="/handbook/libraries/external/">native file</a> is a module in JavaScript that belongs to a module of the program. For a package from npm, it is a small wrapper: it calls the package and gives the program only the functions that it needs. This example does it for express.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install express
+</span></span></code></pre></div>
+<p><code>native.ts</code> declares two classes for the objects of express, and four functions. The program can hold these objects and pass them on, but it cannot look inside.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="nd">@reference</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">App</span> <span class="p">{</span> <span class="k">private</span> <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span><span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nd">@reference</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Reply</span> <span class="p">{</span> <span class="k">private</span> <span class="nf">constructor</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span><span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">app</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">App</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="k">get</span><span class="p">(</span>app<span class="o">:</span> <span class="nc">App</span><span class="p">,</span> path<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> answer<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> reply<span class="o">:</span> <span class="nc">Reply</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>reply<span class="o">:</span> <span class="nc">Reply</span><span class="p">,</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">listen</span><span class="p">(</span>app<span class="o">:</span> <span class="nc">App</span><span class="p">,</span> port<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span><span class="p">;</span></span></span></code></pre></div>
+<p><code>native.mjs</code> does the work. The program needs only the <code>id</code> of a request, so <code>get</code> passes that and not the request.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> express <span class="k">from</span> <span class="s">&quot;express&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> app <span class="o">=</span> <span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">express</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> <span class="k">get</span> <span class="o">=</span> <span class="p">(</span>app<span class="p">,</span> path<span class="p">,</span> answer<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    app<span class="p">.</span><span class="k">get</span><span class="p">(</span>path<span class="p">,</span> <span class="p">(</span>request<span class="p">,</span> response<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">answer</span><span class="p">(</span>request<span class="p">.</span>params<span class="p">.</span>id <span class="o">?</span><span class="o">?</span> <span class="s">&quot;&quot;</span><span class="p">,</span> response<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> send <span class="o">=</span> <span class="p">(</span>reply<span class="p">,</span> text<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> reply<span class="p">.</span><span class="nf">send</span><span class="p">(</span>text<span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> listen <span class="o">=</span> <span class="p">(</span>app<span class="p">,</span> port<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> app<span class="p">.</span><span class="nf">listen</span><span class="p">(</span>port<span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">;</span>
+</span></span></code></pre></div>
+<p><code>native.rules.json</code> says how the functions behave. The compiler cannot find this out and trusts it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;app&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span> <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;get&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;escapes&quot;</span><span class="p">:</span> <span class="s">&quot;no&quot;</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span> <span class="nt">&quot;calls&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;later&quot;</span><span class="p">,</span> <span class="s">&quot;repeated&quot;</span><span class="p">]</span><span class="p">,</span> <span class="nt">&quot;accepts&quot;</span><span class="p">:</span> <span class="s">&quot;native&quot;</span> <span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;send&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;escapes&quot;</span><span class="p">:</span> <span class="s">&quot;no&quot;</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;listen&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;reenters&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&quot;thread&quot;</span><span class="p">:</span> <span class="s">&quot;program&quot;</span><span class="p">,</span> <span class="nt">&quot;requires&quot;</span><span class="p">:</span> <span class="s">&quot;nothing&quot;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span> <span class="nt">&quot;escapes&quot;</span><span class="p">:</span> <span class="s">&quot;no&quot;</span> <span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<ul>
+<li><code>&quot;reenters&quot;: false</code>: the function does not call back into the program before it returns. <code>get</code> only stores <code>answer</code>.</li>
+<li><code>&quot;thread&quot;: &quot;program&quot;</code>: the function must be called on the thread of the program, because express belongs to it.</li>
+<li><code>&quot;requires&quot;: &quot;nothing&quot;</code>: the caller has to make sure of nothing, so no call needs <code>unsafe</code>.</li>
+<li><code>inputs</code> has one object for each parameter. For a text or a number, <code>{}</code> is enough.</li>
+<li><code>&quot;escapes&quot;: &quot;no&quot;</code>: the function borrows the object and its result does not refer to it.</li>
+<li><code>&quot;calls&quot;: [&quot;later&quot;, &quot;repeated&quot;]</code>: express calls <code>answer</code> after <code>get</code> has returned, and once for each request. So <code>answer</code> is <code>owned</code>.</li>
+<li><code>&quot;accepts&quot;: &quot;native&quot;</code>: express handles an error that <code>answer</code> throws.</li>
+<li><code>fails</code> is missing. So the compiler assumes that each function can throw.</li>
+</ul>
+<p><a href="/handbook/libraries/external/#the-rules">External functions</a> has the table of all rules.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> app<span class="p">,</span> <span class="k">get</span><span class="p">,</span> listen<span class="p">,</span> send <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./native.ts&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> server <span class="o">=</span> <span class="nf">app</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">get</span><span class="p">(</span>server<span class="p">,</span> <span class="s">&quot;/users/:id&quot;</span><span class="p">,</span> <span class="p">(</span>id<span class="p">,</span> reply<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">send</span><span class="p">(</span>reply<span class="p">,</span> <span class="s">`User ${id}`</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">listen</span><span class="p">(</span>server<span class="p">,</span> <span class="m">3000</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+</span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
+</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+<p><code>http://localhost:3000/users/7</code> now answers <code>User 7</code>.</p>
+
+<p class="step">
+Previous: <a href="/handbook/suspension/sequences/">Sequences</a><br>
+Next: <a href="/handbook/libraries/external/">External functions and unsafe</a><br>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/libraries/packages.md">Source of this page</a>
+</p>
+</main>
+
+</body>
+</html>
