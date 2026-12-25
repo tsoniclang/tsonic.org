@@ -266,15 +266,12 @@
 <p class="lead">Write null for a missing value and include it in the type. Test for it before using the value, or give a default.</p>
 <article><h2 id="leave-room-for-a-missing-value">Leave room for a missing value <a class="anchor" href="#leave-room-for-a-missing-value" aria-label="Link to Leave room for a missing value">#</a></h2>
 <p>A book can be free or have no recorded price. Use zero for a free book. Use <code>null</code> when the price is unknown. The vertical bar in <code>int32 | null</code> gives a choice between two types, called a <a href="/handbook/types/unions/">union</a>.</p>
-<figure class="example" data-file="book.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">book.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download book.ts" title="Download book.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span>edition<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>edition <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;free&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
@@ -285,15 +282,12 @@
 <div class="outcome"><code>[price(&#34;free&#34;), price(&#34;paper&#34;), price(&#34;other&#34;)]</code> <span>gives</span> <samp>[0, 500, null]</samp></div>
 </figure>
 <p>A plain <code>int32</code> cannot hold <code>null</code>. The compiler checks that each path through the function returns a value its caller expects.</p>
-<figure class="example" data-file="book.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">book.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download book.ts" title="Download book.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span>known<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>known<span class="p">)</span> <span class="k">return</span> <span class="m">500</span><span class="p">;</span>
@@ -306,15 +300,12 @@
  Compiler error</strong><pre tabindex="0">return null;
        ^ BODY02 expected int32 found null The value does not have the type that this place asks for.</pre></div>
 <p>In TypeScript a program can distinguish <code>undefined</code> from <code>null</code>. Tsonic treats the two spellings as one absence, in a type and as a value. An uninitialised <a href="/handbook/basics/scope/">variable</a> is different. Reading it is an error.</p>
-<figure class="example" data-file="missing.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">missing.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download missing.ts" title="Download missing.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">missing</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> value<span class="o">:</span> <span class="kc">undefined</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
@@ -325,15 +316,12 @@
 </figure>
 <h2 id="check-before-doing-arithmetic">Check before doing arithmetic <a class="anchor" href="#check-before-doing-arithmetic" aria-label="Link to Check before doing arithmetic">#</a></h2>
 <p>An arithmetic operation needs a number. The compiler refuses this addition because the price might be missing.</p>
-<figure class="example" data-file="postage.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">postage.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download postage.ts" title="Download postage.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">withPostage</span><span class="p">(</span>price<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> price <span class="o">+</span> <span class="m">95</span><span class="p">;</span>
@@ -345,15 +333,12 @@
  Compiler error</strong><pre tabindex="0">return price &#43; 95;
        ^ BODY03 expected Numeric found int32 | null An operand has an incompatible type for this operation. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre></div>
 <p>Return early for the missing case. In the remaining lines the compiler knows that <code>price</code> is an integer. This is called narrowing. A later assignment can change which case the variable holds.</p>
-<figure class="example" data-file="postage.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">postage.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download postage.ts" title="Download postage.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">withPostage</span><span class="p">(</span>price<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>price <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
@@ -365,15 +350,12 @@
 <p>For a result from a call, store it once and test the stored value. A second call could return a different result. There is no postfix <code>!</code> to silence the check or <code>?.</code> to skip it.</p>
 <h2 id="supply-a-default">Supply a default <a class="anchor" href="#supply-a-default" aria-label="Link to Supply a default">#</a></h2>
 <p>The operator <code>??</code> keeps the left value if it is present. It evaluates the right side only if the left side is absent. Zero, an empty string and <code>false</code> all count as present.</p>
-<figure class="example" data-file="settings.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">settings.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download settings.ts" title="Download settings.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span>days<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">,</span> name<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">,</span> alerts<span class="o">:</span> <span class="kt">boolean</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> limit <span class="o">=</span> days <span class="o">?</span><span class="o">?</span> <span class="m">5</span><span class="p">;</span>
@@ -385,15 +367,12 @@
 <div class="outcome"><code>[label(null, null, null), label(0, &#34;&#34;, false)]</code> <span>gives</span> <samp>[&#34;5 days, name [guests], alerts true&#34;, &#34;0 days, name [], alerts false&#34;]</samp></div>
 </figure>
 <p>The fallback can also <a href="/handbook/errors/throwing/">throw an error</a>. A function returning <code>never</code> has no path back to its caller with a result. The caller can still use the price as a number when it is present.</p>
-<figure class="example" data-file="checkout.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">checkout.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download checkout.ts" title="Download checkout.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">missing</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">never</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;No recorded price&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -407,15 +386,12 @@
 </figure>
 <h2 id="save-a-default-only-when-needed">Save a default only when needed <a class="anchor" href="#save-a-default-only-when-needed" aria-label="Link to Save a default only when needed">#</a></h2>
 <p>Use <code>??=</code> to fill a missing value in a variable, field or element. The program finds the destination once. It computes the replacement only if it will store it.</p>
-<figure class="example" data-file="limit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">limit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download limit.ts" title="Download limit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">limit</span><span class="p">(</span>days<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> current <span class="o">=</span> days<span class="p">;</span>
@@ -427,15 +403,12 @@
 </figure>
 <h2 id="choose-a-delivery-address">Choose a delivery address <a class="anchor" href="#choose-a-delivery-address" aria-label="Link to Choose a delivery address">#</a></h2>
 <p>An order can supply an address. Otherwise use the address on the account, then a pickup point. An empty or blank line is present as a string, so this program explicitly treats it as missing before using <code>??</code>.</p>
-<figure class="example" data-file="address.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">address.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download address.ts" title="Download address.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">cleaned</span><span class="p">(</span>address<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>address <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>

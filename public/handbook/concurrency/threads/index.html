@@ -269,15 +269,12 @@
 <h2 id="separate-the-input-from-the-work">Separate the input from the work <a class="anchor" href="#separate-the-input-from-the-work" aria-label="Link to Separate the input from the work">#</a></h2>
 <p>A thread runs a sequence of instructions. Two threads can run at the same time. A data race happens when they access the same storage without coordinating and at least one writes.</p>
 <p>One way to avoid a race is to hand the worker its own input. The <a href="/handbook/generics/capabilities/">bound</a> <code>Sendable</code> asks the compiler whether a type can pass from one thread to another. Here the caller gives away the job. The job contains only two integers.</p>
-<figure class="example" data-file="job.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">job.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download job.ts" title="Download job.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Job</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    width<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -302,15 +299,12 @@
 <p><code>handOff</code> checks the requirement. The example runs on one thread.</p>
 <h2 id="let-several-threads-read">Let several threads read <a class="anchor" href="#let-several-threads-read" aria-label="Link to Let several threads read">#</a></h2>
 <p><code>Shareable</code> asks a different question. Can several threads read the same value concurrently? A shared read does not transfer ownership. Use both bounds when both promises matter.</p>
-<figure class="example" data-file="label.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">label.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download label.ts" title="Download label.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> heading<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">Shareable</span><span class="o">&gt;</span><span class="p">(</span>text<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> text<span class="p">;</span>
@@ -324,15 +318,12 @@
 <div class="outcome"><code>title()</code> <span>gives</span> <samp>&#34;Dispatch&#34;</samp></div>
 </figure>
 <p>Only the compiler can grant these properties. A class cannot opt in with <code>implements</code>.</p>
-<figure class="example" data-file="job.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">job.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download job.ts" title="Download job.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Job</span> <span class="k">implements</span> <span class="nc">Sendable</span> <span class="p">{</span><span class="p">}</span>
 </span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
@@ -342,15 +333,12 @@
  Compiler error</strong><pre tabindex="0">export class Job implements Sendable {}
                             ^ CAP01 This capability cannot be used or claimed here.</pre></div>
 <p>Check what an object holds and what its methods can do. Here the caller supplies an unknown function. There is no guarantee that it can run on a different thread.</p>
-<figure class="example" data-file="printer.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">printer.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download printer.ts" title="Download printer.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> requireTransfer<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">Sendable</span><span class="o">&gt;</span><span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -421,15 +409,12 @@
 <p>A callback that owns another callback also owns its captures. The thread checks apply to both, including any native operations in their bodies. Sending work away without waiting requires data the worker can keep independently.</p>
 <h2 id="prepare-a-batch-for-workers">Prepare a batch for workers <a class="anchor" href="#prepare-a-batch-for-workers" aria-label="Link to Prepare a batch for workers">#</a></h2>
 <p>A batch that can be sent away must own its inputs. Keep formatting decisions on the sending side when they need a callback. This example builds the strings first, then checks the resulting list and hands it to an ordinary local function. No callback travels with it.</p>
-<figure class="example" data-file="batch.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">batch.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download batch.ts" title="Download batch.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">label</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`Crate ${id}`</span><span class="p">;</span>

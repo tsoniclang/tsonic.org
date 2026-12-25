@@ -267,15 +267,12 @@
 <article><h2 id="start-with-one-arrow">Start with one arrow <a class="anchor" href="#start-with-one-arrow" aria-label="Link to Start with one arrow">#</a></h2>
 <p>Most programs never need <code>code</code>. Try a <a href="/handbook/generics/functions/">generic function</a> when the same operations work on several types, or <a href="/handbook/functions/callbacks/">pass a function</a> when the caller can provide the operation.</p>
 <p>The type between angle brackets says what the generated function takes and returns. Supply a record with the source text and a list of type references. An empty list works when the text needs no extra type names.</p>
-<figure class="example" data-file="double.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">double.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download double.ts" title="Download double.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cost</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> twice <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -290,15 +287,12 @@
 <p>Here a hand-written arrow would suffice. The reason to generate text is to change the operations according to the <a href="/handbook/compile-time/generation/">structure of a type</a>. The argument of <code>code</code> runs in the compiler. The function it produces can be called with data that arrives later.</p>
 <h2 id="use-names-from-the-module">Use names from the module <a class="anchor" href="#use-names-from-the-module" aria-label="Link to Use names from the module">#</a></h2>
 <p>The generated arrow can call a helper in the same file. A block can contain declarations, conditions and returns.</p>
-<figure class="example" data-file="fee.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">fee.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download fee.ts" title="Download fee.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">minimum</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> cents <span class="o">&lt;</span> <span class="m">75</span> <span class="o">?</span> <span class="m">75</span> <span class="o">:</span> cents<span class="p">;</span>
@@ -317,15 +311,12 @@
 <p>The text can use its parameters, its locals, types supplied by the surrounding generic function, file declarations and imports. A private member of a class stays private. For a namespace import or a name supplied by the target, the source files must already request the member. A request that appears only in the generated text can give <code>CODE06</code>.</p>
 <h2 id="pass-a-changing-value-as-an-input">Pass a changing value as an input <a class="anchor" href="#pass-a-changing-value-as-an-input" aria-label="Link to Pass a changing value as an input">#</a></h2>
 <p>The generated arrow cannot capture an ordinary local, a parameter of its surrounding function or the surrounding <code>this</code>. Here the text has no variable named <code>fee</code>.</p>
-<figure class="example" data-file="capture.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">capture.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download capture.ts" title="Download capture.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">quote</span><span class="p">(</span>fee<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> add <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -341,15 +332,12 @@
  Compiler error</strong><pre tabindex="0">const add = code&lt;(n: int32) =&gt; int32&gt;({
             ^ BIND04 &#34;fee&#34; No value with this name is visible here.</pre></div>
 <p>Include the fee in the function type and supply it when calling the generated function.</p>
-<figure class="example" data-file="extra.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">extra.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download extra.ts" title="Download extra.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">quote</span><span class="p">(</span>fee<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> add <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> extra<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -363,15 +351,12 @@
 </figure>
 <h2 id="match-the-requested-function-type">Match the requested function type <a class="anchor" href="#match-the-requested-function-type" aria-label="Link to Match the requested function type">#</a></h2>
 <p>Leaving out the function type gives <code>CODE01</code>. The text has to supply one plain arrow of that signature. A second arrow, a bound, a default, <code>async</code>, <code>await</code>, <code>yield</code> or another statement after the arrow is refused. Spaces and comments may follow.</p>
-<figure class="example" data-file="second.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">second.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download second.ts" title="Download second.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -387,15 +372,12 @@
  Compiler error</strong><pre tabindex="0">const read = code&lt;() =&gt; int32&gt;({
              ^ CODE02 The text of this `code` is not one plain arrow. There is no other arrow in the text of `code`. Write a function in the module and call it.</pre></div>
 <p>Move a helper to the file as in <code>minimum</code>. If the text is valid but its inputs differ from the requested type, the compiler reports the signature mismatch.</p>
-<figure class="example" data-file="arity.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">arity.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download arity.ts" title="Download arity.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">price</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -412,15 +394,12 @@
              ^ CODE07 The arrow in the text does not fit the function type of this `code`. The arrow has another number of inputs than the function type of `code`.</pre></div>
 <h2 id="keep-the-two-stages-separate">Keep the two stages separate <a class="anchor" href="#keep-the-two-stages-separate" aria-label="Link to Keep the two stages separate">#</a></h2>
 <p>A module initializer or a <a href="/handbook/compile-time/comptime/">comptime request</a> cannot depend on a generated function. The text is still being prepared when that work runs.</p>
-<figure class="example" data-file="early.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">early.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download early.ts" title="Download early.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">const</span> price <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span> text<span class="o">:</span> <span class="s">&quot;() =&gt; 50&quot;</span><span class="p">,</span> types<span class="o">:</span> <span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">)</span><span class="p">;</span>
 </span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
@@ -430,15 +409,12 @@
  Compiler error</strong><pre tabindex="0">const price = code&lt;() =&gt; int32&gt;({ text: &#34;() =&gt; 50&#34;, types: [] });
               ^ CODE03 What runs in the compiler comes to a `code`, which has no function yet. This is computed while the compiler runs, and no function is made then. Write `code` in a function.</pre></div>
 <p>Nor can the text ask for another <code>code</code>, <code>comptime</code> or <code>ast</code> operation. Do that calculation when building the text.</p>
-<figure class="example" data-file="inside.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">inside.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download inside.ts" title="Download inside.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">quote</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -455,15 +431,12 @@
              ^ CODE04 This cannot stand in the text of a `code`. A text of `code` cannot name this.</pre></div>
 <h2 id="build-the-text-before-the-call">Build the text before the call <a class="anchor" href="#build-the-text-before-the-call" aria-label="Link to Build the text before the call">#</a></h2>
 <p>A helper can produce the description required by <code>code</code>. The limit is fixed when the compiler constructs the function. The quantity is an ordinary input to the resulting program.</p>
-<figure class="example" data-file="limit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">limit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download limit.ts" title="Download limit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

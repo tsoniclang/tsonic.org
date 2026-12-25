@@ -266,15 +266,12 @@
 <p class="lead">A library that writes JSON, builds a query or checks a form needs the names and types of your fields. `ast` gives them to code that runs in the compiler.</p>
 <article><h2 id="get-the-name-of-a-basic-type">Get the name of a basic type <a class="anchor" href="#get-the-name-of-a-basic-type" aria-label="Link to Get the name of a basic type">#</a></h2>
 <p>An abstract syntax tree, or AST, describes the structure of a type or an expression. Use <code>ast&lt;T&gt;()</code> to inspect a type without constructing a value of it. The result has type <code>TypeAst</code>. This is a union of descriptions. Check which description you have before reading its fields. Throw an error for a kind your code cannot handle.</p>
-<figure class="example" data-file="name.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">name.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download name.ts" title="Download name.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">basic</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="k">type</span><span class="p">.</span>name<span class="p">;</span>
@@ -290,15 +287,12 @@
 <p>A <code>BasicType</code> names a number type, <code>boolean</code>, <code>string</code> or <code>null</code>. The <code>comptime</code> expression leaves an ordinary string for the running program.</p>
 <h2 id="read-one-level-at-a-time">Read one level at a time <a class="anchor" href="#read-one-level-at-a-time" aria-label="Link to Read one level at a time">#</a></h2>
 <p>An <code>ArrayType</code> describes a fixed array by its length and element type. The element is a <code>TypeReference</code>, a reference to another type description. Call <code>ast</code> with the reference to inspect the next level.</p>
-<figure class="example" data-file="array.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">array.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download array.ts" title="Download array.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a fixed array&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -314,15 +308,12 @@
 <div class="outcome"><code>row()</code> <span>gives</span> <samp>&#34;4 uint8&#34;</samp></div>
 </figure>
 <p>A <code>ListType</code> also has an <code>element</code> but no fixed length. A <code>MapType</code> has references to both its <code>key</code> and its <code>value</code>.</p>
-<figure class="example" data-file="map.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">map.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download map.ts" title="Download map.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">MapType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a map&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -342,15 +333,12 @@
 </figure>
 <h2 id="separate-absence-from-other-alternatives">Separate absence from other alternatives <a class="anchor" href="#separate-absence-from-other-alternatives" aria-label="Link to Separate absence from other alternatives">#</a></h2>
 <p>A <code>UnionType</code> keeps <code>null</code> in the flag <code>absent</code>. Its list <code>members</code> contains the other types, each once. Their order is independent of how the union was written.</p>
-<figure class="example" data-file="union.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">union.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download union.ts" title="Download union.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">describe</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">UnionType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a union&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -373,15 +361,12 @@
 <p>The order goes from basic types to arrays, lists, maps, records, classes and unions. Within one kind the compiler compares the parts in a fixed order. Adding a member can change every later position. Never use that position as an identifier in a file or on a network.</p>
 <h2 id="keep-the-description-in-the-compiler">Keep the description in the compiler <a class="anchor" href="#keep-the-description-in-the-compiler" aria-label="Link to Keep the description in the compiler">#</a></h2>
 <p>A helper with <code>TypeAst</code> in its signature runs in the compiler. A function that returns ordinary text still needs a compile-time context for a call to that helper.</p>
-<figure class="example" data-file="runtime.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">runtime.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download runtime.ts" title="Download runtime.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">basic</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">BasicType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="k">type</span><span class="p">.</span>name<span class="p">;</span>
@@ -402,15 +387,12 @@ return basic(ast&lt;int32&gt;());
 <p>The first message marks the call to the helper and the second marks the request for the type. Wrap the calculation in <a href="/handbook/compile-time/comptime/">comptime</a> as in the first example. A module constant or the argument of <a href="/handbook/compile-time/code/">code</a> also provides a place for this calculation. An AST itself cannot leave that place, even inside a record.</p>
 <h2 id="check-the-types-a-description-reaches">Check the types a description reaches <a class="anchor" href="#check-the-types-a-description-reaches" aria-label="Link to Check the types a description reaches">#</a></h2>
 <p>The compiler follows public fields, elements, keys, values and union members. An unsupported type on that path is an error even when the helper inspects only the outer kind.</p>
-<figure class="example" data-file="unsupported.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">unsupported.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download unsupported.ts" title="Download unsupported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">fields</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -427,15 +409,12 @@ return basic(ast&lt;int32&gt;());
  Compiler error</strong><pre tabindex="0">return comptime(fields(ast&lt;{ tags: Set&lt;string&gt; }&gt;()));
                            ^ AST02 &#34;Set&lt;string&gt;&#34; An AST cannot show this type. This type of the language is not shown. The way to it: field tags.</pre></div>
 <p>Use a description of the data you want to examine. A list of strings is supported here.</p>
-<figure class="example" data-file="supported.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">supported.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download supported.ts" title="Download supported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">fields</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">RecordType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a record&quot;</span><span class="p">)</span><span class="p">;</span>

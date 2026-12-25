@@ -266,15 +266,12 @@
 <p class="lead">A value of an interface type holds an instance of a class that implements it. The caller can use the interface without knowing which class supplied the value.</p>
 <article><h2 id="choose-an-implementation-at-run-time">Choose an implementation at run time <a class="anchor" href="#choose-an-implementation-at-run-time" aria-label="Link to Choose an implementation at run time">#</a></h2>
 <p>Write the interface name as the result type. A single call to <code>price</code> can run either implementation.</p>
-<figure class="example" data-file="delivery.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">delivery.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download delivery.ts" title="Download delivery.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Shipping</span> <span class="p">{</span> <span class="nf">price</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Pickup</span> <span class="k">implements</span> <span class="nc">Shipping</span> <span class="p">{</span>
@@ -299,15 +296,12 @@
 <p>An unannotated <code>const chosen = new Pickup()</code> keeps type <code>Pickup</code>. The compiler never searches unrelated classes for a common interface. Write <code>Shipping</code> wherever you want to keep the choice open, including a field, an input or an element of a list.</p>
 <h2 id="keep-different-services-together">Keep different services together <a class="anchor" href="#keep-different-services-together" aria-label="Link to Keep different services together">#</a></h2>
 <p>Each element below has the same interface type. Each call still uses the implementation belonging to that element.</p>
-<figure class="example" data-file="services.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">services.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download services.ts" title="Download services.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Service</span> <span class="p">{</span> <span class="nf">fee</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Packing</span> <span class="k">implements</span> <span class="nc">Service</span> <span class="p">{</span>
@@ -329,15 +323,12 @@
 <p>Build the list with the expected element type. A list already typed <code>Packing[]</code> cannot become a <code>Service[]</code> because the latter could also receive a delivery.</p>
 <h2 id="replace-the-whole-value">Replace the whole value <a class="anchor" href="#replace-the-whole-value" aria-label="Link to Replace the whole value">#</a></h2>
 <p>A writable input of type <code>mut&lt;Pass&gt;</code> could receive any other pass during the call. A variable that must always hold a <code>Week</code> cannot allow that.</p>
-<figure class="example" data-file="wrong.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">wrong.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download wrong.ts" title="Download wrong.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Pass</span> <span class="p">{</span> <span class="nf">days</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Week</span> <span class="k">implements</span> <span class="nc">Pass</span> <span class="p">{</span>
@@ -357,15 +348,12 @@
  Compiler error</strong><pre tabindex="0">renew(pass);
       ^ ACCESS02 A mutable argument must match the storage type exactly.</pre></div>
 <p>Give the variable the interface type from the beginning.</p>
-<figure class="example" data-file="renew.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">renew.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download renew.ts" title="Download renew.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Pass</span> <span class="p">{</span> <span class="nf">days</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Day</span> <span class="k">implements</span> <span class="nc">Pass</span> <span class="p">{</span>
@@ -388,15 +376,12 @@
 <p>The hidden value keeps its ownership and cleanup rules. It may hold a borrow. When a result could borrow from several inputs, state its <a href="/handbook/ownership/origins/">origins</a>. Interfaces that need the hidden class in a method signature work as <a href="/handbook/types/generic-interfaces/">bounds</a> only. A bound states which operations a type must provide.</p>
 <h2 id="pass-the-same-interface-on">Pass the same interface on <a class="anchor" href="#pass-the-same-interface-on" aria-label="Link to Pass the same interface on">#</a></h2>
 <p>A function with an interface bound can take a value already stored under that interface. The same method runs again. Another interface with identical methods would require a separate claim on the concrete class.</p>
-<figure class="example" data-file="forward.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">forward.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download forward.ts" title="Download forward.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Rate</span> <span class="p">{</span> <span class="nf">cents</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -417,15 +402,12 @@
 </figure>
 <h2 id="apply-discounts-in-order">Apply discounts in order <a class="anchor" href="#apply-discounts-in-order" aria-label="Link to Apply discounts in order">#</a></h2>
 <p>Each entry in this list holds a different kind of discount. A fixed reduction of 100 cents brings the price down to 900. The membership discount then takes a tenth of that amount.</p>
-<figure class="example" data-file="discounts.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">discounts.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download discounts.ts" title="Download discounts.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Discount</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">apply</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -460,15 +442,12 @@
 </figure>
 <h2 id="keep-the-interface-visible-in-a-union">Keep the interface visible in a union <a class="anchor" href="#keep-the-interface-visible-in-a-union" aria-label="Link to Keep the interface visible in a union">#</a></h2>
 <p>Each possible type in a <a href="/handbook/types/unions/">union</a> is an alternative. Here <code>Week</code> and <code>Pass</code> are the two alternatives. A new <code>Week</code> enters as a <code>Week</code> because that type matches exactly. When the variable <code>hidden</code> already holds a <code>Pass</code>, the test sees a <code>Pass</code> and cannot recover its hidden class.</p>
-<figure class="example" data-file="choice.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">choice.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download choice.ts" title="Download choice.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Pass</span> <span class="p">{</span> <span class="nf">days</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Week</span> <span class="k">implements</span> <span class="nc">Pass</span> <span class="p">{</span>

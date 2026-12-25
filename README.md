@@ -58,8 +58,9 @@ folders. The default JSON package folder is `../libs/json`.
 node ../tsonic/scripts/handbook.mjs
 ```
 
-An example shows the entire file. Copy and download use the displayed
-source. A refused example shows the compiler message below it. Run the
+Copy uses the complete source shown in the example. Examples with several
+files show their file names so that imports refer to the right file. A
+refused example shows the compiler message below it. Run the
 checker with `--write` to update the messages after confirming the expected
 codes.
 

@@ -266,15 +266,12 @@
 <p class="lead">An origin names an input whose storage must remain available while a result is in use. The function signature tells callers which inputs the result can depend on.</p>
 <article><h2 id="identify-the-source">Identify the source <a class="anchor" href="#identify-the-source" aria-label="Link to Identify the source">#</a></h2>
 <p>The second argument below gives a position. The borrow comes from the first argument, named after the comma in the result.</p>
-<figure class="example" data-file="at.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">at.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download at.ts" title="Download at.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">at</span><span class="p">(</span>prices<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> index<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> prices<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> prices<span class="p">[</span>index<span class="p">]</span><span class="p">;</span>
@@ -290,15 +287,12 @@
 <p>A number, boolean or string that is only read drops out of consideration when another input is eligible. When those are the only inputs, they count. A method includes its receiver, named <code>this</code>.</p>
 <h2 id="decide-between-two-inputs">Decide between two inputs <a class="anchor" href="#decide-between-two-inputs" aria-label="Link to Decide between two inputs">#</a></h2>
 <p>The compiler uses the signature to work out the source. It does not inspect the body to guess which input supplies the result.</p>
-<figure class="example" data-file="which.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">which.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download which.ts" title="Download which.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">lower</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>a <span class="o">&lt;</span> b<span class="p">)</span> <span class="k">return</span> a<span class="p">;</span>
@@ -311,15 +305,12 @@
  Compiler error</strong><pre tabindex="0">function lower(a: int32, b: int32): borrow&lt;int32&gt; {
                                     ^ ORIGIN01 It has to be clear from which input something borrowed comes. It can come from more than one input. Write origins&lt;T, a | b&gt;, or borrow&lt;T, a&gt; and mut&lt;T, a&gt;, with the names of the inputs that it comes from.</pre></div>
 <p>Write <code>a | b</code> when either can supply the borrow. Here the returned place can also be changed.</p>
-<figure class="example" data-file="low.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">low.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download low.ts" title="Download low.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">lower</span><span class="p">(</span>a<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> b<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> a <span class="o">|</span> b<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>a <span class="o">&lt;</span> b<span class="p">)</span> <span class="k">return</span> a<span class="p">;</span>
@@ -339,15 +330,12 @@
 <p>Both inputs remain exclusively borrowed until the last use of <code>selected</code>. The compiler cannot release one just because you know which is smaller.</p>
 <h2 id="keep-every-promise">Keep every promise <a class="anchor" href="#keep-every-promise" aria-label="Link to Keep every promise">#</a></h2>
 <p>A signature naming only the first input must return a place from the first input on every path.</p>
-<figure class="example" data-file="promise.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">promise.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download promise.ts" title="Download promise.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">choose</span><span class="p">(</span>first<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> second<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> first<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> second<span class="p">;</span>
@@ -361,15 +349,12 @@
 <p>Return <code>first</code>, or name <code>second</code> as the origin. A consumed owner cannot lend its own storage after the call.</p>
 <h2 id="borrow-from-a-method-receiver">Borrow from a method receiver <a class="anchor" href="#borrow-from-a-method-receiver" aria-label="Link to Borrow from a method receiver">#</a></h2>
 <p>A method can name <code>this</code> explicitly. A single eligible source would also allow the shorter result <code>borrow&lt;int32&gt;</code>.</p>
-<figure class="example" data-file="method.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">method.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download method.ts" title="Download method.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Meter</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -386,15 +371,12 @@
 </figure>
 <h2 id="describe-a-result-with-more-than-one-borrow">Describe a result with more than one borrow <a class="anchor" href="#describe-a-result-with-more-than-one-borrow" aria-label="Link to Describe a result with more than one borrow">#</a></h2>
 <p>Use <code>origins</code> when the returned value carries borrows inside its fields. The map below names the input behind each end of the interval.</p>
-<figure class="example" data-file="interval.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">interval.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download interval.ts" title="Download interval.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Interval</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    low<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> start<span class="o">&gt;</span><span class="p">;</span>
@@ -421,15 +403,12 @@
 <p>Moving the result preserves each dependency. When an input type is still a type parameter, the compiler counts it as a possible source even if a later call chooses a number.</p>
 <h2 id="follow-a-borrow-through-a-record">Follow a borrow through a record <a class="anchor" href="#follow-a-borrow-through-a-record" aria-label="Link to Follow a borrow through a record">#</a></h2>
 <p>A weather report wraps a range. The map follows the same field names as the result. An accidental reversal of the two numbers would break both promises.</p>
-<figure class="example" data-file="reversed.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">reversed.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download reversed.ts" title="Download reversed.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Range</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    low<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> start<span class="o">&gt;</span><span class="p">;</span>
@@ -451,15 +430,12 @@
  Compiler error</strong><pre tabindex="0">return { limits: new Range(b, a) };
        ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre></div>
 <p>Pass the inputs in the order the result promises.</p>
-<figure class="example" data-file="range.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">range.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download range.ts" title="Download range.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Range</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    low<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> start<span class="o">&gt;</span><span class="p">;</span>

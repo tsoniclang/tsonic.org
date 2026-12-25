@@ -266,15 +266,12 @@
 <p class="lead">An arrow can refer to names declared outside its body. Each outside place it needs is a capture. A plain arrow borrows its captures.</p>
 <article><h2 id="read-from-the-surrounding-function">Read from the surrounding function <a class="anchor" href="#read-from-the-surrounding-function" aria-label="Link to Read from the surrounding function">#</a></h2>
 <p>This arrow uses the local <code>rate</code> as well as the input <code>units</code>. The arrow together with access to its captured data is a closure.</p>
-<figure class="example" data-file="rate.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">rate.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download rate.ts" title="Download rate.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">bill</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> rate <span class="o">=</span> <span class="m">20</span><span class="p">;</span>
@@ -285,15 +282,12 @@
 <div class="outcome"><code>bill()</code> <span>gives</span> <samp>60</samp></div>
 </figure>
 <p>The borrow begins when the arrow is made. Changing the rate before calling the arrow would conflict with its read.</p>
-<figure class="example" data-file="conflict.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">conflict.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download conflict.ts" title="Download conflict.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">bill</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> rate <span class="o">=</span> <span class="m">20</span><span class="p">;</span>
@@ -310,15 +304,12 @@
 <p>Call the arrow before the change, or <a href="/handbook/ownership/move-closures/">give the arrow a copy</a>.</p>
 <h2 id="borrow-just-the-field-you-use">Borrow just the field you use <a class="anchor" href="#borrow-just-the-field-you-use" aria-label="Link to Borrow just the field you use">#</a></h2>
 <p>A read of one field leaves a different field available for change. An operation that also uses the whole record would borrow the whole record.</p>
-<figure class="example" data-file="part.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">part.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download part.ts" title="Download part.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">bill</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> sale <span class="o">=</span> <span class="p">{</span> units<span class="o">:</span> <span class="m">3</span><span class="p">,</span> rate<span class="o">:</span> <span class="m">20</span> <span class="p">}</span><span class="p">;</span>
@@ -331,15 +322,12 @@
 </figure>
 <h2 id="change-a-capture">Change a capture <a class="anchor" href="#change-a-capture" aria-label="Link to Change a capture">#</a></h2>
 <p>A function that changes a capture needs exclusive access to that capture and to the function itself. Store it in a local <code>let</code>. Once the final call ends the outer function can use the total.</p>
-<figure class="example" data-file="sum.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">sum.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download sum.ts" title="Download sum.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sum</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -352,15 +340,12 @@
 <div class="outcome"><code>sum()</code> <span>gives</span> <samp>15</samp></div>
 </figure>
 <p>A <code>const</code> local cannot provide the access needed by a changing closure. Nor can that closure be returned, placed in a field or given to a read parameter.</p>
-<figure class="example" data-file="readonly.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">readonly.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download readonly.ts" title="Download readonly.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sum</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -376,15 +361,12 @@
             ^ ARROW02 The captured value cannot be used with this closure lifetime or access.</pre></div>
 <h2 id="select-which-function-to-call">Select which function to call <a class="anchor" href="#select-which-function-to-call" aria-label="Link to Select which function to call">#</a></h2>
 <p>A conditional call checks each choice separately. The fixed price can stay in a <code>const</code>. Only the function that changes the running price needs <code>let</code>.</p>
-<figure class="example" data-file="choice.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">choice.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download choice.ts" title="Download choice.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">quote</span><span class="p">(</span>raise<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> fixed <span class="o">=</span> <span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="m">10</span><span class="p">;</span>
@@ -397,15 +379,12 @@
 </figure>
 <h2 id="pass-a-changing-callback">Pass a changing callback <a class="anchor" href="#pass-a-changing-callback" aria-label="Link to Pass a changing callback">#</a></h2>
 <p>The receiving function needs a <code>mut</code> parameter. This lets it invoke the callback without taking ownership of it.</p>
-<figure class="example" data-file="visit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">visit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download visit.ts" title="Download visit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">visit</span><span class="p">(</span>items<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> take<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="nf">take</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span>
@@ -422,15 +401,12 @@
 </figure>
 <h2 id="test-a-captured-value-inside-the-body">Test a captured value inside the body <a class="anchor" href="#test-a-captured-value-inside-the-body" aria-label="Link to Test a captured value inside the body">#</a></h2>
 <p>A test outside an arrow may have stopped being true by the time a caller invokes it. Even a <code>const</code> for the function cannot carry the earlier test into the arrow body.</p>
-<figure class="example" data-file="outside.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">outside.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download outside.ts" title="Download outside.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">discount</span><span class="p">(</span>coupon<span class="o">:</span> <span class="p">{</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>coupon <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="m">100</span><span class="p">;</span>
@@ -444,15 +420,12 @@
  Compiler error</strong><pre tabindex="0">const read = (): int32 =&gt; coupon.cents;
                                  ^ FIELD04 &#34;cents&#34; found { cents: int32 } | null There is no member with this name. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre></div>
 <p>Test the value inside the arrow to use the narrower type.</p>
-<figure class="example" data-file="coupon.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">coupon.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download coupon.ts" title="Download coupon.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">discount</span><span class="p">(</span>coupon<span class="o">:</span> <span class="p">{</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> <span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">=</span><span class="o">&gt;</span> coupon <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">?</span> <span class="m">0</span> <span class="o">:</span> coupon<span class="p">.</span>cents<span class="p">;</span>
@@ -467,15 +440,12 @@
 </figure>
 <h2 id="count-late-deliveries">Count late deliveries <a class="anchor" href="#count-late-deliveries" aria-label="Link to Count late deliveries">#</a></h2>
 <p>The loop below knows how to visit a shipment. The callback keeps the counts for one report. It borrows the deadline for reading and the two totals for changing, then releases all three when the report no longer needs the callback.</p>
-<figure class="example" data-file="late.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">late.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download late.ts" title="Download late.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Delivery</span> <span class="o">=</span> <span class="p">{</span> route<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> minutes<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

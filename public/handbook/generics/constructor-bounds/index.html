@@ -266,15 +266,12 @@
 <p class="lead">A type constructor may accept only certain arguments. List the requirements inside `typefn` so the caller and the body agree on every permitted application.</p>
 <article><h2 id="state-what-the-argument-must-provide">State what the argument must provide <a class="anchor" href="#state-what-the-argument-must-provide" aria-label="Link to State what the argument must provide">#</a></h2>
 <p>A queue of ranked jobs needs a type with a <code>rank</code> method. A bound with a bracketed entry can ask for just those types.</p>
-<figure class="example" data-file="rank.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">rank.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download rank.ts" title="Download rank.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Ranked</span> <span class="p">{</span> <span class="nf">rank</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Job</span> <span class="k">implements</span> <span class="nc">Ranked</span> <span class="p">{</span>
@@ -298,15 +295,12 @@
 <p>The bound promises that <code>F</code> accepts every ranked type. It promises no methods on the finished type <code>F&lt;Job&gt;</code>. The example knows the field <code>item</code> because it has chosen <code>Queue</code>.</p>
 <h2 id="match-the-full-promise">Match the full promise <a class="anchor" href="#match-the-full-promise" aria-label="Link to Match the full promise">#</a></h2>
 <p>A constructor that requires a rank cannot accept arbitrary types. Here <code>typefn&lt;1&gt;</code> allows the body to supply any type, even one without a rank.</p>
-<figure class="example" data-file="unrestricted.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">unrestricted.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download unrestricted.ts" title="Download unrestricted.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Ranked</span> <span class="p">{</span> <span class="nf">rank</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Queue</span><span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">Ranked</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
@@ -321,15 +315,12 @@
 <p>Use a bracketed requirement as above, or choose a constructor that accepts every type.</p>
 <h2 id="write-the-requirement-without-a-parameter-name">Write the requirement without a parameter name <a class="anchor" href="#write-the-requirement-without-a-parameter-name" aria-label="Link to Write the requirement without a parameter name">#</a></h2>
 <p>The position already identifies the input. A named entry looks like a tuple component and is refused.</p>
-<figure class="example" data-file="named.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">named.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download named.ts" title="Download named.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Ranked</span> <span class="p">{</span> <span class="nf">rank</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Board</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="p">[</span><span class="nc">T</span><span class="o">:</span> <span class="nc">Ranked</span><span class="p">]</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">F</span><span class="o">&lt;</span><span class="nc">Job</span><span class="o">&gt;</span><span class="p">;</span>
@@ -341,15 +332,12 @@
  Compiler error</strong><pre tabindex="0">type Board&lt;F extends typefn&lt;[T: Ranked]&gt;&gt; = F&lt;Job&gt;;
                               ^ SYN03 expected RBracket found : The next token does not match the required syntax.</pre></div>
 <p>Leave out the name. Entries cannot be optional or collect remaining arguments. A constructor accepting every type also accepts each ranked type.</p>
-<figure class="example" data-file="plain.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">plain.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download plain.ts" title="Download plain.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Ranked</span> <span class="p">{</span> <span class="nf">rank</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Job</span> <span class="k">implements</span> <span class="nc">Ranked</span> <span class="p">{</span> <span class="nf">rank</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span> <span class="p">}</span>
@@ -366,15 +354,12 @@
 </figure>
 <h2 id="leave-one-position-open">Leave one position open <a class="anchor" href="#leave-one-position-open" aria-label="Link to Leave one position open">#</a></h2>
 <p>Write <code>_</code> for an argument with no requirement. An entry can also require several permissions joined by <code>&amp;</code>. Here only the first position needs a public field.</p>
-<figure class="example" data-file="two.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">two.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download two.ts" title="Download two.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Entry</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="o">=</span> <span class="p">{</span> key<span class="o">:</span> <span class="nc">A</span><span class="p">,</span> value<span class="o">:</span> <span class="nc">B</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Stock</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="p">[</span><span class="p">{</span> id<span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="p">,</span> _<span class="p">]</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="o">=</span>
@@ -390,15 +375,12 @@
 <p>At least one entry must have a bound. For two unrestricted arguments write <code>typefn&lt;2&gt;</code>. Entries describe types, so they cannot be static values, type constructors or names that depend on another parameter.</p>
 <h2 id="accept-a-wider-set-of-numbers">Accept a wider set of numbers <a class="anchor" href="#accept-a-wider-set-of-numbers" aria-label="Link to Accept a wider set of numbers">#</a></h2>
 <p>An implementation may accept more types than its callers need. Every member of the required set has to be accepted, regardless of how many other types the implementation supports.</p>
-<figure class="example" data-file="wide.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">wide.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download wide.ts" title="Download wide.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Sample</span><span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">float64</span> <span class="o">|</span> <span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="nc">T</span><span class="p">;</span>
@@ -415,15 +397,12 @@
 <div class="outcome"><code>read()</code> <span>gives</span> <samp>8</samp></div>
 </figure>
 <p>A constructor that omits <code>float64</code> cannot keep the same promise, even if the particular alias only uses <code>int32</code>.</p>
-<figure class="example" data-file="narrow.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">narrow.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download narrow.ts" title="Download narrow.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Sample</span><span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">uint32</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Reading</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="p">[</span><span class="kt">int32</span> <span class="o">|</span> <span class="kt">float64</span><span class="p">]</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -436,15 +415,12 @@
                       ^ KIND02 The type constructor does not match the required kind or arity. It does not take every type that can be given to it here. Its bound asks for more.</pre></div>
 <h2 id="check-the-application-inside-the-definition">Check the application inside the definition <a class="anchor" href="#check-the-application-inside-the-definition" aria-label="Link to Check the application inside the definition">#</a></h2>
 <p>Every use in the body must supply an argument allowed by its entry. The compiler checks that rule even before any caller chooses <code>F</code>.</p>
-<figure class="example" data-file="wrong.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">wrong.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download wrong.ts" title="Download wrong.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Ranked</span> <span class="p">{</span> <span class="nf">rank</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Invalid</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="p">[</span><span class="nc">Ranked</span><span class="p">]</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>

@@ -266,15 +266,12 @@
 <p class="lead">The result of a callback can supply a missing type. A class can also supply one through a claim, the interface application it names after `implements`.</p>
 <article><h2 id="read-the-result-of-an-arrow">Read the result of an arrow <a class="anchor" href="#read-the-result-of-an-arrow" aria-label="Link to Read the result of an arrow">#</a></h2>
 <p>The first input determines <code>T</code>. That gives the arrow a parameter type. The body can then tell the compiler what <code>R</code> should be.</p>
-<figure class="example" data-file="convert.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">convert.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download convert.ts" title="Download convert.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> convert<span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">R</span><span class="o">&gt;</span><span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">,</span> read<span class="o">:</span> <span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nc">R</span><span class="p">)</span><span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">R</span><span class="p">,</span> item <span class="o">|</span> read<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span>
@@ -290,15 +287,12 @@
 <p>An arrow whose input and result are both unknown cannot get its input type from its own body. Annotate the parameter or provide a type argument. Two arrows that require each other&rsquo;s result have the same problem.</p>
 <h2 id="read-an-interface-application">Read an interface application <a class="anchor" href="#read-an-interface-application" aria-label="Link to Read an interface application">#</a></h2>
 <p>The class names <code>Source&lt;int32&gt;</code>. When a function wants <code>Source&lt;T&gt;</code>, this declaration can supply <code>int32</code> for <code>T</code>.</p>
-<figure class="example" data-file="source.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">source.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download source.ts" title="Download source.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">read</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">T</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thermometer</span> <span class="k">implements</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -316,15 +310,12 @@
 <p>An interface value supplies its own type arguments. A class with the same method but no claim supplies none.</p>
 <h2 id="find-a-claim-inside-a-union">Find a claim inside a union <a class="anchor" href="#find-a-claim-inside-a-union" aria-label="Link to Find a claim inside a union">#</a></h2>
 <p>The argument can still identify <code>T</code> when the function also accepts absence. A bare <code>null</code> would need the caller to supply the type.</p>
-<figure class="example" data-file="maybe.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">maybe.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download maybe.ts" title="Download maybe.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">next</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">T</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Queue</span> <span class="k">implements</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -342,15 +333,12 @@
 </figure>
 <h2 id="read-a-bound-after-finding-the-class">Read a bound after finding the class <a class="anchor" href="#read-a-bound-after-finding-the-class" aria-label="Link to Read a bound after finding the class">#</a></h2>
 <p>The compiler first finds <code>S</code> from the argument. It can then look at the claim of that class to find the missing <code>T</code> in the bound.</p>
-<figure class="example" data-file="bound.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">bound.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download bound.ts" title="Download bound.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">read</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">T</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Gate</span> <span class="k">implements</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -367,15 +355,12 @@
 </figure>
 <h2 id="choose-among-several-claims">Choose among several claims <a class="anchor" href="#choose-among-several-claims" aria-label="Link to Choose among several claims">#</a></h2>
 <p>An interface can identify a unit even if none of its methods returns that unit&rsquo;s type. A class with two different claims cannot decide which unit the caller meant.</p>
-<figure class="example" data-file="many.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">many.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download many.ts" title="Download many.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Unit</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Batch</span> <span class="k">implements</span> <span class="nc">Unit</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Unit</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -392,15 +377,12 @@
  Compiler error</strong><pre tabindex="0">export function items(): int32 { return size(new Batch()); }
                                         ^ CALL06 The type arguments cannot be worked out from this call, or two inputs contradict each other. Several claims are possible. Write the type arguments in the call, as in make&lt;int32&gt;().</pre></div>
 <p>An additional argument can identify a single matching claim. When several remain, write the intended type argument. Equal claims count once after their type arguments have been filled in.</p>
-<figure class="example" data-file="one.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">one.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download one.ts" title="Download one.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Unit</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Batch</span> <span class="k">implements</span> <span class="nc">Unit</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Unit</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -415,15 +397,12 @@
 </figure>
 <h2 id="keep-a-choice-that-already-works">Keep a choice that already works <a class="anchor" href="#keep-a-choice-that-already-works" aria-label="Link to Keep a choice that already works">#</a></h2>
 <p>The compiler tries calls without reading claims first. Only when no candidate fits does it try again with claims. A claim never breaks an existing tie. Functions with <a href="/handbook/functions/rest/">remaining inputs</a> get their own two attempts after ordinary functions.</p>
-<figure class="example" data-file="choose.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">choose.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download choose.ts" title="Download choose.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">read</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">T</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Meter</span> <span class="k">implements</span> <span class="nc">Source</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
@@ -439,15 +418,12 @@
 </figure>
 <h2 id="read-a-size-from-a-declaration">Read a size from a declaration <a class="anchor" href="#read-a-size-from-a-declaration" aria-label="Link to Read a size from a declaration">#</a></h2>
 <p>A claim can also name a <a href="/handbook/generics/values/">static argument</a> or a <a href="/handbook/generics/type-constructors/">type constructor</a> directly. The compiler never has to invert a calculation to find them.</p>
-<figure class="example" data-file="size.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">size.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download size.ts" title="Download size.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Sized</span><span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">name</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -465,15 +441,12 @@
 </figure>
 <h2 id="find-a-type-constructor-in-a-claim">Find a type constructor in a claim <a class="anchor" href="#find-a-type-constructor-in-a-claim" aria-label="Link to Find a type constructor in a claim">#</a></h2>
 <p>Here the claim names <code>Box</code> directly. It gives <code>F</code> without asking the compiler to work backwards from a field of type <code>Box&lt;int32&gt;</code>.</p>
-<figure class="example" data-file="maker.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">maker.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download maker.ts" title="Download maker.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="p">{</span> item<span class="o">:</span> <span class="nc">T</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Maker</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="m">1</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nf">name</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span><span class="p">;</span> <span class="p">}</span>

@@ -267,15 +267,12 @@
 <article><p>When you make a list, its owner is responsible for keeping it alive and releasing it. A borrow gives a reader temporary access to that list. A move transfers responsibility to a new owner. Tsonic has no garbage collector that keeps the same object alive for two independent names. Even on a platform with garbage collection, the language checks who owns each value.</p>
 <h2 id="start-with-two-numbers">Start with two numbers <a class="anchor" href="#start-with-two-numbers" aria-label="Link to Start with two numbers">#</a></h2>
 <p>Assigning a number to a new variable copies its value. Changing the second variable leaves the first one alone.</p>
-<figure class="example" data-file="price.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">price.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download price.ts" title="Download price.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">prices</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> regular <span class="o">=</span> <span class="m">90</span><span class="p">;</span>
@@ -289,15 +286,12 @@
 <p>The same rule applies to booleans, strings and records made entirely of fields that allow implicit copying.</p>
 <h2 id="keep-a-list-in-one-place">Keep a list in one place <a class="anchor" href="#keep-a-list-in-one-place" aria-label="Link to Keep a list in one place">#</a></h2>
 <p>A list has one owner. A function can still read it many times. When the call ends, the owner can add another name.</p>
-<figure class="example" data-file="visits.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">visits.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download visits.ts" title="Download visits.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">count</span><span class="p">(</span>names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> names<span class="p">.</span>count<span class="p">;</span>
@@ -315,15 +309,12 @@
 <p>An input written <code>names: string[]</code> borrows the list for reading. To hand the whole list over, use <a href="/handbook/ownership/ownership/">move</a>.</p>
 <h2 id="transfer-a-value">Transfer a value <a class="anchor" href="#transfer-a-value" aria-label="Link to Transfer a value">#</a></h2>
 <p>Moving a list gives the destination ownership. The old name has no value left to read.</p>
-<figure class="example" data-file="queue.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">queue.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download queue.ts" title="Download queue.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> waiting<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s">&quot;Ira&quot;</span><span class="p">]</span><span class="p">;</span>
@@ -337,15 +328,12 @@
  Compiler error</strong><pre tabindex="0">return waiting.count;
        ^ LOCAL01 This binding may be uninitialized or already consumed.</pre></div>
 <p>Read the new owner. The transfer works even with <code>const</code> because it never changes the list&rsquo;s contents.</p>
-<figure class="example" data-file="seated.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">seated.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download seated.ts" title="Download seated.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> waiting<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s">&quot;Ira&quot;</span><span class="p">]</span><span class="p">;</span>
@@ -357,15 +345,12 @@
 </figure>
 <h2 id="decide-how-to-compare-two-values">Decide how to compare two values <a class="anchor" href="#decide-how-to-compare-two-values" aria-label="Link to Decide how to compare two values">#</a></h2>
 <p>For ordinary data, compare the fields that define equality for the problem. Here two seats with the same row and number describe the same booking location.</p>
-<figure class="example" data-file="seat.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">seat.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download seat.ts" title="Download seat.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Seat</span> <span class="o">=</span> <span class="p">{</span> row<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -382,15 +367,12 @@
 <p>Two independent devices with the same settings can still be different objects. A <a href="/handbook/ownership/reference/">reference class</a> gives each instance an identity that survives a move.</p>
 <h2 id="end-an-owners-lifetime">End an owner&rsquo;s lifetime <a class="anchor" href="#end-an-owners-lifetime" aria-label="Link to End an owner&amp;rsquo;s lifetime">#</a></h2>
 <p>A local owner that still holds a value at the end of its block releases it there. Here the temporary list ends in the inner block. Only a copied count leaves it.</p>
-<figure class="example" data-file="scope.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">scope.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download scope.ts" title="Download scope.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> saved<span class="o">:</span> <span class="kt">uint32</span><span class="p">;</span>

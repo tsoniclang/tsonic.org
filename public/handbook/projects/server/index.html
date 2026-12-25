@@ -266,15 +266,12 @@
 <p class="lead">Send a text file in an HTTP request and count its lines as the bytes arrive. Run the server and a client together on a free local port.</p>
 <article><h2 id="decide-where-a-line-ends">Decide where a line ends <a class="anchor" href="#decide-where-a-line-ends" aria-label="Link to Decide where a line ends">#</a></h2>
 <p>Count a line for each line feed. Also count a last line with no line feed. Empty input has zero lines. The <a href="/handbook/basics/characters/">character code</a> of a line feed is 10.</p>
-<figure class="example" data-file="lines.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">lines.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download lines.ts" title="Download lines.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">lines</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> count<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -289,15 +286,12 @@
 </figure>
 <h2 id="keep-the-count-across-pieces">Keep the count across pieces <a class="anchor" href="#keep-the-count-across-pieces" aria-label="Link to Keep the count across pieces">#</a></h2>
 <p>An <a href="/handbook/libraries/http/">HTTP request</a> can split the body in the middle of a line. In UTF-8 the byte 10 occurs only as a line feed. Count that byte as you go. Remember whether anything follows the latest line feed. A pair of carriage return and line feed still ends just one line.</p>
-<figure class="example" data-file="parts.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">parts.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download parts.ts" title="Download parts.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">splitLine</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> parts<span class="o">:</span> <span class="kt">uint8</span><span class="p">[</span><span class="p">]</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">[</span><span class="m">84</span><span class="p">,</span> <span class="m">101</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="m">97</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="m">82</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="m">105</span><span class="p">,</span> <span class="m">99</span><span class="p">,</span> <span class="m">101</span><span class="p">]</span><span class="p">]</span><span class="p">;</span>
@@ -316,15 +310,12 @@
 </figure>
 <h2 id="choose-the-route">Choose the route <a class="anchor" href="#choose-the-route" aria-label="Link to Choose the route">#</a></h2>
 <p>Accept <code>POST /lines</code>. Send 404 for any other path and 405 for a different method at this path. Read the request fields before passing the message on.</p>
-<figure class="example" data-file="route.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">route.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download route.ts" title="Download route.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">status</span><span class="p">(</span>method<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> path<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>path <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;/lines&quot;</span><span class="p">)</span> <span class="k">return</span> <span class="m">404</span><span class="p">;</span>
@@ -336,15 +327,12 @@
 </figure>
 <h2 id="serve-the-request">Serve the request <a class="anchor" href="#serve-the-request" aria-label="Link to Serve the request">#</a></h2>
 <p>Create a <a href="/handbook/modules/programs/">program</a> with the <a href="/handbook/modules/packages/">Node library</a>. Save the next two files under <code>src</code>, using <code>main.ts</code> as the entry. <code>input.values()</code> gives an <a href="/handbook/concurrency/async-sequences/">async sequence</a> of byte lists. The count survives each wait. The program needs no copy of the whole body.</p>
-<figure class="example" data-file="serve.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">serve.ts</span>
-<span class="project">lines</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download serve.ts" title="Download serve.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">IncomingMessage</span><span class="p">,</span> <span class="nc">ServerResponse</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:http&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -377,15 +365,12 @@
 </figure>
 <h2 id="run-the-client-and-server">Run the client and server <a class="anchor" href="#run-the-client-and-server" aria-label="Link to Run the client and server">#</a></h2>
 <p>Port zero asks the system for a free port. The client uses the resulting address for three requests. It sends a body only with POST. Read the status before handing the response to <code>text</code>. The <a href="/handbook/libraries/http/#close-after-a-wait">close after a wait</a> belongs on both the error and success paths.</p>
-<figure class="example" data-file="main.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">main.ts</span>
-<span class="project">lines</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download main.ts" title="Download main.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> createServer<span class="p">,</span> request<span class="p">,</span> <span class="nc">RequestOptions</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:http&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> text <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:stream/consumers&quot;</span><span class="p">;</span>

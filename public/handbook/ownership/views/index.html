@@ -266,15 +266,12 @@
 <p class="lead">A class can hold a borrow in a field. The resulting value is called a view because it depends on storage that belongs to someone else.</p>
 <article><h2 id="read-through-a-field">Read through a field <a class="anchor" href="#read-through-a-field" aria-label="Link to Read through a field">#</a></h2>
 <p>Write <code>borrow&lt;T&gt;</code> for a field that reads another place. The constructor binds the field to the caller&rsquo;s value.</p>
-<figure class="example" data-file="display.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">display.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download display.ts" title="Download display.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> source<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -295,15 +292,12 @@
 <p>A direct borrow cannot be a record field or a type argument. A class can name the borrow and its <a href="/handbook/ownership/origins/">origin</a> together. That class can then be stored inside other values.</p>
 <h2 id="keep-the-source-available">Keep the source available <a class="anchor" href="#keep-the-source-available" aria-label="Link to Keep the source available">#</a></h2>
 <p>The borrow in the display stays live until the last use of the display that needs it. Writing the source before then conflicts with that read.</p>
-<figure class="example" data-file="conflict.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">conflict.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download conflict.ts" title="Download conflict.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> source<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -323,15 +317,12 @@
  Compiler error</strong><pre tabindex="0">return panel.source;
        ^ LOAN02 This access conflicts with a loan that is still live.</pre></div>
 <p>Read first and save an independent value if the original must change.</p>
-<figure class="example" data-file="save.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">save.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download save.ts" title="Download save.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">readonly</span> source<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -350,15 +341,12 @@
 </figure>
 <h2 id="store-permission-to-change-a-place">Store permission to change a place <a class="anchor" href="#store-permission-to-change-a-place" aria-label="Link to Store permission to change a place">#</a></h2>
 <p>A field declared with <code>mut</code> holds exclusive access. A write through the field changes the original. The caller needs writable access to the view too.</p>
-<figure class="example" data-file="edit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">edit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download edit.ts" title="Download edit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Editor</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    slot<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -380,15 +368,12 @@
 <p>Assigning through <code>slot</code> updates the number. It never redirects that field to a different number. A view holding exclusive access cannot be copied.</p>
 <h2 id="name-the-source-in-each-constructor">Name the source in each constructor <a class="anchor" href="#name-the-source-in-each-constructor" aria-label="Link to Name the source in each constructor">#</a></h2>
 <p>A field can name its source in the constructor inputs. With several constructors the name applies to each one that has that parameter. Another constructor must have a unique eligible input.</p>
-<figure class="example" data-file="choice.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">choice.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download choice.ts" title="Download choice.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> current<span class="o">&gt;</span><span class="p">;</span>
@@ -408,15 +393,12 @@
 <div class="outcome"><code>read()</code> <span>gives</span> <samp>7</samp></div>
 </figure>
 <p>A name must appear in at least one constructor. Change the origin to <code>current</code> in this class so it matches the parameter in the previous example.</p>
-<figure class="example" data-file="unknown.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">unknown.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download unknown.ts" title="Download unknown.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Screen</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> reading<span class="o">&gt;</span><span class="p">;</span>
@@ -430,15 +412,12 @@
                      ^ ORIGIN01 It has to be clear from which input something borrowed comes. Name an input that is borrowed or that can hold a borrow, and name it once.</pre></div>
 <h2 id="preserve-the-callers-source">Preserve the caller&rsquo;s source <a class="anchor" href="#preserve-the-callers-source" aria-label="Link to Preserve the caller&amp;rsquo;s source">#</a></h2>
 <p>A function can read through a borrowed display. Replacing the caller&rsquo;s display with one tied to a different input would change the caller&rsquo;s lifetime requirements, even if the function threw afterwards.</p>
-<figure class="example" data-file="redirect.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">redirect.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download redirect.ts" title="Download redirect.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -455,15 +434,12 @@
  Compiler error</strong><pre tabindex="0">display = new Display(next);
           ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre></div>
 <p>Return a new display so the caller can see its origin.</p>
-<figure class="example" data-file="fresh.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">fresh.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download fresh.ts" title="Download fresh.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Display</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    value<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -485,15 +461,12 @@
 <p>A borrow of the display itself also needs that display to stay alive. Moving a view can carry its access to the original data onward. Borrowing a view that holds exclusive access lets you <a href="/handbook/ownership/places/#lend-part-of-a-writable-input-again">borrow through it</a> only while the parent permission lasts.</p>
 <h2 id="keep-the-lifetime-through-a-container">Keep the lifetime through a container <a class="anchor" href="#keep-the-lifetime-through-a-container" aria-label="Link to Keep the lifetime through a container">#</a></h2>
 <p>Moving a view into a record keeps the source borrowed. Moving the enclosing record transfers that dependency along with the view.</p>
-<figure class="example" data-file="container.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">container.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download container.ts" title="Download container.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Gauge</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    reading<span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -512,15 +485,12 @@
 <p>The same rule follows actual fields through generic classes and collections. A type parameter that no field uses stores nothing. If cleanup reads a view, its source must last through that cleanup. A local borrow cannot be put into a long-lived reference object or a <a href="/handbook/concurrency/shared/">shared owner</a>.</p>
 <h2 id="edit-a-pair-of-balances">Edit a pair of balances <a class="anchor" href="#edit-a-pair-of-balances" aria-label="Link to Edit a pair of balances">#</a></h2>
 <p>A transfer can hold permission to change two amounts without owning either account. The bank keeps the accounts. After the last operation on the transfer it can read both updated balances.</p>
-<figure class="example" data-file="transfer.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">transfer.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download transfer.ts" title="Download transfer.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Account</span> <span class="o">=</span> <span class="p">{</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

@@ -266,15 +266,12 @@
 <p class="lead">The compiler looks for a declaration that fits all the arguments. If more than one fits, it compares them one argument at a time.</p>
 <article><h2 id="prefer-an-exact-match">Prefer an exact match <a class="anchor" href="#prefer-an-exact-match" aria-label="Link to Prefer an exact match">#</a></h2>
 <p>First the name, visibility, number of inputs and written type arguments put limits on the choices. The compiler works out missing type arguments and checks their bounds. Here both functions take the number, but one matches its exact type.</p>
-<figure class="example" data-file="exact.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">exact.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download exact.ts" title="Download exact.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">show</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;either&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">show</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;number&quot;</span><span class="p">;</span> <span class="p">}</span>
@@ -288,15 +285,12 @@
 <p>A match through a union and a match through an implemented <a href="/handbook/types/interfaces/">interface</a> have the same lower rank. An arrow that leaves off inputs ranks below both. Among such arrows, omitting fewer inputs wins.</p>
 <h2 id="fix-a-numeric-choice">Fix a numeric choice <a class="anchor" href="#fix-a-numeric-choice" aria-label="Link to Fix a numeric choice">#</a></h2>
 <p>For a written number the default type wins when it fits. For <code>10</code> that type is <code>int32</code>. Here only two other types are available, and neither wins.</p>
-<figure class="example" data-file="wide.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">wide.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download wide.ts" title="Download wide.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">width</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int16</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;signed&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">width</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">uint16</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;unsigned&quot;</span><span class="p">;</span> <span class="p">}</span>
@@ -309,15 +303,12 @@
  Compiler error</strong><pre tabindex="0">export function field(): string { return width(10); }
                                          ^ CALL04 No single overload is a better match than all the others.</pre></div>
 <p>The message lists the tied declarations. Supply an input with a type. Reordering the declarations or changing the expected result cannot break a tie.</p>
-<figure class="example" data-file="explicit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">explicit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download explicit.ts" title="Download explicit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">width</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int16</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;signed&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">width</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">uint16</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;unsigned&quot;</span><span class="p">;</span> <span class="p">}</span>
@@ -328,15 +319,12 @@
 </figure>
 <h2 id="compare-all-arguments">Compare all arguments <a class="anchor" href="#compare-all-arguments" aria-label="Link to Compare all arguments">#</a></h2>
 <p>To win, a declaration must do at least as well for every input and better for at least one. A better match on the left cannot cancel a worse one on the right.</p>
-<figure class="example" data-file="cross.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">cross.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download cross.ts" title="Download cross.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">rate</span><span class="p">(</span>days<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> km<span class="o">:</span> <span class="kt">int16</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">10</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">rate</span><span class="p">(</span>days<span class="o">:</span> <span class="kt">int16</span><span class="p">,</span> km<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">20</span><span class="p">;</span> <span class="p">}</span>
@@ -351,15 +339,12 @@
 <p>Choose the first with <code>rate(2, int16(6))</code>. A value that already has a numeric type keeps it through selection.</p>
 <h2 id="compare-collections">Compare collections <a class="anchor" href="#compare-collections" aria-label="Link to Compare collections">#</a></h2>
 <p>An array literal has a grade for each element and one for the collection. A fixed array wins over a list or a slice when all the elements match equally well. A list and a slice tie.</p>
-<figure class="example" data-file="pair.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">pair.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download pair.ts" title="Download pair.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kindOf</span><span class="p">(</span>items<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;list&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">kindOf</span><span class="p">(</span>items<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="m">2</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;pair&quot;</span><span class="p">;</span> <span class="p">}</span>
@@ -371,15 +356,12 @@
 <p>With <a href="/handbook/functions/rest/">remaining arguments</a> the call supplies individual items. Only those arguments count, so the collected array gives no preference.</p>
 <h2 id="try-a-fixed-signature-first">Try a fixed signature first <a class="anchor" href="#try-a-fixed-signature-first" aria-label="Link to Try a fixed signature first">#</a></h2>
 <p>A declaration collecting the remaining arguments is considered only if no ordinary signature fits. Within each group the compiler tries inference without <a href="/handbook/generics/claims/">claims</a> before using them. A claim never settles a tie.</p>
-<figure class="example" data-file="fixed.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">fixed.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download fixed.ts" title="Download fixed.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">pack</span><span class="p">(</span>item<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;single&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">pack</span><span class="p">(</span><span class="p">.</span><span class="p">.</span><span class="p">.</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;batch&quot;</span><span class="p">;</span> <span class="p">}</span>
@@ -391,15 +373,12 @@
 </figure>
 <h2 id="test-the-input-on-each-visit">Test the input on each visit <a class="anchor" href="#test-the-input-on-each-visit" aria-label="Link to Test the input on each visit">#</a></h2>
 <p>One call has to select the same function every time through a loop. Here a known number identifies a duplicate order and stops processing. The other overload accepts an absent number and can return.</p>
-<figure class="example" data-file="duplicate.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">duplicate.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download duplicate.ts" title="Download duplicate.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">reject</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">never</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">`Duplicate ${id}`</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">reject</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -418,15 +397,12 @@
  Compiler error</strong><pre tabindex="0">reject(id);
 ^ LOOP02 Loop-dependent choices do not converge on a consistent operation.</pre></div>
 <p>The initial test is outside the loop. To rely on it again, the compiler would have to assume that <code>reject</code> never returns. That is exactly what the choice of overload has to decide. Test inside the loop so every visit supplies its own evidence.</p>
-<figure class="example" data-file="guard.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">guard.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download guard.ts" title="Download guard.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">reject</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">never</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">`Duplicate ${id}`</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">reject</span><span class="p">(</span>id<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -444,15 +420,12 @@
 </figure>
 <h2 id="keep-a-generic-choice">Keep a generic choice <a class="anchor" href="#keep-a-generic-choice" aria-label="Link to Keep a generic choice">#</a></h2>
 <p>A type parameter stands for every type its bound allows. A call in a generic body must work for all of them. Putting a particular type into that body later cannot change the chosen function.</p>
-<figure class="example" data-file="generic.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">generic.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download generic.ts" title="Download generic.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> label<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;general&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">label</span><span class="p">(</span>item<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;integer&quot;</span><span class="p">;</span> <span class="p">}</span>

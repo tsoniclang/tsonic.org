@@ -266,15 +266,12 @@
 <p class="lead">Read an arithmetic expression one token at a time. Evaluate multiplication and division before addition and use parentheses to change the order.</p>
 <article><h2 id="read-a-number">Read a number <a class="anchor" href="#read-a-number" aria-label="Link to Read a number">#</a></h2>
 <p>The calculator accepts whole numbers, spaces, addition, subtraction, multiplication, division and parentheses. A parser reads the text and decides which operation to perform. Start with the digits of one number.</p>
-<figure class="example" data-file="number.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">number.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download number.ts" title="Download number.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">first</span><span class="p">(</span>input<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> digits <span class="o">=</span> <span class="o">/</span><span class="o">^</span><span class="p">[</span><span class="m">0</span><span class="o">-</span><span class="m">9</span><span class="p">]</span><span class="o">+</span><span class="o">/</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span>input<span class="p">)</span><span class="p">;</span>
@@ -288,15 +285,12 @@
 </figure>
 <h2 id="keep-the-next-position">Keep the next position <a class="anchor" href="#keep-the-next-position" aria-label="Link to Keep the next position">#</a></h2>
 <p>A <a href="/handbook/basics/characters/">position</a> remembers where to read next. <code>after</code> advances past a particular string or gives <code>null</code> if it is absent. Here the function reads an operator and returns the rest of the expression.</p>
-<figure class="example" data-file="plus.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">plus.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download plus.ts" title="Download plus.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">afterPlus</span><span class="p">(</span>input<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> next <span class="o">=</span> input<span class="p">.</span>start<span class="p">.</span><span class="nf">after</span><span class="p">(</span><span class="s">&quot;+&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -308,15 +302,12 @@
 </figure>
 <h2 id="decide-which-operation-comes-first">Decide which operation comes first <a class="anchor" href="#decide-which-operation-comes-first" aria-label="Link to Decide which operation comes first">#</a></h2>
 <p>In <code>2 + 3 * 4</code>, the second term is the whole product <code>3 * 4</code>. An expression adds or subtracts terms. Each term combines factors by multiplication or <a href="/handbook/basics/arithmetic/">integer division</a>. Division drops a fractional part towards zero. A factor is a number or another expression in parentheses.</p>
-<figure class="example" data-file="order.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">order.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download order.ts" title="Download order.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">amount</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> firstTerm <span class="o">=</span> <span class="m">2</span><span class="p">;</span>
@@ -328,15 +319,12 @@
 </figure>
 <h2 id="write-one-method-for-each-level">Write one method for each level <a class="anchor" href="#write-one-method-for-each-level" aria-label="Link to Write one method for each level">#</a></h2>
 <p>Save the following files under <code>src</code> of a <a href="/handbook/modules/programs/">program</a> with the <a href="/handbook/libraries/globals/">globals library</a>. The parser holds the input and its current position. Each method that consumes text takes <a href="/handbook/types/methods/">write access</a> to the parser.</p>
-<figure class="example" data-file="calculator.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">calculator.ts</span>
-<span class="project">calculate</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download calculator.ts" title="Download calculator.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Parser</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">readonly</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
@@ -440,15 +428,12 @@
 <p>When <code>factor</code> sees an opening parenthesis, it calls <code>expression</code> again. This <a href="/handbook/functions/recursion/">recursion</a> consumes the inner expression before checking the closing parenthesis. A missing operand throws before the loop can repeat without advancing. <code>read</code> checks the end so that <code>12 apples</code> cannot give a result of 12.</p>
 <h2 id="run-valid-and-invalid-expressions">Run valid and invalid expressions <a class="anchor" href="#run-valid-and-invalid-expressions" aria-label="Link to Run valid and invalid expressions">#</a></h2>
 <p>Use <code>main.ts</code> as the entry file. Each call starts a fresh parser. A mistake in one expression leaves the next one available to calculate. Positions start at one and count <a href="/handbook/basics/characters/">characters</a>, including spaces. A missing final token points one past the last character. A division by zero points to the slash, even if a calculation produced the zero.</p>
-<figure class="example" data-file="main.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">main.ts</span>
-<span class="project">calculate</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download main.ts" title="Download main.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> calculate <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./calculator.ts&quot;</span><span class="p">;</span>

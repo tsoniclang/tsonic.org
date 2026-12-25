@@ -266,15 +266,12 @@
 <p class="lead">A tree has a root and a list of children at each node. Make each node own its children when every child has one parent.</p>
 <article><h2 id="store-a-list-of-children">Store a list of children <a class="anchor" href="#store-a-list-of-children" aria-label="Link to Store a list of children">#</a></h2>
 <p>A catalogue section has a name and zero or more sections inside it. The <a href="/handbook/collections/lists/">list</a> holds its elements in separate storage, so the class can contain a list of its own type. A section without children is called a leaf.</p>
-<figure class="example" data-file="section.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">section.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download section.ts" title="Download section.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Section</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
@@ -297,15 +294,12 @@
 <p>Each new section starts with its own empty list. A fixed field containing another whole section of the same type would require another such field inside it, without end. A list avoids that <a href="/handbook/types/records/">size problem</a>.</p>
 <h2 id="attach-a-branch">Attach a branch <a class="anchor" href="#attach-a-branch" aria-label="Link to Attach a branch">#</a></h2>
 <p>If a child already has a name in the program, <a href="/handbook/ownership/ownership/">move</a> it into the parent&rsquo;s list. Each section has only one owner. The compiler refuses a later use through the old variable.</p>
-<figure class="example" data-file="section.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">section.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download section.ts" title="Download section.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Section</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    children<span class="o">:</span> <span class="nc">Section</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
@@ -325,15 +319,12 @@
  Compiler error</strong><pre tabindex="0">return child.children.count;
        ^ LOCAL01 This binding may be uninitialized or already consumed.</pre></div>
 <p>Read the branch through the parent once it belongs to the tree.</p>
-<figure class="example" data-file="section.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">section.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download section.ts" title="Download section.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Section</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    children<span class="o">:</span> <span class="nc">Section</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
@@ -352,15 +343,12 @@
 </figure>
 <h2 id="count-every-item">Count every item <a class="anchor" href="#count-every-item" aria-label="Link to Count every item">#</a></h2>
 <p>A <a href="/handbook/functions/recursion/">recursive function</a> calls itself on a smaller part of the tree. A leaf has no children to visit, so it returns its own stock. At a branch, add the result of each child. The function only reads its input, so each visit leaves the original tree in place.</p>
-<figure class="example" data-file="inventory.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">inventory.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download inventory.ts" title="Download inventory.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Section</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    stock<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -394,15 +382,12 @@
 <h2 id="print-paths-for-the-leaves">Print paths for the leaves <a class="anchor" href="#print-paths-for-the-leaves" aria-label="Link to Print paths for the leaves">#</a></h2>
 <p>A visitor can carry a value from the parent down to its children. Here each call adds the current section to a path. Only leaves add a line to the shared result. The <a href="/handbook/ownership/ownership/">borrow for change</a> passes through one recursive call at a time.</p>
 <p>The depth of the tree determines how many calls can be active at once. For data with arbitrary depth, consider a <a href="/handbook/collections/editing/#take-out-a-value">list used as a stack</a>. A child shared by several parents calls for a different ownership model, such as <a href="/handbook/concurrency/shared/">Shared</a>.</p>
-<figure class="example" data-file="paths.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">paths.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download paths.ts" title="Download paths.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Section</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>

@@ -1,12 +1,9 @@
 {{- $data := .Attributes -}}
-{{- $file := $data.file -}}
-<figure class="example"{{ with $file }} data-file="{{ . }}"{{ end }}>
+<figure class="example">
 <figcaption>
 <span class="kind">{{ .Type | upper }}</span>
-{{ with $file }}<span class="file">{{ . }}</span>{{ end }}
-{{ with $data.project }}<span class="project">{{ . }}</span>{{ end }}
-<div class="actions"><button data-copy title="Copy code">{{ partial "icon.html" "copy" }}<span>Copy</span></button>
-{{ with $file }}<button data-download aria-label="Download {{ . }}" title="Download {{ . }}">{{ partial "icon.html" "download" }}</button>{{ end }}</div>
+{{ if and $data.project $data.file }}<span class="file">{{ $data.file }}</span>{{ end }}
+<button data-copy title="Copy code">{{ partial "icon.html" "copy" }}<span>Copy</span></button>
 </figcaption>
 {{ highlight (printf "%s\n" .Inner) .Type "" }}
 {{- if $data.call }}

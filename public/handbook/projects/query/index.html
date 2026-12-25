@@ -266,15 +266,12 @@
 <p class="lead">Write one condition to filter a list of products and to prepare a query for the same rows in a database.</p>
 <article><h2 id="write-a-condition-for-the-shop">Write a condition for the shop <a class="anchor" href="#write-a-condition-for-the-shop" aria-label="Link to Write a condition for the shop">#</a></h2>
 <p>A shop needs products with at least five units in stock. Put the comparison in an <a href="/handbook/functions/arrows/">arrow function</a>. The caller supplies both the row and the limit. A product exactly at the limit qualifies.</p>
-<figure class="example" data-file="shop.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">shop.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download shop.ts" title="Download shop.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Product</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> stock<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -292,15 +289,12 @@
 </figure>
 <h2 id="choose-the-database-result">Choose the database result <a class="anchor" href="#choose-the-database-result" aria-label="Link to Choose the database result">#</a></h2>
 <p>A database query has a fixed part, the SQL text, and a value for each question mark. Keep the value separate. A caller can change the threshold without changing the SQL text.</p>
-<figure class="example" data-file="query.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">query.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download query.ts" title="Download query.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Query</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> value<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -317,15 +311,12 @@
 <p>The same rule applies to a product already in memory. Writing the comparison in two places risks changing just one of them. Instead, start with a single arrow written at the call.</p>
 <h2 id="inspect-the-operation">Inspect the operation <a class="anchor" href="#inspect-the-operation" aria-label="Link to Inspect the operation">#</a></h2>
 <p>An <a href="/handbook/compile-time/expressions/">ast parameter</a> gives the compiler the structure of the arrow. A comparison is an <code>OperationAst</code>. Its name distinguishes the direction and whether equality counts.</p>
-<figure class="example" data-file="operator.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">operator.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download operator.ts" title="Download operator.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Product</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> stock<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -346,15 +337,12 @@
 </figure>
 <h2 id="limit-the-forms-that-have-a-translation">Limit the forms that have a translation <a class="anchor" href="#limit-the-forms-that-have-a-translation" aria-label="Link to Limit the forms that have a translation">#</a></h2>
 <p>This project handles the two integer columns <code>stock</code> and <code>cents</code>. It accepts <code>&gt;=</code> and <code>&lt;=</code>. If an arrow asks for a different operation, stop with a message during compilation.</p>
-<figure class="example" data-file="unsupported.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">unsupported.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download unsupported.ts" title="Download unsupported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="kt">symbol</span><span class="p">(</span>node<span class="o">:</span> <span class="nc">ExpressionAst</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">OperationAst</span><span class="o">&gt;</span><span class="p">(</span>node<span class="p">)</span><span class="p">)</span> <span class="p">{</span>
@@ -379,15 +367,12 @@
        ^ CONST04 found Throw A required compile-time evaluation failed. Use &gt;= or &lt;=</pre></div>
 <h2 id="translate-both-sides">Translate both sides <a class="anchor" href="#translate-both-sides" aria-label="Link to Translate both sides">#</a></h2>
 <p>Put the next two files under <code>src</code> of a <a href="/handbook/modules/programs/">program</a>. The left side must read a field of input 0, the product. The right side must read input 1, the threshold. The checks reject a reversed comparison or a calculation on either input. The translator returns only column names and symbols it recognizes.</p>
-<figure class="example" data-file="filter.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">filter.ts</span>
-<span class="project">query</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download filter.ts" title="Download filter.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">type</span> <span class="nc">Product</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> stock<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Comparison</span> <span class="o">=</span> <span class="p">{</span> column<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="kt">symbol</span><span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="p">;</span>
@@ -443,15 +428,12 @@
 <p><code>comptime</code> supplies the description for the SQL. <a href="/handbook/compile-time/code/">code</a> builds a function from the same description and checks it against the given type. Only the product and limit enter that function at run time. Keep the program&rsquo;s values out of both generated source and SQL text.</p>
 <h2 id="run-both-comparisons">Run both comparisons <a class="anchor" href="#run-both-comparisons" aria-label="Link to Run both comparisons">#</a></h2>
 <p>Install the <a href="/handbook/libraries/globals/">globals library</a> and choose <code>src/main.ts</code> as the entry. The program runs the in-memory filter. It prints the SQL and the value a database driver would bind to the question mark. It needs no database connection.</p>
-<figure class="example" data-file="main.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">main.ts</span>
-<span class="project">query</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download main.ts" title="Download main.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> select<span class="p">,</span> <span class="k">type</span> <span class="nc">Product</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./filter.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
