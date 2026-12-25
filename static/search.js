@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })).filter(item => item.heading);
     let current;
     function follow() {
-        const next = (outline.findLast(item => item.heading.getBoundingClientRect().top < 105) || outline[0])?.link;
+        const next = (outline.findLast(item => item.heading.getBoundingClientRect().top < document.querySelector("header").offsetHeight + 80) || outline[0])?.link;
         if (next === current) return;
         current?.removeAttribute("aria-current");
         next?.setAttribute("aria-current", "location");

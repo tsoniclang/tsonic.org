@@ -8,14 +8,11 @@
 <div class="actions"><button data-copy title="Copy code">{{ partial "icon.html" "copy" }}<span>Copy</span></button>
 {{ with $file }}<button data-download aria-label="Download {{ . }}" title="Download {{ . }}">{{ partial "icon.html" "download" }}</button>{{ end }}</div>
 </figcaption>
-{{- $source := .Inner -}}
-{{- if and (not $file) (eq .Type "ts") -}}
-{{- $parts := split .Inner "// ---\n" -}}
-{{- $source = index $parts (sub (len $parts) 1) -}}
-{{- end -}}
-{{ highlight (printf "%s\n" $source) .Type "" }}
+{{ highlight (printf "%s\n" .Inner) .Type "" }}
 {{- if $data.call }}
-<div class="outcome"><code>{{ $data.call }}</code> {{ if $data.throws }}<span>throws</span> <samp>{{ $data.throws }}</samp>{{ else }}<span>gives</span> <samp>{{ $data.gives }}</samp>{{ end }}</div>
+<div class="outcome{{ if $data.throws }} refused{{ end }}"><code>{{ $data.call }}</code> {{ if $data.throws }}<span>throws</span> <samp>{{ $data.throws }}</samp>{{ else }}<span>gives</span> <samp>{{ $data.gives }}</samp>{{ end }}</div>
+{{- else if isset $data "prints" }}
+<div class="outcome"><span>prints</span> <samp>{{ if $data.prints }}{{ replace $data.prints "\\n" "\n" }}{{ else }}nothing{{ end }}</samp></div>
 {{- else if $data.result }}<div class="outcome">{{ partial "icon.html" "check" }} Compiles</div>
 {{- else if $data.refused }}<div class="outcome refused">{{ partial "icon.html" "error" }} Refused <samp>{{ $data.refused }}</samp></div>
 {{- end }}

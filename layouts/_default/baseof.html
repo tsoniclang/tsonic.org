@@ -1,10 +1,12 @@
+{{- $page := . -}}
+{{- if .IsHome }}{{ $page = .Site.GetPage "/handbook/start/overview/" }}{{ end -}}
 <!doctype html>
 <html lang="{{ .Site.LanguageCode }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ .Title }}{{ if not .IsHome }} · Tsonic{{ end }}</title>
-{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+{{ with $page.Description }}<meta name="description" content="{{ . }}">{{ end }}
 <link rel="icon" href="{{ relURL "favicon.svg" }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ relURL "style.css" }}">
 <script src="{{ relURL "search.js" }}"></script>
@@ -21,16 +23,16 @@
 </div></header>
 <div class="layout">
 <div id="shade" hidden></div>
-<nav id="chapters" aria-label="Handbook chapters">{{ partial "contents.html" . }}</nav>
+<nav id="chapters" aria-label="Handbook chapters">{{ partial "contents.html" $page }}</nav>
 <main id="article" tabindex="-1">
-{{ block "main" . }}{{ end }}
+{{ block "main" $page }}{{ end }}
 </main>
 <aside aria-label="Page outline and references">
-{{ with .TableOfContents }}<h2>On this page</h2>{{ . }}{{ end }}
-{{ with .Params.spec }}<section class="references"><h2>Specification</h2>
-{{ range . }}<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/{{ . }}">{{ replaceRE "^[0-9]+-" "" (path.BaseName .) | lower | humanize }} {{ partial "icon.html" "external" }}</a>{{ end }}
+{{ with $page.TableOfContents }}<h2>On this page</h2>{{ . }}{{ end }}
+{{ with $page.Params.spec }}<section class="references"><h2>Specification</h2>
+{{ range . }}<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/{{ . }}">{{ if eq . "HLD.md" }}High-level design{{ else }}{{ replaceRE "^[0-9]+-" "" (path.BaseName .) | lower | humanize }}{{ end }} {{ partial "icon.html" "external" }}</a>{{ end }}
 </section>{{ end }}
-{{ with .Params.editURL }}<a class="source" href="{{ . }}">Page source {{ partial "icon.html" "external" }}</a>{{ end }}
+{{ with $page.Params.editURL }}<a class="source" href="{{ . }}">Page source {{ partial "icon.html" "external" }}</a>{{ end }}
 </aside>
 </div>
 <dialog id="finder" aria-label="Search handbook">
