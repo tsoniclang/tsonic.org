@@ -266,15 +266,12 @@
 <p class="lead">A library can inspect one type at compile time and generate operations for its fields. The running program then uses ordinary field access on each value.</p>
 <article><h2 id="choose-an-operation-for-each-type">Choose an operation for each type <a class="anchor" href="#choose-an-operation-for-each-type" aria-label="Link to Choose an operation for each type">#</a></h2>
 <p>The helper below produces a function for a list or a fixed array. A list needs a read of its current count. A fixed array already has a length in its type.</p>
-<figure class="example" data-file="length.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">length.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download length.ts" title="Download length.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -304,15 +301,12 @@
 <p>The compiler checks <code>length</code> with the declared function type. Once <code>T</code> is known, it checks the generated arrow with that particular type. The two calls produce different bodies.</p>
 <h2 id="stop-when-a-type-cannot-be-handled">Stop when a type cannot be handled <a class="anchor" href="#stop-when-a-type-cannot-be-handled" aria-label="Link to Stop when a type cannot be handled">#</a></h2>
 <p>Throw a clear error in the helper when its input has the wrong form. The compiler reports it at the request. This prevents a missing case from silently producing a wrong answer.</p>
-<figure class="example" data-file="unsupported.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">unsupported.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download unsupported.ts" title="Download unsupported.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">size</span><span class="p">(</span><span class="k">type</span><span class="o">:</span> <span class="nc">TypeAst</span><span class="p">)</span><span class="o">:</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">is</span><span class="o">&lt;</span><span class="nc">ListType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">type</span><span class="p">)</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Expected a list&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -331,15 +325,12 @@
              ^ CONST04 found Throw A required compile-time evaluation failed. Expected a list</pre></div>
 <h2 id="give-an-unnamed-type-a-local-name">Give an unnamed type a local name <a class="anchor" href="#give-an-unnamed-type-a-local-name" aria-label="Link to Give an unnamed type a local name">#</a></h2>
 <p>Put references from the description into <code>types</code>. The names before the arrow correspond to those references in order. Here <code>Column</code> stands for the exact type of the first field, even though the field type has no alias.</p>
-<figure class="example" data-file="column.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">column.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download column.ts" title="Download column.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Row</span> <span class="o">=</span> <span class="p">{</span> items<span class="o">:</span> <span class="p">{</span> price<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
@@ -363,15 +354,12 @@
 <p>The generated function has fixed types. Its leading names do not introduce generic parameters. Use parentheses around its inputs when supplying names. A duplicate name, a name already visible here or a different number of names and references gives <code>CODE05</code>.</p>
 <h2 id="check-the-number-of-names">Check the number of names <a class="anchor" href="#check-the-number-of-names" aria-label="Link to Check the number of names">#</a></h2>
 <p>This text introduces <code>Column</code> without supplying a reference. Supply the reference as above or leave out the name when the text never uses it.</p>
-<figure class="example" data-file="names.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">names.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download names.ts" title="Download names.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="kt">number</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> read <span class="o">=</span> code<span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">{</span>
@@ -388,15 +376,12 @@
              ^ CODE05 The names in &lt; and &gt; do not fit the types of this `code`. Write one name in &lt; and &gt; for each type that `code` gets.</pre></div>
 <h2 id="write-a-csv-file-from-a-record">Write a CSV file from a record <a class="anchor" href="#write-a-csv-file-from-a-record" aria-label="Link to Write a CSV file from a record">#</a></h2>
 <p>A spreadsheet needs one heading for each field and one cell for each value in the same order. The <a href="/handbook/compile-time/fields/">record description</a> supplies both. The compiler builds the header and chooses how to write each field. The program supplies the actual data.</p>
-<figure class="example" data-file="csv.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">csv.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download csv.ts" title="Download csv.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -450,15 +435,12 @@
 <h2 id="follow-generated-calls">Follow generated calls <a class="anchor" href="#follow-generated-calls" aria-label="Link to Follow generated calls">#</a></h2>
 <p>A generated body can call a generic helper that itself needs a generated function. The compiler processes newly requested bodies in rounds. It reuses a request for the same location and enclosing application. Different locations have distinct bodies even when the text matches.</p>
 <p>A shop groups daily receipts by till. A till contains a list of amounts in cents. Generate a loop for each layer of lists. One amount needs no loop.</p>
-<figure class="example" data-file="tills.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">tills.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download tills.ts" title="Download tills.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Source</span> <span class="o">=</span> <span class="p">{</span> text<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> types<span class="o">:</span> <span class="nc">TypeReference</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

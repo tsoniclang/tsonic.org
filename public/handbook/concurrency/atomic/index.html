@@ -266,15 +266,12 @@
 <p class="lead">Store one integer or boolean so that a reader always gets a complete value.</p>
 <article><h2 id="set-a-flag">Set a flag <a class="anchor" href="#set-a-flag" aria-label="Link to Set a flag">#</a></h2>
 <p>An <code>Atomic&lt;T&gt;</code> holds one value. Call <code>store</code> to change the value and <code>load</code> to read it. Each operation is a single step from the point of view of other threads.</p>
-<figure class="example" data-file="stop.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">stop.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download stop.ts" title="Download stop.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">stop</span><span class="p">(</span>requested<span class="o">:</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    requested<span class="p">.</span><span class="nf">store</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="p">;</span>
@@ -291,15 +288,12 @@
 <p>The <code>const</code> keeps the same cell. Its methods can still change the value inside. There is no direct access to that storage. Every reader goes through <code>load</code>. On JavaScript the program starts on a <a href="/handbook/concurrency/threads/">single thread</a>.</p>
 <h2 id="choose-a-supported-type">Choose a supported type <a class="anchor" href="#choose-a-supported-type" aria-label="Link to Choose a supported type">#</a></h2>
 <p>Use a boolean or integer. A floating point value in an atomic cell is refused.</p>
-<figure class="example" data-file="temperature.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">temperature.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download temperature.ts" title="Download temperature.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sensor</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> reading <span class="o">=</span> <span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">float64</span><span class="o">&gt;</span><span class="p">(</span><span class="m">18.5</span><span class="p">)</span><span class="p">;</span>
@@ -311,15 +305,12 @@
  Compiler error</strong><pre tabindex="0">const reading = new Atomic&lt;float64&gt;(18.5);
                            ^ RESOURCE01 Check the resource type, payload and construction arguments.</pre></div>
 <p>For a reading rounded to tenths, store that whole number of tenths. If the application needs the floating point value itself, use a <a href="/handbook/concurrency/locks/">mutex</a>.</p>
-<figure class="example" data-file="temperature.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">temperature.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download temperature.ts" title="Download temperature.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">temperature</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">float64</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> tenths <span class="o">=</span> <span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">185</span><span class="p">)</span><span class="p">;</span>
@@ -330,15 +321,12 @@
 </figure>
 <h2 id="share-a-reading">Share a reading <a class="anchor" href="#share-a-reading" aria-label="Link to Share a reading">#</a></h2>
 <p>For more than one owner, put the cell in <a href="/handbook/concurrency/shared/"><code>Shared</code></a>. A copy of the handle refers to the same cell. This example has a writer and a reader in one function.</p>
-<figure class="example" data-file="progress.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">progress.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download progress.ts" title="Download progress.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">latest</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> writer <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
@@ -352,15 +340,12 @@
 <p>Threads observe atomic operations in one order consistent with each thread&rsquo;s own steps. This does not turn a read followed by a write into a single operation.</p>
 <h2 id="see-how-an-increment-gets-lost">See how an increment gets lost <a class="anchor" href="#see-how-an-increment-gets-lost" aria-label="Link to See how an increment gets lost">#</a></h2>
 <p>Two workers that both read 7 can both decide to write 8. The second write then loses one increment. Here the program arranges that order on one thread, so the outcome is repeatable.</p>
-<figure class="example" data-file="increments.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">increments.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download increments.ts" title="Download increments.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">lostUpdate</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> count <span class="o">=</span> <span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">7</span><span class="p">)</span><span class="p">;</span>

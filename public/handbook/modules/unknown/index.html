@@ -266,15 +266,12 @@
 <p class="lead">Read a value from a library that cannot tell you its type in advance. Ask for the kind you need and handle a mismatch explicitly.</p>
 <article><h2 id="ask-for-a-string-or-a-boolean">Ask for a string or a boolean <a class="anchor" href="#ask-for-a-string-or-a-boolean" aria-label="Link to Ask for a string or a boolean">#</a></h2>
 <p>A JavaScript package may describe a result as <code>unknown</code> or <code>any</code>. Tsonic uses <code>Unknown</code> for both. Ask what the value contains before you use it. Here <code>Unknown.from</code> supplies sample values without an outside library.</p>
-<figure class="example" data-file="title.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">title.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download title.ts" title="Download title.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">readTitle</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Unknown</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> value<span class="p">.</span><span class="nf">asString</span><span class="p">(</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="s">&quot;Untitled&quot;</span><span class="p">;</span>
@@ -287,15 +284,12 @@
 <div class="outcome"><code>title()</code> <span>gives</span> <samp>&#34;Lunch&#34;</samp></div>
 </figure>
 <p><code>asString</code> returns a string or <code>null</code>. <code>asBoolean</code> does the same for a boolean. Neither interprets the contents of a string as another type.</p>
-<figure class="example" data-file="enabled.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">enabled.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download enabled.ts" title="Download enabled.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">enabled</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> setting <span class="o">=</span> <span class="nc">Unknown</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="s">&quot;true&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -307,15 +301,12 @@
 <p>Unlike TypeScript&rsquo;s <code>any</code>, this value does not give you access to arbitrary fields or methods. The program can keep it, copy it and give it to a library. It cannot use <code>===</code> to compare two unknowns.</p>
 <h2 id="ask-for-an-exact-number">Ask for an exact number <a class="anchor" href="#ask-for-an-exact-number" aria-label="Link to Ask for an exact number">#</a></h2>
 <p><code>asNumber</code> needs one numeric type argument. A number must fit that type exactly. A fraction cannot become an integer and a string of digits stays a string.</p>
-<figure class="example" data-file="count.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">count.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download count.ts" title="Download count.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">count</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Unknown</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> value<span class="p">.</span>asNumber<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="o">-</span><span class="m">1</span><span class="p">;</span>
@@ -333,15 +324,12 @@
 <p>A negative zero, infinity or <code>NaN</code> fits only a floating point type. On JavaScript the test handles both <code>number</code> and <code>bigint</code>.</p>
 <h2 id="tell-absence-from-a-type-mismatch">Tell absence from a type mismatch <a class="anchor" href="#tell-absence-from-a-type-mismatch" aria-label="Link to Tell absence from a type mismatch">#</a></h2>
 <p>An unknown can contain no value. <code>isAbsent</code> answers that question. In <code>Unknown | null</code> there are two different cases. There may be no result at all, or a result containing no value.</p>
-<figure class="example" data-file="name.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">name.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download name.ts" title="Download name.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">name</span><span class="p">(</span>value<span class="o">:</span> <span class="nc">Unknown</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>value <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;Missing&quot;</span><span class="p">;</span>
@@ -358,15 +346,12 @@
 </figure>
 <h2 id="give-the-library-one-known-type">Give the library one known type <a class="anchor" href="#give-the-library-one-known-type" aria-label="Link to Give the library one known type">#</a></h2>
 <p><code>Unknown.from</code> takes a string, a boolean, a number, <code>null</code> or a <a href="/handbook/modules/external-classes/">shareable library handle</a>. It cannot take a union of those types directly.</p>
-<figure class="example" data-file="choice.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">choice.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download choice.ts" title="Download choice.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">setting</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="nc">Unknown</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nc">Unknown</span><span class="p">.</span><span class="k">from</span><span class="p">(</span>text<span class="p">)</span><span class="p">;</span>
@@ -380,15 +365,12 @@
 <p>Check which value you have first. An ordinary object of the program, a list or a function cannot go in. A library could retain it after returning. <code>Unknown</code> itself cannot be sent to another thread.</p>
 <h2 id="read-optional-preferences">Read optional preferences <a class="anchor" href="#read-optional-preferences" aria-label="Link to Read optional preferences">#</a></h2>
 <p>Give defaults to absent preferences and reject malformed ones. This reader distinguishes a missing page size from a size that does not fit. It also narrows the optional caption before passing it on.</p>
-<figure class="example" data-file="preferences.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">preferences.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download preferences.ts" title="Download preferences.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">title</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="nc">Unknown</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>text <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="nc">Unknown</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="p">;</span>

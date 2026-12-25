@@ -266,15 +266,12 @@
 <p class="lead">Produce items that take time to arrive. Read them with for await and stop without asking for more.</p>
 <article><h2 id="wait-for-each-item">Wait for each item <a class="anchor" href="#wait-for-each-item" aria-label="Link to Wait for each item">#</a></h2>
 <p>An <code>async function*</code> can both wait for work with <code>await</code> and deliver an item with <code>yield</code>. The call gives an <code>AsyncSequence&lt;T&gt;</code>. Its reader asks for an item and waits for it on each pass through <code>for await</code>.</p>
-<figure class="example" data-file="readings.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">readings.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download readings.ts" title="Download readings.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> schedulerWait <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:timers/promises&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -297,15 +294,12 @@
 <p>The generator prepares no items in advance. Its body starts on the first request. It reaches the timer only after the reader asks again. A value of <code>null</code> in a sequence whose type allows it is an item like any other. The end comes when the body finishes.</p>
 <h2 id="choose-the-right-loop">Choose the right loop <a class="anchor" href="#choose-the-right-loop" aria-label="Link to Choose the right loop">#</a></h2>
 <p>Only an async function can use <code>for await</code>. The loop needs an async sequence. Unlike JavaScript, it does not also read ordinary <a href="/handbook/concurrency/sequences/">sequences</a> or lists.</p>
-<figure class="example" data-file="parts.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">parts.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download parts.ts" title="Download parts.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span><span class="o">*</span> <span class="nf">parts</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Sequence</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">yield</span> <span class="m">3</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -321,15 +315,12 @@
  Compiler error</strong><pre tabindex="0">for await (const part of parts()) result &#43;= part;
                          ^ LOOP03 expected AsyncSequence found Sequence&lt;int32&gt; Only an array, a list, a map, a set, a text, a sequence or a value with exactly one Indexed&lt;T&gt; can stand after of. After for await it is an AsyncSequence.</pre></div>
 <p>Use a plain loop if the items arrive immediately. Its body can still wait for work on each item.</p>
-<figure class="example" data-file="parts.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">parts.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download parts.ts" title="Download parts.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span><span class="o">*</span> <span class="nf">parts</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Sequence</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">yield</span> <span class="m">3</span><span class="p">;</span> <span class="k">yield</span> <span class="m">5</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">weigh</span><span class="p">(</span>part<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> part<span class="p">;</span> <span class="p">}</span>
@@ -347,15 +338,12 @@
 </figure>
 <h2 id="start-with-items-you-already-have">Start with items you already have <a class="anchor" href="#start-with-items-you-already-have" aria-label="Link to Start with items you already have">#</a></h2>
 <p>Inside an async generator, <code>yield*</code> can relay an ordinary sequence or an async sequence. Both must give the same item type.</p>
-<figure class="example" data-file="history.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">history.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download history.ts" title="Download history.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span><span class="o">*</span> <span class="nf">saved</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Sequence</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">yield</span> <span class="s">&quot;saved&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span><span class="o">*</span> <span class="nf">recent</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">AsyncSequence</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">yield</span> <span class="s">&quot;new&quot;</span><span class="p">;</span> <span class="p">}</span>
@@ -411,15 +399,12 @@
 <p>A waiting item has to survive until it is taken or released. It must own its contents and cannot need <a href="/handbook/errors/finish/">explicit completion</a>. Every step follows the <a href="/handbook/concurrency/borrows/">rules about borrows</a>.</p>
 <h2 id="stop-at-the-first-complete-page">Stop at the first complete page <a class="anchor" href="#stop-at-the-first-complete-page" aria-label="Link to Stop at the first complete page">#</a></h2>
 <p>Here the caller needs three names. The source has four, then an error. Filling the page closes the sequence before that error. Asking for a larger page reaches it. The reader handles that failure around the whole loop.</p>
-<figure class="example" data-file="page.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">page.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download page.ts" title="Download page.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> schedulerWait <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:timers/promises&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

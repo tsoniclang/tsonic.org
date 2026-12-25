@@ -266,15 +266,12 @@
 <p class="lead">Tsonic lists have no methods named map, filter, reduce or sort. Write a loop for one use, or pass a function to a reusable loop.</p>
 <article><h2 id="map-each-element-to-a-new-value">Map each element to a new value <a class="anchor" href="#map-each-element-to-a-new-value" aria-label="Link to Map each element to a new value">#</a></h2>
 <p>A map operation visits each element in order and stores the result of a function in a new list. For example, put the price on each label.</p>
-<figure class="example" data-file="labels.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">labels.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download labels.ts" title="Download labels.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">labels</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> prices<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">30</span><span class="p">,</span> <span class="m">90</span><span class="p">]</span><span class="p">;</span>
@@ -286,15 +283,12 @@
 <div class="outcome"><code>labels()</code> <span>gives</span> <samp>&#34;30 cents, 90 cents&#34;</samp></div>
 </figure>
 <p>To reuse the loop, pass the conversion as an input. The <a href="/handbook/generics/functions/">type parameters</a> give names to the input and result types. A <a href="/handbook/collections/slices/">slice</a> accepts a list, a fixed array or part of either.</p>
-<figure class="example" data-file="prices.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">prices.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download prices.ts" title="Download prices.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> map<span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">U</span><span class="o">&gt;</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">,</span> convert<span class="o">:</span> <span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nc">U</span><span class="p">)</span><span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">U</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> items <span class="o">|</span> convert<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> result<span class="o">:</span> <span class="nc">U</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
@@ -317,15 +311,12 @@
 <p>The <a href="/handbook/functions/arrows/">arrow function</a> supplies the conversion. The list has one owner. The word <code>move</code> gives ownership of the complete result to the caller.</p>
 <h2 id="filter-by-a-test">Filter by a test <a class="anchor" href="#filter-by-a-test" aria-label="Link to Filter by a test">#</a></h2>
 <p>A filter keeps the elements for which a test gives <code>true</code>. This loop drops the blank names.</p>
-<figure class="example" data-file="names.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">names.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download names.ts" title="Download names.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">names</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> stops <span class="o">=</span> <span class="p">[</span><span class="s">&quot;Pier&quot;</span><span class="p">,</span> <span class="s">&quot;&quot;</span><span class="p">,</span> <span class="s">&quot;Garden&quot;</span><span class="p">]</span><span class="p">;</span>
@@ -339,15 +330,12 @@
 <div class="outcome"><code>names()</code> <span>gives</span> <samp>&#34;Pier, Garden&#34;</samp></div>
 </figure>
 <p>Here the input keeps all its items. The result needs copies of the selected ones. The <a href="/handbook/generics/capabilities/">bound</a> <code>ImplicitlyCopyable</code> allows the compiler to make these copies.</p>
-<figure class="example" data-file="places.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">places.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download places.ts" title="Download places.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> filter<span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">ImplicitlyCopyable</span><span class="o">&gt;</span><span class="p">(</span>
 </span></span><span class="line"><span class="cl">    items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">,</span>
@@ -370,15 +358,12 @@
 </figure>
 <h2 id="reduce-a-list-to-one-result">Reduce a list to one result <a class="anchor" href="#reduce-a-list-to-one-result" aria-label="Link to Reduce a list to one result">#</a></h2>
 <p>A reduction carries a running result from one item to the next. Start at zero to add prices. For an empty input the function returns the starting value.</p>
-<figure class="example" data-file="price.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">price.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download price.ts" title="Download price.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sum</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> prices <span class="o">=</span> <span class="p">[</span><span class="m">30</span><span class="p">,</span> <span class="m">90</span><span class="p">,</span> <span class="m">125</span><span class="p">]</span><span class="p">;</span>
@@ -390,15 +375,12 @@
 <div class="outcome"><code>sum()</code> <span>gives</span> <samp>245</samp></div>
 </figure>
 <p>Use an input for the starting value and another for the operation.</p>
-<figure class="example" data-file="total.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">total.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download total.ts" title="Download total.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> reduce<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>
 </span></span><span class="line"><span class="cl">    items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">,</span>
@@ -422,15 +404,12 @@
 <p>This version takes any element type and keeps an integer total. A different total type changes the type of <code>start</code>, the first input and result of <code>combine</code>, and the result of <code>reduce</code>.</p>
 <h2 id="find-one-element-or-test-the-list">Find one element or test the list <a class="anchor" href="#find-one-element-or-test-the-list" aria-label="Link to Find one element or test the list">#</a></h2>
 <p>For <code>find</code>, return the first element that passes the test. For <code>includes</code>, stop when the item equals the one you want. Use the same early return for <code>some</code> on the first success and <code>every</code> on the first failure. With no items, <code>some</code> gives false and <code>every</code> gives true.</p>
-<figure class="example" data-file="search.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">search.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download search.ts" title="Download search.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">find</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>item <span class="o">&gt;</span> <span class="m">5</span><span class="p">)</span> <span class="k">return</span> item<span class="p">;</span>
@@ -463,15 +442,12 @@
 <h2 id="sort-without-losing-the-order-of-equal-items">Sort without losing the order of equal items <a class="anchor" href="#sort-without-losing-the-order-of-equal-items" aria-label="Link to Sort without losing the order of equal items">#</a></h2>
 <p>An insertion sort starts with one item in order. It takes the next item and exchanges it with its neighbour until it belongs where it stands. The test <code>before</code> must give <code>true</code> only if the first item belongs strictly earlier. Equal items never cross, so this sort is stable.</p>
 <p>The slice is <a href="/handbook/ownership/ownership/">borrowed for change</a>. The same function can sort the whole list or just a part of it. No element needs a copy. For a list in reverse order the number of exchanges grows with the square of the number of items. This makes the method suitable for small lists.</p>
-<figure class="example" data-file="queue.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">queue.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download queue.ts" title="Download queue.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Job</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> priority<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -508,15 +484,12 @@
 <h2 id="sort-a-longer-list">Sort a longer list <a class="anchor" href="#sort-a-longer-list" aria-label="Link to Sort a longer list">#</a></h2>
 <p>Use insertion sort above for a small collection or a slice. For a longer list of elements that can be copied implicitly, merge sort does less work in the worst case. It uses extra space for a second list.</p>
 <p>Start with sorted runs of one element. Each pass joins neighbouring runs, doubling their width. Pick from the left run on a tie to keep the order of equal items. Compute each boundary from the remaining count to avoid overflowing a large unsigned index.</p>
-<figure class="example" data-file="queue.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">queue.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download queue.ts" title="Download queue.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Job</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> priority<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

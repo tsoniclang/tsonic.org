@@ -266,15 +266,12 @@
 <p class="lead">Let one part of the program inspect and change a value at a time. A scoped guard releases the lock when the block ends.</p>
 <article><h2 id="hold-a-lock-for-a-calculation">Hold a lock for a calculation <a class="anchor" href="#hold-a-lock-for-a-calculation" aria-label="Link to Hold a lock for a calculation">#</a></h2>
 <p>A mutex owns the value it protects. Write <code>using guard = balance.lock()</code> to wait for exclusive access. The guard is permission to work with that value. On JavaScript a <a href="/handbook/concurrency/threads/">host with workers</a> can use the same lock on more than one thread. Read and change it through <code>guard.value</code>.</p>
-<figure class="example" data-file="balance.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">balance.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download balance.ts" title="Download balance.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">deposit</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> balance <span class="o">=</span> <span class="k">new</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">25</span><span class="p">)</span><span class="p">;</span>
@@ -288,15 +285,12 @@
 <p>The read, addition and write all happen while the guard holds the lock. After it releases the lock, the next holder sees these changes. With an <a href="/handbook/concurrency/atomic/">atomic cell</a> only the separate read and write would be indivisible.</p>
 <h2 id="give-the-guard-a-scope">Give the guard a scope <a class="anchor" href="#give-the-guard-a-scope" aria-label="Link to Give the guard a scope">#</a></h2>
 <p>Only a <code>using</code> declaration can take a lock. The guard has no type name you can write. An ordinary local variable cannot hold a guard.</p>
-<figure class="example" data-file="balance.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">balance.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download balance.ts" title="Download balance.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">deposit</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> balance <span class="o">=</span> <span class="k">new</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">25</span><span class="p">)</span><span class="p">;</span>
@@ -309,15 +303,12 @@
  Compiler error</strong><pre tabindex="0">const guard = balance.lock();
               ^ LOCK01 Acquire and release this guard through its scoped using binding.</pre></div>
 <p>The guard lasts until its block ends, even if the last access happened earlier. A <code>return</code> or an error also releases the lock. Changes already made stay made.</p>
-<figure class="example" data-file="ledger.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">ledger.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download ledger.ts" title="Download ledger.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">update</span><span class="p">(</span>account<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">using</span> guard <span class="o">=</span> account<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -339,15 +330,12 @@
 <div class="outcome"><code>balance()</code> <span>gives</span> <samp>45</samp></div>
 </figure>
 <p>A guard cannot be moved, passed to a function, captured by an arrow or held <a href="/handbook/concurrency/borrows/">across a wait</a>. A borrow of the protected data cannot leave the block. Return a number by value as in <code>balance</code>.</p>
-<figure class="example" data-file="escape.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">escape.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download escape.ts" title="Download escape.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">read</span><span class="p">(</span>account<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">using</span> guard <span class="o">=</span> account<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -361,15 +349,12 @@
        ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre></div>
 <h2 id="keep-the-same-guard">Keep the same guard <a class="anchor" href="#keep-the-same-guard" aria-label="Link to Keep the same guard">#</a></h2>
 <p>The <code>using</code> binding identifies the lock to release on exit. A second assignment would make that choice ambiguous.</p>
-<figure class="example" data-file="second.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">second.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download second.ts" title="Download second.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">change</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> tea <span class="o">=</span> <span class="k">new</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
@@ -384,15 +369,12 @@
  Compiler error</strong><pre tabindex="0">guard = rice.lock();
 ^ LOCK01 Acquire and release this guard through its scoped using binding.</pre></div>
 <p>Use separate blocks. Each block releases its own lock.</p>
-<figure class="example" data-file="stocks.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">stocks.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download stocks.ts" title="Download stocks.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> tea <span class="o">=</span> <span class="k">new</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="p">;</span>
@@ -413,15 +395,12 @@
 </figure>
 <h2 id="avoid-taking-a-lock-twice">Avoid taking a lock twice <a class="anchor" href="#avoid-taking-a-lock-twice" aria-label="Link to Avoid taking a lock twice">#</a></h2>
 <p>The compiler rejects a second lock when it can see the first one still in use.</p>
-<figure class="example" data-file="ledger.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">ledger.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download ledger.ts" title="Download ledger.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">ledger</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> balance <span class="o">=</span> <span class="k">new</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">25</span><span class="p">)</span><span class="p">;</span>
@@ -435,15 +414,12 @@
  Compiler error</strong><pre tabindex="0">using second = balance.lock();
 ^ LOCK02 The same mutex is already held in this scope.</pre></div>
 <p>When a helper or a callback hides the second attempt, the same thread gets an error immediately. Waiting for itself could never succeed. A different thread would wait. If a program needs more than one lock, take them in a consistent order to avoid two threads waiting for each other.</p>
-<figure class="example" data-file="read.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">read.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download read.ts" title="Download read.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">read</span><span class="p">(</span>balance<span class="o">:</span> <span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">using</span> guard <span class="o">=</span> balance<span class="p">.</span><span class="nf">lock</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -461,15 +437,12 @@
 </figure>
 <h2 id="keep-the-check-and-change-together">Keep the check and change together <a class="anchor" href="#keep-the-check-and-change-together" aria-label="Link to Keep the check and change together">#</a></h2>
 <p>The mutex below owns a box office. The helper reads the seat count, decides and deducts seats while holding one lock. Both a successful booking and a refusal release the guard before the caller returns to the queue.</p>
-<figure class="example" data-file="box-office.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">box-office.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download box-office.ts" title="Download box-office.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Office</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    seats<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>

@@ -266,15 +266,12 @@
 <p class="lead">Keep two price lookups for later use. Update a saved price in place and replace the oldest entry when a third item arrives.</p>
 <article><h2 id="represent-an-empty-slot">Represent an empty slot <a class="anchor" href="#represent-an-empty-slot" aria-label="Link to Represent an empty slot">#</a></h2>
 <p>A cache saves an answer so the next lookup can reuse it. This shop has space for two answers. A price of zero means a free sample, so reserve <a href="/handbook/basics/absence/">null</a> for an empty slot.</p>
-<figure class="example" data-file="empty.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">empty.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download empty.ts" title="Download empty.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Price</span> <span class="o">=</span> <span class="p">{</span> item<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Slot</span> <span class="o">=</span> <span class="nc">Price</span> <span class="o">|</span> <span class="kc">null</span><span class="p">;</span>
@@ -290,15 +287,12 @@
 </figure>
 <h2 id="look-for-an-item">Look for an item <a class="anchor" href="#look-for-an-item" aria-label="Link to Look for an item">#</a></h2>
 <p>A <a href="/handbook/collections/arrays/">fixed array</a> has exactly the number of elements in its type. Checking two slots costs at most two name comparisons. Each iteration skips an empty slot before reading the name.</p>
-<figure class="example" data-file="find.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">find.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download find.ts" title="Download find.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Price</span> <span class="o">=</span> <span class="p">{</span> item<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> cents<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Slot</span> <span class="o">=</span> <span class="nc">Price</span> <span class="o">|</span> <span class="kc">null</span><span class="p">;</span>
@@ -315,15 +309,12 @@
 </figure>
 <h2 id="select-the-next-slot">Select the next slot <a class="anchor" href="#select-the-next-slot" aria-label="Link to Select the next slot">#</a></h2>
 <p>The first new item goes into slot 0, the second into slot 1. Then start again at 0. The <a href="/handbook/basics/arithmetic/">remainder</a> after division by 2 gives this cycle. Updating an existing item leaves the next slot unchanged.</p>
-<figure class="example" data-file="rotation.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">rotation.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download rotation.ts" title="Download rotation.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">order</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> next<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -341,15 +332,12 @@
 <p>Keep the same replacement policy. Give the <a href="/handbook/generics/classes/">class</a> a type parameter for the value and a <a href="/handbook/generics/values/">size parameter</a> for the number of slots. One array remembers the item names and another their values. The two entries at the same index belong together. Only <code>put</code> changes them.</p>
 <p><code>ImplicitlyCopyable</code> lets <code>get</code> return a copy. Choose a value type such as <code>string</code> or <code>int32</code> where <code>null</code> can mean a miss. A cache needs at least one slot. Keep the check in its constructor so a call of <code>put</code> always has a destination.</p>
 <p>Save the two files below in <code>src</code> of a <a href="/handbook/modules/programs/">program</a> with the <a href="/handbook/libraries/globals/">globals library</a>.</p>
-<figure class="example" data-file="cache.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">cache.ts</span>
-<span class="project">prices</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download cache.ts" title="Download cache.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Cache</span><span class="o">&lt;</span><span class="nc">T</span> <span class="k">extends</span> <span class="nc">ImplicitlyCopyable</span><span class="p">,</span> <span class="nc">Size</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">private</span> keys<span class="o">:</span> <span class="p">(</span><span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="p">[</span><span class="nc">Size</span><span class="p">]</span><span class="p">;</span>
@@ -392,15 +380,12 @@
 </figure>
 <h2 id="see-which-entry-leaves">See which entry leaves <a class="anchor" href="#see-which-entry-leaves" aria-label="Link to See which entry leaves">#</a></h2>
 <p>Make <code>main.ts</code> the entry file. Tea arrives before rice. A second price for tea changes the saved answer. The third distinct item still replaces tea because the rule is first in, first out. Another cache holds three shelf labels, so it still knows where to find tea.</p>
-<figure class="example" data-file="main.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">main.ts</span>
-<span class="project">prices</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download main.ts" title="Download main.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nc">Cache</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./cache.ts&quot;</span><span class="p">;</span>

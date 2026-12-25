@@ -266,15 +266,12 @@
 <p class="lead">Use finally to restore a setting, record an attempt or release a resource even when a calculation fails.</p>
 <article><h2 id="count-every-attempt">Count every attempt <a class="anchor" href="#count-every-attempt" aria-label="Link to Count every attempt">#</a></h2>
 <p>Put the work that must happen after the attempt in <code>finally</code>. Here both returns go through the same increment. The function borrows <code>count</code> for changes with <a href="/handbook/ownership/ownership/"><code>mut</code></a>.</p>
-<figure class="example" data-file="lookup.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">lookup.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download lookup.ts" title="Download lookup.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">find</span><span class="p">(</span>index<span class="o">:</span> <span class="kt">uint32</span><span class="p">,</span> count<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> aisle <span class="o">=</span> <span class="p">[</span><span class="s">&quot;B&quot;</span><span class="p">,</span> <span class="s">&quot;C&quot;</span><span class="p">]</span><span class="p">;</span>
@@ -299,15 +296,12 @@
 <p>If the lookup succeeds, the <code>try</code> chooses the result. If it fails, the <code>catch</code> chooses it. The caller receives that result after <code>finally</code> ends. A <code>finally</code> also runs when execution reaches the end of the block without a return.</p>
 <h2 id="restore-a-setting-and-pass-the-error-on">Restore a setting and pass the error on <a class="anchor" href="#restore-a-setting-and-pass-the-error-on" aria-label="Link to Restore a setting and pass the error on">#</a></h2>
 <p>Leave out <code>catch</code> to let the caller handle an error. This function temporarily silences notifications. The caller gets the original setting back even when the import stops with an error.</p>
-<figure class="example" data-file="import.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">import.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download import.ts" title="Download import.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">importRows</span><span class="p">(</span>alerts<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> previous <span class="o">=</span> alerts<span class="p">;</span>
@@ -333,15 +327,12 @@
 </figure>
 <h2 id="keep-the-chosen-result">Keep the chosen result <a class="anchor" href="#keep-the-chosen-result" aria-label="Link to Keep the chosen result">#</a></h2>
 <p>The program evaluates a return expression before entering <code>finally</code>. Changing a local number afterwards leaves the chosen number alone.</p>
-<figure class="example" data-file="credit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">credit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download credit.ts" title="Download credit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">credit</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> balance <span class="o">=</span> <span class="m">15</span><span class="p">;</span>
@@ -355,15 +346,12 @@
 <div class="outcome"><code>credit()</code> <span>gives</span> <samp>15</samp></div>
 </figure>
 <p>A <a href="/handbook/ownership/returns/">returned borrow</a> still needs its original value while the return waits. This function promises to lend out <code>price</code>, then tries to change it too soon.</p>
-<figure class="example" data-file="price.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">price.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download price.ts" title="Download price.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">priceOf</span><span class="p">(</span>price<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">borrow</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
@@ -381,15 +369,12 @@
 <p>To keep the old price and reset the original, return a number by value. That is how <code>credit</code> keeps its balance.</p>
 <h2 id="avoid-hiding-a-failure">Avoid hiding a failure <a class="anchor" href="#avoid-hiding-a-failure" aria-label="Link to Avoid hiding a failure">#</a></h2>
 <p>A new <code>return</code> in <code>finally</code> replaces a waiting error or result. A new <code>throw</code> does the same. The matching <code>catch</code> only protects the <code>try</code> block. Errors from <code>finally</code> go to a handler further out.</p>
-<figure class="example" data-file="charge.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">charge.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download charge.ts" title="Download charge.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">charge</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
@@ -404,15 +389,12 @@
 <p>Here a missing rate looks like a free shipment. To handle a missing rate deliberately, choose the fallback in <code>catch</code> and let <code>finally</code> run to its end. See <a href="/handbook/errors/release-order/">how the program releases a discarded result</a>.</p>
 <h2 id="count-every-line-the-reader-inspects">Count every line the reader inspects <a class="anchor" href="#count-every-line-the-reader-inspects" aria-label="Link to Count every line the reader inspects">#</a></h2>
 <p>A <code>continue</code> leaves the block to begin another iteration. A <code>break</code> leaves the loop. Both run <code>finally</code> on the way out. In this reader a negative quantity means a correction to skip and zero ends the batch.</p>
-<figure class="example" data-file="batch.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">batch.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download batch.ts" title="Download batch.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">summary</span><span class="p">(</span>lines<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> accepted<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> units<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${lines} lines, ${accepted} accepted, ${units} units`</span><span class="p">;</span>

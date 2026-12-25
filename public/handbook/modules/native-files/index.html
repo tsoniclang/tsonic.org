@@ -266,28 +266,22 @@
 <p class="lead">Connect a Tsonic application to JavaScript code. Pass text, bytes and callbacks across the boundary without changing their ownership.</p>
 <article><h2 id="choose-where-the-code-lives">Choose where the code lives <a class="anchor" href="#choose-where-the-code-lives" aria-label="Link to Choose where the code lives">#</a></h2>
 <p>A native file contains the implementation of <a href="/handbook/modules/external/">external declarations</a>. On JavaScript use an ES module with the same name and the extension <code>.mjs</code>. Here a scanner takes a line of text and calls a function once for each nonempty word.</p>
-<figure class="example" data-file="scan.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">scan.ts</span>
-<span class="project">words</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download scan.ts" title="Download scan.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">scan</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> visit<span class="o">:</span> <span class="p">(</span>word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span></code></pre></div>
 </figure>
-<figure class="example" data-file="src/scan.mjs">
+<figure class="example">
 <figcaption>
 <span class="kind">JS</span>
 <span class="file">src/scan.mjs</span>
-<span class="project">words</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download src/scan.mjs" title="Download src/scan.mjs"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">scan</span><span class="p">(</span>line<span class="p">,</span> visit<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> count <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -303,15 +297,12 @@
 <p>The native file runs in the host when the program loads. Loading must have no observable side effect. A failure while loading it happens before <code>main</code>. Keep program work inside functions so that a Tsonic caller can <a href="/handbook/errors/throwing/">catch a failure</a>.</p>
 <h2 id="describe-the-callback">Describe the callback <a class="anchor" href="#describe-the-callback" aria-label="Link to Describe the callback">#</a></h2>
 <p><code>scan</code> calls <code>visit</code> during the call, possibly many times, on the program thread. It never saves the callback. It lets an error from <code>visit</code> escape. These choices determine the second entry in <code>inputs</code>.</p>
-<figure class="example" data-file="src/scan.rules.json">
+<figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
 <span class="file">src/scan.rules.json</span>
-<span class="project">words</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download src/scan.rules.json" title="Download src/scan.rules.json"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&quot;scan&quot;</span><span class="p">:</span> <span class="p">{</span>
@@ -333,15 +324,12 @@
 <p>For <code>accepts</code>, <code>&quot;native&quot;</code> leaves a failure to the host. <code>&quot;passes&quot;</code> sends it through the calling operation. <code>&quot;no&quot;</code> requires a callback that cannot throw. State only what the implementation guarantees.</p>
 <h2 id="check-the-callback-in-both-directions">Check the callback in both directions <a class="anchor" href="#check-the-callback-in-both-directions" aria-label="Link to Check the callback in both directions">#</a></h2>
 <p>Return the number of visits. Then reject a particular word from inside a second callback. The handler around <code>scan</code> receives the same error.</p>
-<figure class="example" data-file="main.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">main.ts</span>
-<span class="project">words</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download main.ts" title="Download main.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> scan <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./scan.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -369,15 +357,12 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<figure class="example" data-file="tsonic.json">
+<figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
 <span class="file">tsonic.json</span>
-<span class="project">words</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download tsonic.json" title="Download tsonic.json"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
@@ -386,10 +371,8 @@
 <figcaption>
 <span class="kind">SH</span>
 
-<span class="project">words</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-</div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
 </span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
@@ -461,15 +444,12 @@
 <p>The file may use a borrowed slice only during the call. An ordinary <code>mut</code> input other than a slice arrives as two arguments, the storage object and a key. See <a href="/handbook/modules/embedding/">calling from JavaScript</a> for this convention. Treat internal objects such as maps as opaque and only pass them on.</p>
 <h2 id="read-some-bytes">Read some bytes <a class="anchor" href="#read-some-bytes" aria-label="Link to Read some bytes">#</a></h2>
 <p>A byte slice lets the native function read just the requested region. Here the JavaScript loop counts line breaks without keeping the array.</p>
-<figure class="example" data-file="lines.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">lines.ts</span>
-<span class="project">bytes</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download lines.ts" title="Download lines.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">countBreaks</span><span class="p">(</span>bytes<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">uint8</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -479,15 +459,12 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<figure class="example" data-file="src/lines.rules.json">
+<figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
 <span class="file">src/lines.rules.json</span>
-<span class="project">bytes</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download src/lines.rules.json" title="Download src/lines.rules.json"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&quot;countBreaks&quot;</span><span class="p">:</span> <span class="p">{</span>
@@ -497,15 +474,12 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<figure class="example" data-file="src/lines.mjs">
+<figure class="example">
 <figcaption>
 <span class="kind">JS</span>
 <span class="file">src/lines.mjs</span>
-<span class="project">bytes</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download src/lines.mjs" title="Download src/lines.mjs"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">countBreaks</span><span class="p">(</span>bytes<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> lines <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
@@ -514,15 +488,12 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<figure class="example" data-file="tsonic.json">
+<figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
 <span class="file">tsonic.json</span>
-<span class="project">bytes</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download tsonic.json" title="Download tsonic.json"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/lines.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
@@ -531,10 +502,8 @@
 <figcaption>
 <span class="kind">SH</span>
 
-<span class="project">bytes</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-</div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
 </span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs

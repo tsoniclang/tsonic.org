@@ -266,15 +266,12 @@
 <p class="lead">A type constructor takes one or more types to make a type. With `typefn` a generic parameter can stand for a class or alias that still needs arguments.</p>
 <article><h2 id="keep-the-choice-in-one-place">Keep the choice in one place <a class="anchor" href="#keep-the-choice-in-one-place" aria-label="Link to Keep the choice in one place">#</a></h2>
 <p>A reader of a settings file may find a missing port or a missing flag. The rest of the application needs both. Use one declaration for the fields and choose how each type handles absence. Here <code>F extends typefn&lt;1&gt;</code> means that <code>F</code> takes one type argument.</p>
-<figure class="example" data-file="settings.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">settings.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download settings.ts" title="Download settings.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Maybe</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">T</span> <span class="o">|</span> <span class="kc">null</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Present</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">T</span><span class="p">;</span>
@@ -298,15 +295,12 @@
 <p>In <code>Settings&lt;Maybe&gt;</code> each field may be <code>null</code>. In <code>Settings&lt;Present&gt;</code> the port is an <code>int32</code> and the flag is a <code>boolean</code>. The <code>resolve</code> function supplies the missing defaults.</p>
 <h2 id="apply-a-type-twice">Apply a type twice <a class="anchor" href="#apply-a-type-twice" aria-label="Link to Apply a type twice">#</a></h2>
 <p>A box needs an item type. Write <code>F extends typefn&lt;1&gt;</code> for something that accepts one type argument. Here the alias applies the chosen constructor twice.</p>
-<figure class="example" data-file="nested.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">nested.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download nested.ts" title="Download nested.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    item<span class="o">:</span> <span class="nc">T</span><span class="p">;</span>
@@ -326,15 +320,12 @@
 <p><code>Nested&lt;Box, int32&gt;</code> expands to <code>Box&lt;Box&lt;int32&gt;&gt;</code>. This use of a parameter as a type constructor goes beyond TypeScript. No class object is passed at run time.</p>
 <h2 id="supply-an-alias">Supply an alias <a class="anchor" href="#supply-an-alias" aria-label="Link to Supply an alias">#</a></h2>
 <p>An alias can choose some arguments of another declaration in advance. Here <code>Labelled</code> fixes the key type and leaves the value open.</p>
-<figure class="example" data-file="entry.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">entry.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download entry.ts" title="Download entry.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Entry</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="o">&gt;</span> <span class="o">=</span> <span class="p">{</span> key<span class="o">:</span> <span class="nc">K</span><span class="p">,</span> value<span class="o">:</span> <span class="nc">V</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Labelled</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">Entry</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span><span class="p">;</span>
@@ -348,15 +339,12 @@
 <div class="outcome"><code>price()</code> <span>gives</span> <samp>80</samp></div>
 </figure>
 <p>A type constructor must take exactly the required number of arguments. Passing <code>Entry</code> directly to <code>Price</code> would leave a second argument unsupplied.</p>
-<figure class="example" data-file="arity.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">arity.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download arity.ts" title="Download arity.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Entry</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="o">&gt;</span> <span class="o">=</span> <span class="p">{</span> key<span class="o">:</span> <span class="nc">K</span><span class="p">,</span> value<span class="o">:</span> <span class="nc">V</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Price</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="m">1</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -369,15 +357,12 @@
                  ^ KIND02 expected 1 found 2 The type constructor does not match the required kind or arity.</pre></div>
 <h2 id="take-two-arguments">Take two arguments <a class="anchor" href="#take-two-arguments" aria-label="Link to Take two arguments">#</a></h2>
 <p>The number in <code>typefn&lt;2&gt;</code> is a positive literal. Each application supplies both types, even if a declaration normally gives one of its arguments a default.</p>
-<figure class="example" data-file="two.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">two.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download two.ts" title="Download two.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Pair</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="o">=</span> <span class="p">{</span> first<span class="o">:</span> <span class="nc">A</span><span class="p">,</span> second<span class="o">:</span> <span class="nc">B</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Booking</span><span class="o">&lt;</span><span class="nc">F</span> <span class="k">extends</span> typefn<span class="o">&lt;</span><span class="m">2</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nc">F</span><span class="o">&lt;</span><span class="kt">int32</span><span class="p">,</span> <span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
@@ -391,15 +376,12 @@
 </figure>
 <h2 id="provide-an-operation-on-the-result">Provide an operation on the result <a class="anchor" href="#provide-an-operation-on-the-result" aria-label="Link to Provide an operation on the result">#</a></h2>
 <p>Knowing that <code>F</code> accepts a type tells the function nothing about fields on <code>F&lt;int32&gt;</code>. Nor does it promise that the result can be copied, stored indefinitely or discarded without finishing it. Supply a function that knows the chosen container.</p>
-<figure class="example" data-file="read.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">read.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download read.ts" title="Download read.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Price</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">=</span> <span class="p">{</span> cents<span class="o">:</span> <span class="nc">T</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

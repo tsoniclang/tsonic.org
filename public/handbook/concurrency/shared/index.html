@@ -266,15 +266,12 @@
 <p class="lead">Keep one object alive while several parts of a program need it. Copy a handle to add an owner and move it to pass ownership on.</p>
 <article><h2 id="give-two-owners-one-value">Give two owners one value <a class="anchor" href="#give-two-owners-one-value" aria-label="Link to Give two owners one value">#</a></h2>
 <p>A <code>Shared&lt;T&gt;</code> is a handle that keeps a value of type <code>T</code> alive. It takes ownership of its input. The <code>value</code> field lends the stored value for reading.</p>
-<figure class="example" data-file="style.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">style.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download style.ts" title="Download style.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Style</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -292,15 +289,12 @@
 <p><code>copy(news)</code> makes a second handle for the same style. It leaves the first handle in place. Each handle is an owner. The value gets <a href="/handbook/errors/cleanup/">cleaned up</a> once when the last owner goes away.</p>
 <h2 id="give-someone-your-handle">Give someone your handle <a class="anchor" href="#give-someone-your-handle" aria-label="Link to Give someone your handle">#</a></h2>
 <p>Use <a href="/handbook/ownership/ownership/"><code>move</code></a> to hand over a handle you no longer need. A function taking a <code>Shared</code> for reading only borrows the handle. An <code>owned</code> input can keep it.</p>
-<figure class="example" data-file="banner.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">banner.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download banner.ts" title="Download banner.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Banner</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    words<span class="o">:</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
@@ -320,15 +314,12 @@
 <p>The data must stand on its own. A borrow from the caller could expire while other owners still exist. A value that <a href="/handbook/errors/finish/">must be finished</a> would require a decision that the last handle cannot make for you.</p>
 <h2 id="keep-the-shared-value-read-only">Keep the shared value read-only <a class="anchor" href="#keep-the-shared-value-read-only" aria-label="Link to Keep the shared value read-only">#</a></h2>
 <p>Even a variable declared with <code>let</code> gives read access through <code>value</code>. The following helper needs permission to change the style. It cannot receive that permission through the handle.</p>
-<figure class="example" data-file="style.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">style.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download style.ts" title="Download style.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Style</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -348,15 +339,12 @@
  Compiler error</strong><pre tabindex="0">enlarge(text.value);
         ^ ACCESS01 This operation changes its value. The variable needs let, or the input mut&lt;T&gt;, and nothing on the way may be read-only.</pre></div>
 <p>Change an ordinary value before sharing it. If the owners need continuing access to a changing value, use an <a href="/handbook/concurrency/atomic/">atomic cell</a> or a <a href="/handbook/concurrency/locks/">mutex</a>.</p>
-<figure class="example" data-file="style.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">style.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download style.ts" title="Download style.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Style</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -374,15 +362,12 @@
 </figure>
 <h2 id="give-two-counters-one-stock-of-tickets">Give two counters one stock of tickets <a class="anchor" href="#give-two-counters-one-stock-of-tickets" aria-label="Link to Give two counters one stock of tickets">#</a></h2>
 <p>Here each counter owns a handle to the same mutex. <code>copy</code> makes the extra handle. No ticket count is copied. Each sale checks the count and changes it under one lock.</p>
-<figure class="example" data-file="tickets.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">tickets.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download tickets.ts" title="Download tickets.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Stock</span> <span class="o">=</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Mutex</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

@@ -266,15 +266,12 @@
 <p class="lead">Give every stored reservation a way out. Check whether a field is empty before replacing it and whether construction has already made a complete owner.</p>
 <article><h2 id="finish-a-field-through-its-owner">Finish a field through its owner <a class="anchor" href="#finish-a-field-through-its-owner" aria-label="Link to Finish a field through its owner">#</a></h2>
 <p>A <a href="/handbook/errors/finish/">finish method</a> takes the whole object. It also takes responsibility for each field inside. This order passes the decision to its ticket. After <code>move(this.ticket)</code>, the method has no ticket left to use.</p>
-<figure class="example" data-file="order.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">order.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download order.ts" title="Download order.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@finish</span> <span class="nf">issue</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Ticket</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -301,15 +298,12 @@
 <p>The method has already consumed its receiver on entry, so trying to finish the same <code>this</code> again gives <code>FINISH03</code>.</p>
 <h2 id="give-each-item-a-way-out">Give each item a way out <a class="anchor" href="#give-each-item-a-way-out" aria-label="Link to Give each item a way out">#</a></h2>
 <p>An empty fixed array has no tickets to issue. An array with one ticket has one duty. Following the array to the end of the block without issuing that ticket loses it.</p>
-<figure class="example" data-file="bundle.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">bundle.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download bundle.ts" title="Download bundle.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@finish</span> <span class="nf">issue</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Ticket</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -325,15 +319,12 @@
  Compiler error</strong><pre tabindex="0">}
 ^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre></div>
 <p>A loop over an array lends each ticket. To give each one an owner, <a href="/handbook/functions/destructuring/">take the whole array apart</a> with a pattern and <code>move</code>. Each ticket records its issue by changing the number that belongs to it.</p>
-<figure class="example" data-file="issue.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">issue.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download issue.ts" title="Download issue.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    count<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -358,15 +349,12 @@
 <p>A <a href="/handbook/collections/lists/">list</a> cannot hold such tickets. Even an empty <code>Ticket[]</code> gives <code>FINISH02</code>. Storing a ticket in a <a href="/handbook/collections/maps/">map</a> also gives <code>FINISH02</code>, even with a removal on the very next line.</p>
 <h2 id="fill-an-optional-field">Fill an optional field <a class="anchor" href="#fill-an-optional-field" aria-label="Link to Fill an optional field">#</a></h2>
 <p>A field that might hold a ticket cannot be overwritten. The new ticket would take the old one&rsquo;s place before anybody had issued it.</p>
-<figure class="example" data-file="overwrite.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">overwrite.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download overwrite.ts" title="Download overwrite.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@finish</span> <span class="nf">issue</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Ticket</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -391,15 +379,12 @@
  Compiler error</strong><pre tabindex="0">this.next = new Ticket();
 ^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre></div>
 <p>A call with <a href="/handbook/ownership/ownership/">write access</a> can change the answer to an earlier test. A ticket might already be waiting when the next line tries to install one.</p>
-<figure class="example" data-file="offer.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">offer.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download offer.ts" title="Download offer.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@finish</span> <span class="nf">issue</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Ticket</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -423,15 +408,12 @@
 <div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
  Compiler error</strong><pre tabindex="0">place = new Ticket();
 ^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre></div>
-<figure class="example" data-file="check.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">check.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download check.ts" title="Download check.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@finish</span> <span class="nf">issue</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Ticket</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -453,15 +435,12 @@
 <div class="outcome"><code>[book(true), book(false)]</code> <span>gives</span> <samp>[false, true]</samp></div>
 </figure>
 <p>Test the field immediately before filling it. Another call with write access might have installed a ticket since a previous test. To empty a field, <a href="/handbook/ownership/replace/">replace</a> it with <code>null</code> and take responsibility for the old value.</p>
-<figure class="example" data-file="desk.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">desk.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download desk.ts" title="Download desk.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Ticket</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@finish</span> <span class="nf">issue</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="nc">Ticket</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -502,15 +481,12 @@
 </figure>
 <h2 id="validate-before-construction-finishes">Validate before construction finishes <a class="anchor" href="#validate-before-construction-finishes" aria-label="Link to Validate before construction finishes">#</a></h2>
 <p>The last assignment to a required field can create a complete owner. If the next line throws, the caller never receives that owner and cannot finish it.</p>
-<figure class="example" data-file="late.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">late.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download late.ts" title="Download late.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Booking</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    seats<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -532,15 +508,12 @@
  Compiler error</strong><pre tabindex="0">if (seats &lt;= 0) throw new Error(&#34;Choose a seat&#34;);
                 ^ FINISH02 A value that somebody has to finish is lost here. Finish it or hand it on, on every path, also after an error or a cancellation.</pre></div>
 <p>Check the input first. A rejected count now leaves no booking. A successful constructor hands a complete booking to the caller.</p>
-<figure class="example" data-file="booking.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">booking.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download booking.ts" title="Download booking.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Booking</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    seats<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>

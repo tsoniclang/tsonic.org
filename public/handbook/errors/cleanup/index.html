@@ -266,15 +266,12 @@
 <p class="lead">Give a class one action to run when its value ends. The compiler runs that action on every ordinary way out, including errors.</p>
 <article><h2 id="return-a-permit">Return a permit <a class="anchor" href="#return-a-permit" aria-label="Link to Return a permit">#</a></h2>
 <p>A permit reduces the number of available places by one. When its owner leaves the block, return that place. Write the action as a method with <code>@drop</code> above it.</p>
-<figure class="example" data-file="permit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">permit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download permit.ts" title="Download permit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Permit</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    free<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -303,15 +300,12 @@
 <p>Unlike an object left to a garbage collector in JavaScript, <code>pass</code> has a known end. The same action runs if a <code>return</code>, a jump out of the block or a <a href="/handbook/errors/throwing/">throw</a> ends its life.</p>
 <h2 id="keep-the-backing-value-through-cleanup">Keep the backing value through cleanup <a class="anchor" href="#keep-the-backing-value-through-cleanup" aria-label="Link to Keep the backing value through cleanup">#</a></h2>
 <p>An <a href="/handbook/ownership/move-closures/">arrow that owns a capture</a> can hold a view. Here the arrow owns the permit. Releasing the arrow releases the permit, which still needs write access to <code>places</code>. A read before that release would compete with the permit.</p>
-<figure class="example" data-file="still-held.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">still-held.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download still-held.ts" title="Download still-held.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Permit</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    free<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -335,15 +329,12 @@
  Compiler error</strong><pre tabindex="0">return places;
 ^ LOAN02 This access conflicts with a loan that is still live.</pre></div>
 <p>Put the arrow in a smaller block. The compiler releases it on leaving that block, even if nobody calls it.</p>
-<figure class="example" data-file="released.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">released.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download released.ts" title="Download released.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Permit</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    free<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">;</span>
@@ -367,15 +358,12 @@
 </figure>
 <h2 id="let-the-compiler-call-the-method">Let the compiler call the method <a class="anchor" href="#let-the-compiler-call-the-method" aria-label="Link to Let the compiler call the method">#</a></h2>
 <p>The method can have any name. A class has at most one. Its only input is the object itself, with permission to change it. It returns <code>void</code>, has no type parameters and cannot wait for a task. Trying to call it yourself could release the same permit twice.</p>
-<figure class="example" data-file="permit.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">permit.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download permit.ts" title="Download permit.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Permit</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nd">@drop</span> <span class="nf">release</span><span class="p">(</span><span class="k">this</span><span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Permit</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span><span class="p">}</span>
@@ -394,15 +382,12 @@
 <p>Use an inner block as in <code>available</code> to release a permit early. <a href="/handbook/ownership/ownership/">Moving</a> the permit instead transfers the cleanup to its new owner.</p>
 <h2 id="handle-a-possible-failure-inside-the-method">Handle a possible failure inside the method <a class="anchor" href="#handle-a-possible-failure-inside-the-method" aria-label="Link to Handle a possible failure inside the method">#</a></h2>
 <p>Here <code>total / count</code> could divide by zero. An error from an operation in the method or a function it calls must be handled inside the method.</p>
-<figure class="example" data-file="average.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">average.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download average.ts" title="Download average.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">class</span> <span class="nc">Sample</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    count<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -421,15 +406,12 @@
  Compiler error</strong><pre tabindex="0">report(this: mut&lt;Sample&gt;): void {
                                 ^ DROP03 A drop method must keep its receiver intact and prevent errors from escaping.</pre></div>
 <p>Choose a valid fallback. In this example an empty sample counts as zero. For a result the caller must decide, use <a href="/handbook/errors/finish/"><code>@finish</code></a>.</p>
-<figure class="example" data-file="average.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">average.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download average.ts" title="Download average.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Sample</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    count<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -460,15 +442,12 @@
 <p>The compiler checks the method even if nobody constructs the class. A <a href="/handbook/errors/release-order/">failure from closing a task</a> during automatic cleanup can still reach the caller.</p>
 <h2 id="keep-the-receiver-intact">Keep the receiver intact <a class="anchor" href="#keep-the-receiver-intact" aria-label="Link to Keep the receiver intact">#</a></h2>
 <p>A call through an arrow cannot replace the object whose cleanup is already running. Replacing it would ask for cleanup of that same object again.</p>
-<figure class="example" data-file="receiver.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">receiver.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download receiver.ts" title="Download receiver.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Meter</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    used<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -495,15 +474,12 @@ let clear = (): void =&gt; { reset(this); };
 <h2 id="let-fields-release-themselves">Let fields release themselves <a class="anchor" href="#let-fields-release-themselves" aria-label="Link to Let fields release themselves">#</a></h2>
 <p>An object that owns another object already releases that field. Add a method only when the enclosing object also needs an action. Its method runs first, with all its fields present. Keep them present for their own cleanup. The method must never move out or replace the whole object, even through a helper.</p>
 <p>In this example a print job holds a printer while it runs. Its <code>Printer</code> field borrows the flag and clears it when the job ends. <code>PrintJob</code> needs no method to do that.</p>
-<figure class="example" data-file="print.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">print.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download print.ts" title="Download print.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Printer</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    busy<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">;</span>

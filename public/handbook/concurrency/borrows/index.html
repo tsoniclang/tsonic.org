@@ -266,15 +266,12 @@
 <p class="lead">Take the data you need before waiting. Give a task ownership of an object when it needs to keep the whole object.</p>
 <article><h2 id="read-the-input-before-waiting">Read the input before waiting <a class="anchor" href="#read-the-input-before-waiting" aria-label="Link to Read the input before waiting">#</a></h2>
 <p>A <a href="/handbook/ownership/ownership/">borrow</a> lets a function use data that belongs to someone else. When a task pauses at <code>await</code>, its caller can run again. The caller might change or release the data. This price calculation reads a borrowed order too late.</p>
-<figure class="example" data-file="shipping.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">shipping.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download shipping.ts" title="Download shipping.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Order</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    total<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -294,15 +291,12 @@
  Compiler error</strong><pre tabindex="0">return order.total &#43; fee;
        ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits. Write owned&lt;T&gt; for this input. Then the function has the value itself while it waits.</pre></div>
 <p>Read the number before the wait. The task gets its own copy of the total. The order itself can go away.</p>
-<figure class="example" data-file="shipping.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">shipping.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download shipping.ts" title="Download shipping.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Order</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    total<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -326,15 +320,12 @@
 <p>Even a task like <code>postage</code> that already has its answer counts as a wait. An input such as a number or a string that <a href="/handbook/ownership/copying/">copies automatically</a> already belongs to the task.</p>
 <h2 id="take-the-whole-order">Take the whole order <a class="anchor" href="#take-the-whole-order" aria-label="Link to Take the whole order">#</a></h2>
 <p>An <code>owned</code> input transfers an object into the task. A local object made inside the task also belongs to it. Neither may carry a hidden borrow from the caller past the wait.</p>
-<figure class="example" data-file="order.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">order.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download order.ts" title="Download order.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Order</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    total<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -357,15 +348,12 @@
 </figure>
 <h2 id="wait-before-beginning-a-change">Wait before beginning a change <a class="anchor" href="#wait-before-beginning-a-change" aria-label="Link to Wait before beginning a change">#</a></h2>
 <p>When adding a value to a running total, wait for it first. <code>+=</code> begins changing its destination before it evaluates the right side. Even an ordinary local number cannot stay open for a change while the task waits.</p>
-<figure class="example" data-file="cartons.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">cartons.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download cartons.ts" title="Download cartons.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> row <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -381,15 +369,12 @@
  Compiler error</strong><pre tabindex="0">for (const row of [2, 3]) sum &#43;= await count(row);
                                  ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits. Await it in a statement before, and put the result into a const.</pre></div>
 <p>Save the answer and then add it.</p>
-<figure class="example" data-file="cartons.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">cartons.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download cartons.ts" title="Download cartons.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">count</span><span class="p">(</span>row<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> row <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -405,15 +390,12 @@
 <div class="outcome"><code>await cartons()</code> <span>gives</span> <samp>10</samp></div>
 </figure>
 <p>In a call the receiver comes before the arguments. The following call already has <code>fees</code> for a change when the wait starts.</p>
-<figure class="example" data-file="fees.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">fees.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download fees.ts" title="Download fees.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">fee</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">6</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -429,15 +411,12 @@
  Compiler error</strong><pre tabindex="0">fees.add(await fee());
          ^ SUSPEND03 Something that is borrowed or locked here cannot stay so while the function waits. Await it in a statement before, and put the result into a const.</pre></div>
 <p>Finish the wait before taking the list for a change.</p>
-<figure class="example" data-file="fees.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">fees.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download fees.ts" title="Download fees.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">fee</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span> <span class="k">return</span> <span class="m">6</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -451,15 +430,12 @@
 <div class="outcome"><code>await collect()</code> <span>gives</span> <samp>6</samp></div>
 </figure>
 <p>A temporary made right in the call can stay when only this call can reach it and it contains no borrow. The label here is such a temporary.</p>
-<figure class="example" data-file="label.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">label.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download label.ts" title="Download label.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Label</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>
@@ -481,15 +457,12 @@
 <h2 id="wait-inside-a-loop">Wait inside a loop <a class="anchor" href="#wait-inside-a-loop" aria-label="Link to Wait inside a loop">#</a></h2>
 <p>A loop over an array, list, string, map or set that the task owns can keep reading it across waits. The source stays put throughout the loop. This includes a direct field of the current item. A borrowed list or slice from the caller lacks that guarantee.</p>
 <p>Here a reader owns the whole list of shipments. After each wait it can still read the name of the shipment it is processing.</p>
-<figure class="example" data-file="manifest.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">manifest.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download manifest.ts" title="Download manifest.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Shipment</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    name<span class="o">:</span> <span class="kt">string</span><span class="p">;</span>

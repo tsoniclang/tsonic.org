@@ -114,24 +114,27 @@ function plain(html) {
         .replaceAll("&amp;", "&");
 }
 
-test("copy and download use complete source files and refusals show the compiler message", () => {
+test("example headers identify files within projects and copy uses the complete source", () => {
     for (const chapter of chapters) {
         const source = readFileSync(join(book, chapter + ".md"), "utf8");
         const page = read(`handbook/${chapter}/index.html`);
         const blocks = [...source.matchAll(/^```([^\n]+)\n([^]*?)^```$/gm)];
         const examples = blocks.filter(([, info]) => info !== "errors");
-        const rendered = [...page.matchAll(/<figure class="example"([^>]*)>([^]*?)<\/figure>/g)];
+        const rendered = [...page.matchAll(/<figure class="example">([^]*?)<\/figure>/g)];
         assert.equal(rendered.length, examples.length, chapter);
         for (const [i, [, info, code]] of examples.entries()) {
-            const [, attributes, figure] = rendered[i];
+            const [, figure] = rendered[i];
             const where = chapter + " " + info;
             const unescaped = info.replace(/\\([\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e])/g, "$1");
             const attributesOf = [...unescaped.matchAll(/(\w+)=(?:"([^"]*)"|'([^']*)')/g)];
             const fields = Object.fromEntries(attributesOf.map(([, key, first, second]) => [key, first ?? second]));
-            const { file, call, gives, throws, prints, refused, result } = fields;
-            assert.equal(/data-file="([^"]+)"/.exec(attributes)?.[1], file, where);
-            assert.equal(figure.includes("data-download"), !!file, where);
-            assert.ok(figure.includes("data-copy"), where);
+            const { file, project, call, gives, throws, prints, refused, result } = fields;
+            const caption = /<figcaption>([^]*?)<\/figcaption>/.exec(figure)?.[1] ?? assert.fail(where);
+            const language = info.split(" ")[0].toUpperCase();
+            const labels = [language, ...(project && file ? [file] : []), "Copy"];
+            assert.deepEqual(plain(caption).trim().split(/\s+/), labels, where);
+            assert.equal(caption.match(/<button /g)?.length, 1, where);
+            assert.ok(caption.includes("data-copy"), where);
             const displayed = /<pre\b[^>]*><code\b[^>]*>([^]*?)<\/code><\/pre>/.exec(figure)?.[1] ?? assert.fail(where);
             assert.doesNotMatch(code, /^\/\/ ---$/m, where);
             assert.equal(plain(displayed), code, where);

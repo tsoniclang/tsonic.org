@@ -266,15 +266,12 @@
 <p class="lead">Represent a missing value with null. Use a union when the caller needs to know why a request failed.</p>
 <article><h2 id="tell-the-caller-there-is-no-result">Tell the caller there is no result <a class="anchor" href="#tell-the-caller-there-is-no-result" aria-label="Link to Tell the caller there is no result">#</a></h2>
 <p>A parcel might have no delivery date yet. Include <code>null</code> in the return type so the caller can handle that case alongside a date.</p>
-<figure class="example" data-file="date.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">date.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download date.ts" title="Download date.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">scheduled</span><span class="p">(</span>sent<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> sent <span class="o">?</span> <span class="s">&quot;Friday&quot;</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span>
@@ -289,15 +286,12 @@
 <p>The <code>??</code> operator uses the right side only when the left side is <code>null</code>. An empty string would stay empty.</p>
 <h2 id="check-the-value-before-using-it">Check the value before using it <a class="anchor" href="#check-the-value-before-using-it" aria-label="Link to Check the value before using it">#</a></h2>
 <p>A <a href="/handbook/types/unions/">union</a> such as <code>int32 | null</code> describes alternatives. Without a check, the compiler cannot use the result as a number.</p>
-<figure class="example" data-file="stock.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">stock.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download stock.ts" title="Download stock.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">cartons</span><span class="p">(</span>quantity<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> quantity<span class="p">;</span>
@@ -309,15 +303,12 @@
  Compiler error</strong><pre tabindex="0">return quantity;
        ^ BODY02 expected int32 found int32 | null The value does not have the type that this place asks for. The value can be null. Test it with === null first, or say with ?? what counts instead.</pre></div>
 <p>Handle the missing value first. On the remaining path the compiler knows <code>quantity</code> is an integer.</p>
-<figure class="example" data-file="stock.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">stock.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download stock.ts" title="Download stock.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">cartons</span><span class="p">(</span>quantity<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>quantity <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
@@ -332,15 +323,12 @@
 </figure>
 <h2 id="give-a-reason-for-refusal">Give a reason for refusal <a class="anchor" href="#give-a-reason-for-refusal" aria-label="Link to Give a reason for refusal">#</a></h2>
 <p>An absent quantity could mean that a product code is unknown or that the shelf is empty. Return a <a href="/handbook/types/records/">record</a> with a reason. Give the two records different fields. <code>is&lt;Picked&gt;</code> checks which record arrived. Unlike TypeScript, Tsonic does not use a string literal as a type.</p>
-<figure class="example" data-file="pick.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">pick.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download pick.ts" title="Download pick.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Picked</span> <span class="o">=</span> <span class="p">{</span> shelf<span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Short</span> <span class="o">=</span> <span class="p">{</span> left<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
@@ -362,15 +350,12 @@
 <p>An expected refusal is an ordinary return. It does not enter a <code>catch</code> block. A separate failure such as an unavailable warehouse service can still <a href="/handbook/errors/throwing/">throw an error</a>.</p>
 <h2 id="keep-enough-information-to-try-again">Keep enough information to try again <a class="anchor" href="#keep-enough-information-to-try-again" aria-label="Link to Keep enough information to try again">#</a></h2>
 <p>A reservation desk can offer fewer seats, ask for a different date or issue a ticket. Give each alternative the fields the next step needs. The <code>switch</code> handles each type.</p>
-<figure class="example" data-file="desk.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">desk.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download desk.ts" title="Download desk.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Closed</span> <span class="o">=</span> <span class="p">{</span> reason<span class="o">:</span> <span class="kt">string</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Offer</span> <span class="o">=</span> <span class="p">{</span> seats<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>

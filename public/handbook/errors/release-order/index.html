@@ -266,15 +266,12 @@
 <p class="lead">Follow the order in which locals, arguments, fields and elements leave a program. See what a handler can still observe when cleanup fails.</p>
 <article><h2 id="release-the-last-owner-first">Release the last owner first <a class="anchor" href="#release-the-last-owner-first" aria-label="Link to Release the last owner first">#</a></h2>
 <p>When leaving a block, the program releases the values it still owns in reverse order of declaration. This example records the room numbers in the order their passes expire. A <a href="/handbook/concurrency/shared/">shared counter</a> lets both passes write into one log. All the work here takes place on one thread. Room 2 closes first, then room 1, so appending the two digits gives 21.</p>
-<figure class="example" data-file="passes.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">passes.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download passes.ts" title="Download passes.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Log</span> <span class="o">=</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -307,15 +304,12 @@
 <p>An inner scope ends before an outer one. A loop jump only ends the scopes it leaves. A <a href="/handbook/ownership/ownership/">move</a> transfers the obligation to release the value.</p>
 <h2 id="replace-a-value">Replace a value <a class="anchor" href="#replace-a-value" aria-label="Link to Replace a value">#</a></h2>
 <p>Assignment first makes the new value. Once that succeeds it releases the old value and installs the new one. It keeps the variable in its original position in the release order.</p>
-<figure class="example" data-file="labels.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">labels.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download labels.ts" title="Download labels.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">replacement</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;No paper&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -378,15 +372,12 @@
 <p>Releasing recursive data does not need a deeper native stack for each link. Closing a chain of tasks waiting on one another does make nested calls and can reach the stack limit.</p>
 <h2 id="catch-an-error-from-closing-a-task">Catch an error from closing a task <a class="anchor" href="#catch-an-error-from-closing-a-task" aria-label="Link to Catch an error from closing a task">#</a></h2>
 <p>A <a href="/handbook/concurrency/async/">task</a> can be waiting when its owner goes away. Closing it runs its <code>finally</code>. If that throws, the remaining releases still happen. The last error replaces any earlier error on the way to the handler.</p>
-<figure class="example" data-file="cancel.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">cancel.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download cancel.ts" title="Download cancel.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -412,15 +403,12 @@
 </figure>
 <p>The second upload closes first, replacing <code>stop</code> with <code>second</code>. The first upload closes last. Its message reaches the handler. The same rule applies to a <a href="/handbook/concurrency/sequences/">sequence</a>.</p>
 <p>Replacement also finishes before an error from cleanup reaches the handler. The old task has gone and the handler finds <code>null</code>. After a failed release during a clear, the collection is empty.</p>
-<figure class="example" data-file="replace.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">replace.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download replace.ts" title="Download replace.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -445,15 +433,12 @@
 <div class="outcome"><code>cancel()</code> <span>gives</span> <samp>true</samp></div>
 </figure>
 <p>The same rule applies to a shorter list after <code>resize</code>. Here the last <a href="/handbook/concurrency/shared/">shared owner</a> of a pending task goes away. Even when that task throws during close, the handler sees the requested length. The extra argument gives <code>resize</code> a value to copy if it needs to grow the list.</p>
-<figure class="example" data-file="shrink.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">shrink.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download shrink.ts" title="Download shrink.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">tick</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -484,15 +469,12 @@
 <h2 id="count-the-parts-a-constructor-installed">Count the parts a constructor installed <a class="anchor" href="#count-the-parts-a-constructor-installed" aria-label="Link to Count the parts a constructor installed">#</a></h2>
 <p>A failed constructor only releases fields it has installed, last installed first. As soon as all fields are present, the object has its ordinary cleanup, even if a later check fails.</p>
 <p>Even after setting the last field, a constructor must give <code>this</code> to its caller. Moving it to another owner inside the constructor is a mistake.</p>
-<figure class="example" data-file="handoff.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">handoff.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download handoff.ts" title="Download handoff.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Parcel</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    weight<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -510,15 +492,12 @@
  Compiler error</strong><pre tabindex="0">send(move(this));
           ^ FIELD03 The receiver is unavailable or would escape before initialization.</pre></div>
 <p>Give the parcel away after the constructor returns. To move out just one field later, follow the <a href="/handbook/ownership/partial/">partial move rules</a>. A read-only field cannot be taken that way.</p>
-<figure class="example" data-file="parcel.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">parcel.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download parcel.ts" title="Download parcel.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Parcel</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    weight<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -536,15 +515,12 @@
 </figure>
 <h2 id="watch-the-cleanup-of-an-incomplete-scanner">Watch the cleanup of an incomplete scanner <a class="anchor" href="#watch-the-cleanup-of-an-incomplete-scanner" aria-label="Link to Watch the cleanup of an incomplete scanner">#</a></h2>
 <p>In this example, building the scanner takes one power supply. The supply records 1 on release. A complete scanner records 2 before the supply goes. A failed test before the serial number is installed leaves only the power supply to release.</p>
-<figure class="example" data-file="scanner.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">scanner.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download scanner.ts" title="Download scanner.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Log</span> <span class="o">=</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

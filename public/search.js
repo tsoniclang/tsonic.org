@@ -64,15 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             setTimeout(() => { label.textContent = "Copy"; }, 1600);
         };
-        const save = example.querySelector("[data-download]");
-        if (save) save.onclick = () => {
-            const link = document.createElement("a");
-            link.download = example.dataset.file.split("/").at(-1);
-            const blob = new Blob([source.textContent], { type: "text/plain;charset=utf-8" });
-            link.href = URL.createObjectURL(blob);
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(link.href), 2000);
-        };
     }
 
     const finder = byId("finder"), input = finder.querySelector("input"), matches = byId("matches");

@@ -266,15 +266,12 @@
 <p class="lead">A callback can run after the function that created it returns. The caller must know which outside values a returned function still needs.</p>
 <article><h2 id="return-a-reader">Return a reader <a class="anchor" href="#return-a-reader" aria-label="Link to Return a reader">#</a></h2>
 <p>A returned arrow can borrow an input of its creator. The single input here is the <a href="/handbook/ownership/origins/">origin</a>, the value that must remain available until the last call.</p>
-<figure class="example" data-file="reader.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">reader.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download reader.ts" title="Download reader.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Rate</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    cents<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
@@ -296,15 +293,12 @@
 <h2 id="name-several-sources">Name several sources <a class="anchor" href="#name-several-sources" aria-label="Link to Name several sources">#</a></h2>
 <p>The sources that keep a returned function alive describe its captures. A borrow returned by a later call of that function has its own origins.</p>
 <p>A result can depend on more than one input. The signature below tells the caller to keep both prices available for the returned calculation.</p>
-<figure class="example" data-file="two.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">two.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download two.ts" title="Download two.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">quote</span><span class="p">(</span>rate<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> fee<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span><span class="p">,</span> rate <span class="o">|</span> fee<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> n <span class="o">=</span><span class="o">&gt;</span> n <span class="o">*</span> rate <span class="o">+</span> fee<span class="p">;</span>
@@ -321,15 +315,12 @@
 </figure>
 <h2 id="carry-the-data-with-the-function">Carry the data with the function <a class="anchor" href="#carry-the-data-with-the-function" aria-label="Link to Carry the data with the function">#</a></h2>
 <p>A borrowed local would disappear at return. A moving arrow can instead keep its own copy of the data. Taking owned inputs also makes the independence clear to callers.</p>
-<figure class="example" data-file="independent.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">independent.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download independent.ts" title="Download independent.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">quote</span><span class="p">(</span>rate<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> fee<span class="o">:</span> <span class="kt">owned</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> n <span class="o">*</span> rate <span class="o">+</span> fee<span class="p">)</span><span class="p">;</span>
@@ -344,15 +335,12 @@
 </figure>
 <h2 id="register-a-callback-for-later">Register a callback for later <a class="anchor" href="#register-a-callback-for-later" aria-label="Link to Register a callback for later">#</a></h2>
 <p>A method can keep a callback in a list. That makes a borrow of an input unsafe to keep. The compiler points at the argument that carries the borrow.</p>
-<figure class="example" data-file="save.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">save.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download save.ts" title="Download save.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Notices</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    all<span class="o">:</span> <span class="p">(</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="p">)</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
@@ -373,15 +361,12 @@
  Compiler error</strong><pre tabindex="0">notices.add(() =&gt; name);
             ^ ORIGIN02 This value may outlive its backing storage or violate the declared origin.</pre></div>
 <p>The access <code>owned</code> gives the method the function itself. It makes no copy of the function&rsquo;s borrowed data. Make the callback independent at creation.</p>
-<figure class="example" data-file="keep.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">keep.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download keep.ts" title="Download keep.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Notices</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    all<span class="o">:</span> <span class="p">(</span><span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="p">)</span><span class="p">[</span><span class="p">]</span><span class="p">;</span>
@@ -404,15 +389,12 @@
 <p>The same lifetime check applies to an interface value or a generic value that the function keeps through an input it can change. These types can hide borrowed data.</p>
 <h2 id="call-without-storing">Call without storing <a class="anchor" href="#call-without-storing" aria-label="Link to Call without storing">#</a></h2>
 <p>A helper that calls a callback immediately and keeps nothing can borrow a local. The distinction follows the work the helper does, including calls it makes to other functions.</p>
-<figure class="example" data-file="now.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">now.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download now.ts" title="Download now.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">render</span><span class="p">(</span>message<span class="o">:</span> <span class="p">(</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;Hello &quot;</span> <span class="o">+</span> <span class="nf">message</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>

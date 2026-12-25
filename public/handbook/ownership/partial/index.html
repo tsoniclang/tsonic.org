@@ -266,15 +266,12 @@
 <p class="lead">A field can transfer its value to another owner while the rest of the object stays in place. Put a new value in the field before using or releasing the whole object.</p>
 <article><h2 id="take-one-part-of-a-record">Take one part of a record <a class="anchor" href="#take-one-part-of-a-record" aria-label="Link to Take one part of a record">#</a></h2>
 <p>The dispatch desk takes the list of orders and leaves the desk number alone. The list now belongs to <code>batch</code>. Filling the field again makes the desk complete.</p>
-<figure class="example" data-file="dispatch.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">dispatch.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download dispatch.ts" title="Download dispatch.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Desk</span> <span class="o">=</span> <span class="p">{</span> <span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> orders<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -291,15 +288,12 @@
 <p>The field must be writable. A <code>readonly</code> field cannot be taken and filled again. Only the moved part is missing. A different field can be read. Passing the entire desk to another function requires all fields.</p>
 <h2 id="restore-the-field-on-every-path">Restore the field on every path <a class="anchor" href="#restore-the-field-on-every-path" aria-label="Link to Restore the field on every path">#</a></h2>
 <p>An early return releases the local desk. The compiler reports the path where the field would still be empty.</p>
-<figure class="example" data-file="hole.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">hole.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download hole.ts" title="Download hole.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Desk</span> <span class="o">=</span> <span class="p">{</span> orders<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -317,15 +311,12 @@
 <p>Restore the field before returning, as in the first example. Replacing the entire desk cannot fill a missing field because replacing a desk first releases the old one.</p>
 <h2 id="prepare-a-replacement-before-taking-the-old-value">Prepare a replacement before taking the old value <a class="anchor" href="#prepare-a-replacement-before-taking-the-old-value" aria-label="Link to Prepare a replacement before taking the old value">#</a></h2>
 <p>A failure can leave the function just like a return. The new list might never arrive here.</p>
-<figure class="example" data-file="failure.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">failure.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download failure.ts" title="Download failure.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Desk</span> <span class="o">=</span> <span class="p">{</span> orders<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -347,15 +338,12 @@
  Compiler error</strong><pre tabindex="0">desk.orders = load(open);
               ^ MOVE02 Restore the moved part before using the containing value or leaving it for cleanup.</pre></div>
 <p>Use <a href="/handbook/ownership/replace/">replace</a> to keep the old value in place until the new one is ready.</p>
-<figure class="example" data-file="refresh.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">refresh.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download refresh.ts" title="Download refresh.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Desk</span> <span class="o">=</span> <span class="p">{</span> orders<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -374,15 +362,12 @@
 </figure>
 <h2 id="keep-borrowed-values-complete">Keep borrowed values complete <a class="anchor" href="#keep-borrowed-values-complete" aria-label="Link to Keep borrowed values complete">#</a></h2>
 <p>A writable borrow allows replacement. It cannot give up ownership of just a field. Use <code>replace</code> for a change through a borrow.</p>
-<figure class="example" data-file="loan.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">loan.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download loan.ts" title="Download loan.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Desk</span> <span class="o">=</span> <span class="p">{</span> orders<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -397,15 +382,12 @@
             ^ MOVE01 The source does not grant ownership for this move.</pre></div>
 <h2 id="represent-an-empty-position">Represent an empty position <a class="anchor" href="#represent-an-empty-position" aria-label="Link to Represent an empty position">#</a></h2>
 <p>A missing value represented by <code>null</code> is different from a field left empty by a move. It is a complete value the owner can read and release.</p>
-<figure class="example" data-file="empty.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">empty.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download empty.ts" title="Download empty.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Tray</span> <span class="o">=</span> <span class="p">{</span> pages<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">

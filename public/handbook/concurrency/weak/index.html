@@ -266,15 +266,12 @@
 <p class="lead">Keep a way to find a shared value without keeping the value alive. A weak handle tells you when the last owner has gone.</p>
 <article><h2 id="check-whether-a-value-still-exists">Check whether a value still exists <a class="anchor" href="#check-whether-a-value-still-exists" aria-label="Link to Check whether a value still exists">#</a></h2>
 <p>Call <code>weak()</code> on a <a href="/handbook/concurrency/shared/">shared handle</a> to make a <code>Weak&lt;T&gt;</code>. It remembers which value to look for. Call <code>upgrade()</code> to get a new owner while the value is still alive.</p>
-<figure class="example" data-file="display.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">display.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download display.ts" title="Download display.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">show</span><span class="p">(</span>watcher<span class="o">:</span> <span class="nc">Weak</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> live <span class="o">=</span> watcher<span class="p">.</span><span class="nf">upgrade</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
@@ -293,15 +290,12 @@
 <p>The result of <code>upgrade</code> is <code>Shared&lt;T&gt; | null</code>. Test it before reading <code>value</code>. A successful upgrade keeps the object alive until that new handle ends too.</p>
 <h2 id="notice-the-end-of-the-last-owner">Notice the end of the last owner <a class="anchor" href="#notice-the-end-of-the-last-owner" aria-label="Link to Notice the end of the last owner">#</a></h2>
 <p>The last strong owner closes the opportunity to upgrade before cleanup begins. An upgrade that races with it either gains ownership in time or gives <code>null</code>. A weak handle can outlive the object. Here the function returns only a weak handle. The original owner goes away before its caller tries the upgrade.</p>
-<figure class="example" data-file="session.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">session.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download session.ts" title="Download session.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">start</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Weak</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> session <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;reader&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -318,15 +312,12 @@
 <p>Upgrading and taking ownership are one step. If a different thread releases the last owner first, the upgrade gives <code>null</code>. An upgrade cannot bring a released object back.</p>
 <h2 id="keep-an-upgraded-value">Keep an upgraded value <a class="anchor" href="#keep-an-upgraded-value" aria-label="Link to Keep an upgraded value">#</a></h2>
 <p>Here an upgrade takes place before the original owner ends. The result remains available to the caller.</p>
-<figure class="example" data-file="session.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">session.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download session.ts" title="Download session.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">start</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> session <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;reader&quot;</span><span class="p">)</span><span class="p">;</span>
@@ -344,15 +335,12 @@
 <h2 id="break-a-cycle">Break a cycle <a class="anchor" href="#break-a-cycle" aria-label="Link to Break a cycle">#</a></h2>
 <p>Two objects that both own the other through <code>Shared</code> keep each other alive. Neither can lose its last owner. Tsonic has no collector that breaks these cycles.</p>
 <p>Choose the direction of ownership. In a window with a button, the window can own the button and the button can refer back through a weak handle. Here the button can outlive the window too. The button stores only a weak link to the window&rsquo;s title.</p>
-<figure class="example" data-file="window.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
-<span class="file">window.ts</span>
 
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download window.ts" title="Download window.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Button</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    target<span class="o">:</span> <span class="nc">Weak</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>

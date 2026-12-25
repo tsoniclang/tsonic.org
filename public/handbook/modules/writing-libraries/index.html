@@ -266,15 +266,12 @@
 <p class="lead">Put a public module and its helpers in one package. Check the package on its own, then call it from a separate application.</p>
 <article><h2 id="choose-an-import-name">Choose an import name <a class="anchor" href="#choose-an-import-name" aria-label="Link to Choose an import name">#</a></h2>
 <p>An installed Tsonic library has a <code>name</code> in <code>tsonic.json</code> and no <code>main</code>. Here the name is <code>fare</code>. Its public entry is <code>src/index.ts</code>. Importing <code>fare</code> will find that file.</p>
-<figure class="example" data-file="tsonic.json">
+<figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
 <span class="file">tsonic.json</span>
-<span class="project">fare</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download tsonic.json" title="Download tsonic.json"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s">&quot;fare&quot;</span><span class="p">,</span>
@@ -286,15 +283,12 @@
 <p>A package name cannot begin like a relative path or use a <a href="/handbook/modules/packages/">name reserved by the language</a>. A name ending in a colon supplies a family of modules, as in <code>node:</code>.</p>
 <h2 id="keep-calculations-inside-the-library">Keep calculations inside the library <a class="anchor" href="#keep-calculations-inside-the-library" aria-label="Link to Keep calculations inside the library">#</a></h2>
 <p>In <code>internal</code> list the paths of private modules relative to the source folder, without <code>.ts</code>. Only files of this package can import the <code>rates</code> module directly.</p>
-<figure class="example" data-file="rates.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">rates.ts</span>
-<span class="project">fare</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download rates.ts" title="Download rates.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">offPeak</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> cents <span class="o">*</span> <span class="m">3</span> <span class="o">/</span> <span class="m">4</span><span class="p">;</span>
@@ -302,15 +296,12 @@
 </span></span></code></pre></div>
 </figure>
 <p>The public entry uses a relative import to reach the helper. It exports only the function callers need.</p>
-<figure class="example" data-file="index.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">index.ts</span>
-<span class="project">fare</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download index.ts" title="Download index.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> offPeak <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./rates.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -321,15 +312,12 @@
 </span></span></code></pre></div>
 </figure>
 <p>Another public file has the name <code>fare/pass</code>. It can use any of the package&rsquo;s modules, even one that a caller cannot import.</p>
-<figure class="example" data-file="pass.ts">
+<figure class="example">
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">pass.ts</span>
-<span class="project">fare</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download pass.ts" title="Download pass.ts"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> ticket <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./index.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -340,15 +328,12 @@
 </figure>
 <h2 id="make-the-source-available-to-npm">Make the source available to npm <a class="anchor" href="#make-the-source-available-to-npm" aria-label="Link to Make the source available to npm">#</a></h2>
 <p>For JavaScript the npm package needs its own name and version. Here they are independent of the import name. Include <code>src</code> and <code>tsonic.json</code> so that consumers get both parts. This local example stays private.</p>
-<figure class="example" data-file="package.json">
+<figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
 <span class="file">package.json</span>
-<span class="project">fare</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-<button data-download aria-label="Download package.json" title="Download package.json"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></svg>
-</button></div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s">&quot;city-fares&quot;</span><span class="p">,</span>
@@ -363,10 +348,8 @@
 <figcaption>
 <span class="kind">SH</span>
 
-<span class="project">fare</span>
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-</div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
 </span></span></code></pre></div>
@@ -378,10 +361,8 @@
 <figcaption>
 <span class="kind">SH</span>
 
-
-<div class="actions"><button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
-</div>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="p">.</span><span class="p">.</span><span class="o">/</span>city<span class="o">-</span>fares
 </span></span></code></pre></div>
