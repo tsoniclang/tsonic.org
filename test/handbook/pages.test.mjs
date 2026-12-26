@@ -69,6 +69,7 @@ const previous = [
     "concurrency/async", "concurrency/locks", "concurrency/sequences", "concurrency/shared", "concurrency/threads",
     "failure/cleanup", "failure/errors-in-programs", "failure/finish",
     "libraries/embedding", "libraries/external", "libraries/packages",
+    "modules/embedding", "start/first-library",
     "ownership/closures", "ownership/copying", "ownership/origins", "ownership/ownership",
     "ownership/partial", "ownership/places", "ownership/views",
     "reference/errors", "reference/library", "reference/targets", "reference/types",

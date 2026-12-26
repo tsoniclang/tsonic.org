@@ -3,8 +3,6 @@
 [Tsonic.org](https://tsonic.org) displays the language handbook from
 `tsonic/docs/handbook`. The home page uses the same `start/overview.md` as
 the first chapter. Both start with npm installation and the choice of backend.
-The release notice lives in `layouts/partials/article.html`. Update it as
-the launcher packages and the C# and Rust backends become available.
 
 ## Handbook navigation
 
