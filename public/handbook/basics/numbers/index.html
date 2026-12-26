@@ -279,6 +279,7 @@
 <li><a href="/handbook/gpu/errors/">Features and errors</a></li>
 <li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
 <li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
+<li><a href="/handbook/gpu/layer/">A layer of a language model</a></li>
 </ul>
 </details>
 <details>
@@ -507,6 +508,22 @@
 <h2 id="store-a-fraction-in-16-bits">Store a fraction in 16 bits <a class="anchor" href="#store-a-fraction-in-16-bits" aria-label="Link to Store a fraction in 16 bits">#</a></h2>
 <p><code>float16</code> has five exponent bits and ten fraction bits. Its largest finite value is 65,504. <code>bfloat16</code> has eight exponent bits and seven fraction bits. Use it when exponent range matters more than precision. Both are available on the host. <a href="/handbook/gpu/values/">Device calculations</a> can require a feature check.</p>
 <p>A literal takes these types only when requested. Converting an existing number rounds directly to the destination format. An intermediate conversion to <code>float32</code> can change which side of a midpoint the original value falls on.</p>
+<p>Both formats represent one half exactly.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sum</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">float32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> left<span class="o">:</span> float16 <span class="o">=</span> <span class="m">0.5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> right<span class="o">:</span> bfloat16 <span class="o">=</span> <span class="m">0.5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">float32</span><span class="p">(</span>left<span class="p">)</span> <span class="o">+</span> <span class="kt">float32</span><span class="p">(</span>right<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>sum()</code> <span>gives</span> <samp>1</samp></div>
+</figure>
 <h2 id="read-a-very-small-measurement">Read a very small measurement <a class="anchor" href="#read-a-very-small-measurement" aria-label="Link to Read a very small measurement">#</a></h2>
 <p>The smallest nonzero magnitudes are called subnormal values. They have fewer significant digits. Smaller magnitudes may round to zero. Here <code>1e-45</code> stays positive in <code>float32</code>, but <code>1e-46</code> rounds to zero.</p>
 <figure class="example">

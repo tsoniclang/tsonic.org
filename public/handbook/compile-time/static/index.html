@@ -279,6 +279,7 @@
 <li><a href="/handbook/gpu/errors/">Features and errors</a></li>
 <li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
 <li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
+<li><a href="/handbook/gpu/layer/">A layer of a language model</a></li>
 </ul>
 </details>
 <details>
@@ -478,6 +479,67 @@
 <div class="outcome"><code>area()</code> <span>gives</span> <samp>0</samp></div>
 </figure>
 <p>A failure during mandatory evaluation is reported at compile time. An ordinary run-time calculation that can fail keeps its usual <a href="/handbook/errors/throwing/">error handling</a>.</p>
+<h2 id="give-a-number-limits">Give a number limits <a class="anchor" href="#give-a-number-limits" aria-label="Link to Give a number limits">#</a></h2>
+<p>The two limits belong to the type. The constructor checks the number
+against both limits. A value equal to either limit also fails.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Between</span><span class="o">&lt;</span><span class="nc">Low</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">High</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> value<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>value <span class="o">&lt;</span><span class="o">=</span> <span class="nc">Low</span> <span class="o">|</span><span class="o">|</span> value <span class="o">&gt;</span><span class="o">=</span> <span class="nc">High</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">`${value} is not between ${Low} and ${High}`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>value <span class="o">=</span> value<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">seats</span><span class="p">(</span>x<span class="o">:</span> <span class="nc">Between</span><span class="o">&lt;</span><span class="m">12</span><span class="p">,</span> <span class="m">32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> x<span class="p">.</span>value <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">seats</span><span class="p">(</span><span class="k">new</span> <span class="nc">Between</span><span class="o">&lt;</span><span class="m">12</span><span class="p">,</span> <span class="m">32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">20</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>total()</code> <span>gives</span> <samp>40</samp></div>
+</figure>
+<p>Without <code>comptime</code> the constructor throws when the program runs if
+the number is outside the limits. Ask for the value at compile time
+to report a bad constant during compilation.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Between</span><span class="o">&lt;</span><span class="nc">Low</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">High</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">readonly</span> value<span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">constructor</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>value <span class="o">&lt;</span><span class="o">=</span> <span class="nc">Low</span> <span class="o">|</span><span class="o">|</span> value <span class="o">&gt;</span><span class="o">=</span> <span class="nc">High</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">`${value} is not between ${Low} and ${High}`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">this</span><span class="p">.</span>value <span class="o">=</span> value<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">known</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> <span class="k">new</span> <span class="nc">Between</span><span class="o">&lt;</span><span class="m">12</span><span class="p">,</span> <span class="m">32</span><span class="o">&gt;</span><span class="p">(</span><span class="m">40</span><span class="p">)</span><span class="p">.</span>value<span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">known</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>CONST04</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">return comptime(known());
+       ^ CONST04 found Throw A required compile-time evaluation failed. 40 is not between 12 and 32</pre></div>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">
