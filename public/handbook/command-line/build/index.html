@@ -316,6 +316,38 @@
 <h1>Building and running a program</h1>
 <p class="lead">Generate the output for each target, then use its tools to run the program. Keep the output separate from your sources.</p>
 <article><h2 id="build-the-program-and-run-it">Build the program and run it <a class="anchor" href="#build-the-program-and-run-it" aria-label="Link to Build the program and run it">#</a></h2>
+<p><code>tsonic build</code> writes the target files, prints the next command as text and stops. You run Node, <code>mojo build</code>, <code>dotnet build</code> or <code>dotnet publish</code>, or <code>cargo build</code> separately. Set up the project and restore dependencies with the platform tools. Keep their options in the platform manifest. Tsonic forwards no build options. To inspect imported types it can use <code>mojo doc</code>, <code>cargo metadata</code> or <code>rustdoc</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Target</th>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/handbook/javascript/build/">JavaScript</a></td>
+					<td><code>npx tsonic build</code> → <code>out/js</code></td>
+					<td>Node runs the modules directly with <code>node out/js/start.mjs</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/mojo/build/">Mojo</a></td>
+					<td><code>npx tsonic build</code> → <code>out/mojo</code></td>
+					<td><code>pixi run mojo build -I out/mojo out/mojo/start.mojo -o app</code> then <code>./app</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/csharp/build/">C#</a></td>
+					<td><code>npx tsonic build</code> → <code>out/csharp</code></td>
+					<td><code>dotnet build -c Release</code> then <code>dotnet run -c Release --no-build</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/rust/build/">Rust</a></td>
+					<td><code>npx tsonic build</code> → <code>out/rust</code></td>
+					<td><code>cargo build --release</code> then <code>cargo run --release</code></td>
+			</tr>
+	</tbody>
+</table>
 <p>Run <code>npx tsonic build</code> from the folder with <code>tsonic.json</code>. The launcher checks that every selected backend and its binary are installed before starting any of them. It builds in settings order and stops at the first failure. An earlier successful target keeps its new output.</p>
 <p>For a <a href="/handbook/command-line/new/">new project</a> with a single backend, run the commands for your target. These examples use JavaScript and Mojo. See also <a href="/handbook/csharp/build/">C# publishing</a> and <a href="/handbook/rust/build/">building with Cargo</a>.</p>
 <figure class="example">

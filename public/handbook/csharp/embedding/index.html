@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Call from the host · Tsonic</title>
-<meta name="description" content="Find the exported CLR type and method in the manifest and call the managed library from a .NET project.">
+<meta name="description" content="Find the exported CLR type and method in generated C# and call the managed library from a .NET project.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -314,11 +314,25 @@
  C#</div>
 
 <h1>Call from the host</h1>
-<p class="lead">Find the exported CLR type and method in the manifest and call the managed library from a .NET project.</p>
+<p class="lead">Find the exported CLR type and method in generated C# and call the managed library from a .NET project.</p>
 <article><h2 id="find-the-function">Find the function <a class="anchor" href="#find-the-function" aria-label="Link to Find the function">#</a></h2>
-<p>Build the <a href="/handbook/csharp/first-library/">postage library</a>. Reference the generated <code>Tsonic.Library.csproj</code> from the consuming .NET project. Look up <code>charge</code> in <code>exports</code> in <code>out/csharp/manifest.json</code>. Use the recorded assembly, CLR type and method names. The generated library gives each selected module its own class. Recheck the manifest after changing the package name or selected entries.</p>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td>Include the generated C# in your SDK project and run <code>dotnet build</code> or <code>dotnet publish</code>.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Build the <a href="/handbook/csharp/first-library/">postage library</a>. Reference your library project from the consuming .NET project. Find the CLR type and method for <code>charge</code> in the generated C# source. The generated library gives each selected module its own class. Recheck the source after changing the package name or selected entries.</p>
 <h2 id="match-the-arguments">Match the arguments <a class="anchor" href="#match-the-arguments" aria-label="Link to Match the arguments">#</a></h2>
-<p>The postage function takes a <code>uint</code> count and returns a <code>uint</code> amount in cents. Supply <code>4u</code> for four boxes. Keep the failure path for the checked calculation separate from a successful result. The manifest indicates whether an operation can fail or wait.</p>
+<p>The postage function takes a <code>uint</code> count and returns a <code>uint</code> amount in cents. Supply <code>4u</code> for four boxes. Keep the failure path for the checked calculation separate from a successful result. The method signature indicates whether an operation can fail or wait.</p>
 <p>Respect the signature&rsquo;s nullability and ownership. A <code>ref</code> parameter needs writable storage. A read-only loan cannot become a mutable reference in the caller. A returned borrow needs a live source. Keep converted text separate from storage on which a loan depends.</p>
 <h2 id="check-the-result">Check the result <a class="anchor" href="#check-the-result" aria-label="Link to Check the result">#</a></h2>
 <p>For four boxes the calculation is four times 75 plus 25, or 325 cents. Include an overflow case when testing the caller. Publish the consuming application for native deployment. The selected functions themselves form a managed library. See <a href="/handbook/csharp/limits/">platform behaviour</a> for the limits on a public signature.</p>

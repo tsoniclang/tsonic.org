@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Export a function · Tsonic</title>
-<meta name="description" content="Select a Tsonic function for a C# caller and find it in the manifest.">
+<meta name="description" content="Select a Tsonic function for a C# caller and find it in generated C#.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -314,9 +314,37 @@
  C#</div>
 
 <h1>Export a function</h1>
-<p class="lead">Select a Tsonic function for a C# caller and find it in the manifest.</p>
+<p class="lead">Select a Tsonic function for a C# caller and find it in generated C#.</p>
 <article><h2 id="write-an-exported-function">Write an exported function <a class="anchor" href="#write-an-exported-function" aria-label="Link to Write an exported function">#</a></h2>
-<p>Use a fresh folder with <a href="/handbook/csharp/build/">the tools for C#</a>. A library provides functions to another program. There is no starting function called <code>main</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td>Include the generated C# in your SDK project and run <code>dotnet build</code> or <code>dotnet publish</code>.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Use <a href="/handbook/csharp/build/">the tools for C#</a>. In a fresh folder run <code>dotnet new classlib -n postage -o . -f net11.0</code>. Remove the sample <code>Class1.cs</code>. Use the same properties and npm exclusion as in the application example. Omit <code>PublishAot</code> for this managed library. A library provides functions to another program. There is no starting function called <code>main</code>.</p>
 <p>Save this file as <code>src/postage.ts</code>. It charges 75 cents per box and a single handling fee of 25 cents.</p>
 <figure class="example">
 <figcaption>
@@ -362,7 +390,7 @@
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
 </span></span></code></pre></div>
 </figure>
-<p>Build the managed library with <code>dotnet build out/csharp/Tsonic.Library.csproj -c Release</code>. Publish the consuming application to create a native executable. Read <code>out/csharp/manifest.json</code> for the <a href="/handbook/csharp/embedding/">host call</a>. The <code>checked</code> calculation can fail, so the caller must handle overflow.</p>
+<p>Build the managed library with <code>dotnet build postage.csproj -c Release</code>. Find the public type and method in the generated C# for the <a href="/handbook/csharp/embedding/">host call</a>. Publish the consuming application for native deployment.</p>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">

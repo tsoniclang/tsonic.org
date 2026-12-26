@@ -316,8 +316,35 @@
 <h1>Libraries and native files</h1>
 <p class="lead">Resolve imports with Cargo, provide a native function and check the interface to a crate.</p>
 <article><h2 id="install-dependencies">Install dependencies <a class="anchor" href="#install-dependencies" aria-label="Link to Install dependencies">#</a></h2>
-<p>Declare dependencies in <code>Cargo.toml</code> and run <code>cargo fetch</code>. For example, use <code>cargo add node-rust</code> for <code>node:</code> modules or <code>cargo add globals-rust</code> for <code>js:</code> modules. Each crate that uses the Tsonic runtime must use the version of <code>tsonic_runtime</code> required by the backend.</p>
-<p>The compiler uses the locked dependencies and enabled features from Cargo. The reader checks a crate&rsquo;s public signatures with <code>rustdoc</code> during both <code>check</code> and <code>build</code>. <a href="/handbook/rust/build/#check-build-and-run">Checking a project can run crate code</a>. The reader needs a supported documentation format even when a newer compiler can build the generated Rust.</p>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Install Tsonic libraries with npm. Pure source libraries need no Cargo entry. For a library with native Rust code, add its local crate by path. For example, to use <code>node:</code> modules run these commands.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>rust
+</span></span><span class="line"><span class="cl">cargo add <span class="o">-</span><span class="o">-</span>path node_modules<span class="o">/</span><span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>rust
+</span></span><span class="line"><span class="cl">cargo fetch
+</span></span></code></pre></div>
+</figure>
+<p>Keep platform crate dependencies in <code>Cargo.toml</code>. Reference the same npm-installed runtime by path in every crate that uses it. Run <code>cargo add --path node_modules/@tsonic/rust/runtime</code> in the project.</p>
+<p>The compiler uses the locked dependencies and enabled features from Cargo. The reader checks a crate&rsquo;s public signatures with <code>rustdoc</code> during both <code>check</code> and <code>build</code>. <a href="/handbook/rust/build/#build">Checking a project can run crate code</a>. The reader needs a supported documentation format even when a newer compiler can build the generated Rust.</p>
 <h2 id="write-a-native-file">Write a native file <a class="anchor" href="#write-a-native-file" aria-label="Link to Write a native file">#</a></h2>
 <p>For the <a href="/handbook/modules/external/">external declaration</a> <code>export declare function half(n: int32): int32;</code> in <code>src/render.ts</code>, put this function in <code>src/render.rs</code>.</p>
 <figure class="example">

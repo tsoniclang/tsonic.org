@@ -315,10 +315,11 @@
 
 <h1>Install and build</h1>
 <p class="lead">Generate Mojo sources, compile them with Modular’s tools and run the native executable.</p>
-<article><h2 id="install-the-tools">Install the tools <a class="anchor" href="#install-the-tools" aria-label="Link to Install the tools">#</a></h2>
-<p>Install <a href="/handbook/start/install/">Tsonic</a> and the backend with npm. Install <a href="https://mojolang.org/install/">Mojo</a> separately. The backend checks the installed version of Mojo. Use the version required by that backend in the environment where you run both compilers.</p>
-<p>Use Linux x64 with glibc or macOS on Apple silicon. Check <a href="https://mojolang.org/docs/requirements/">Modular’s system requirements</a> for the processor, operating system and developer tools. On macOS use the Apple silicon toolchain.</p>
-<p>In a new project, set up <a href="https://pixi.sh/">Pixi</a> first so the project uses the platform of this computer. The commands below create a Mojo environment, then install the Tsonic tools.</p>
+<article><h2 id="setup">Setup <a class="anchor" href="#setup" aria-label="Link to Setup">#</a></h2>
+<p>Install <a href="https://mojolang.org/install/">Mojo</a> in your development environment. The backend checks the installed version of Mojo. Use the version required by that backend in the environment where you run both compilers.</p>
+<p>Use Linux x64 with glibc. Check <a href="https://mojolang.org/docs/requirements/">Modular’s system requirements</a> for the processor, operating system and developer tools.</p>
+<h3 id="1-platform">1. Platform <a class="anchor" href="#1-platform" aria-label="Link to 1. Platform">#</a></h3>
+<p>Use <a href="https://pixi.sh/latest/reference/cli/pixi/init/">pixi init</a> in an empty folder. In an existing Pixi workspace keep its manifest and add Mojo if needed.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -329,14 +330,29 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi init <span class="o">-</span>c https<span class="o">:</span><span class="o">/</span><span class="o">/</span>conda<span class="p">.</span>modular<span class="p">.</span>com<span class="o">/</span>max<span class="o">/</span> <span class="o">-</span>c conda<span class="o">-</span>forge
 </span></span><span class="line"><span class="cl">pixi add mojo
 </span></span><span class="line"><span class="cl">pixi run mojo <span class="o">-</span><span class="o">-</span>version
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>mojo
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
 </span></span></code></pre></div>
 </figure>
-<p>With several backends use <code>npx tsonic new mojo</code>. The command preserves your existing <code>pixi.toml</code>. Keep <code>pixi.lock</code> with the project. If <code>MOJO_VERSION</code> names a different release, use <code>pixi add</code> with that exact version of <code>mojo</code>.</p>
-<h2 id="generate-and-compile">Generate and compile <a class="anchor" href="#generate-and-compile" aria-label="Link to Generate and compile">#</a></h2>
+<h3 id="2-tsonic">2. Tsonic <a class="anchor" href="#2-tsonic" aria-label="Link to 2. Tsonic">#</a></h3>
+<p>Use <code>npx tsonic help mojo</code> after installation to print the setup steps and the address of this page.</p>
+<p>Skip <code>npm init</code> if the project has a <code>package.json</code>. Install the libraries for <code>js:</code> and <code>node:</code> through npm.</p>
+<p><code>npx tsonic build</code> writes the target files, prints the next command and stops. Run Mojo yourself. Keep platform options in <code>pixi.toml</code>. Tsonic passes no options to the platform tool. To <a href="/handbook/command-line/new/#keep-existing-files">add a second target</a>, keep your existing source and edit <code>targets</code>.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>mojo
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>mojo <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>mojo
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new mojo
+</span></span></code></pre></div>
+</figure>
+<p>The command writes only <code>tsonic.json</code>, <code>src/main.ts</code> and <code>tsconfig.json</code>. Keep <code>pixi.lock</code> with the project. If <code>MOJO_VERSION</code> names a different release, use <code>pixi add</code> with that exact version of <code>mojo</code>.</p>
 <p>Use <code>&quot;targets&quot;: [&quot;mojo&quot;]</code> in <code>tsonic.json</code>. The entry for the empty application is <code>src/main.ts</code>. The following commands build it in the Pixi environment. The empty application exits silently.</p>
+<h2 id="build">Build <a class="anchor" href="#build" aria-label="Link to Build">#</a></h2>
+<h3 id="1-tsonic-writes-the-files">1. Tsonic writes the files <a class="anchor" href="#1-tsonic-writes-the-files" aria-label="Link to 1. Tsonic writes the files">#</a></h3>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -346,7 +362,17 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run <span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span><span class="line"><span class="cl">pixi run <span class="nb">npx</span> <span class="nb">tsonic</span> build
-</span></span><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span></code></pre></div>
+</figure>
+<h3 id="2-the-platform-builds-them">2. The platform builds them <a class="anchor" href="#2-the-platform-builds-them" aria-label="Link to 2. The platform builds them">#</a></h3>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
 </span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>

@@ -17,7 +17,12 @@ test("the home page shows the first chapter and its navigation", () => {
     assert.equal(home, main("handbook/start/overview/index.html"));
     assert.match(home, /<article>\s*<h2 id="install-tsonic">/);
     const first = /<pre[^>]*><code[^>]*>([^]*?)<\/code>/.exec(home);
-    assert.equal(plain(first[1]).trim(), "npm install --save-dev tsonic");
+    assert.equal(plain(first[1]).trim(), "npm init -y");
+    const second = [...home.matchAll(/<pre[^>]*><code[^>]*>([^]*?)<\/code>/g)][1];
+    assert.equal(plain(second[1]).trim(), [
+        "npm install --save-dev tsonic @tsonic/javascript", "npx tsonic new js", "npx tsonic build"
+    ].join("\n"));
+    assert.ok(home.includes("node out/js/start.mjs"));
 });
 
 test("the four target guides use the same chapter order and titles", () => {
