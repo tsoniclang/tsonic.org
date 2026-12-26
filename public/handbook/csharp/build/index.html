@@ -315,8 +315,40 @@
 
 <h1>Install and build</h1>
 <p class="lead">Generate C# source for .NET and publish an application with Native AOT.</p>
-<article><h2 id="install-the-tools">Install the tools <a class="anchor" href="#install-the-tools" aria-label="Link to Install the tools">#</a></h2>
-<p>Use the <a href="https://dotnet.microsoft.com/download/dotnet/11.0">.NET 11 SDK</a> and the <a href="https://learn.microsoft.com/dotnet/core/deploying/native-aot/">Native AOT prerequisites</a> for the build host. Install the <a href="/handbook/start/install/">Tsonic command</a> and the backend separately from the SDK.</p>
+<article><h2 id="setup">Setup <a class="anchor" href="#setup" aria-label="Link to Setup">#</a></h2>
+<h3 id="1-platform">1. Platform <a class="anchor" href="#1-platform" aria-label="Link to 1. Platform">#</a></h3>
+<p>Install the <a href="https://dotnet.microsoft.com/download/dotnet/11.0">.NET 11 SDK</a> and the <a href="https://learn.microsoft.com/dotnet/core/deploying/native-aot/">Native AOT prerequisites</a>. In an empty folder use <a href="https://learn.microsoft.com/dotnet/core/tools/dotnet-new">dotnet new</a> to create the project that compiles the generated files. For an existing application keep its SDK project.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">dotnet new console <span class="o">-</span>n app <span class="o">-</span>o <span class="p">.</span> <span class="o">-</span>f net11<span class="p">.</span><span class="m">0</span>
+</span></span></code></pre></div>
+</figure>
+<p>Remove the template <code>Program.cs</code> so only the generated <code>Main</code> remains. The SDK includes local <code>src</code> and generated <code>out/csharp</code> by default. Exclude npm dependencies so the SDK does not compile provider sources twice. In <code>app.csproj</code> add this block before the closing <code>Project</code> tag.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">XML</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">PropertyGroup</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">AllowUnsafeBlocks</span><span class="p">&gt;</span>true<span class="p">&lt;/</span><span class="nt">AllowUnsafeBlocks</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">Features</span><span class="p">&gt;</span>$(Features);runtime-async=on<span class="p">&lt;/</span><span class="nt">Features</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">PropertyGroup</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ItemGroup</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">Compile</span> <span class="na">Remove</span><span class="o">=</span><span class="s">&quot;node_modules/**/*.cs&quot;</span> <span class="p">/</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">ItemGroup</span><span class="p">&gt;</span>
+</span></span></code></pre></div>
+</figure>
+<p>For native publication add <code>&lt;PublishAot&gt;true&lt;/PublishAot&gt;</code> inside <code>PropertyGroup</code>. For <a href="/handbook/csharp/libraries/">native packages</a> add the required project references and restore them before checking.</p>
+<h3 id="2-tsonic">2. Tsonic <a class="anchor" href="#2-tsonic" aria-label="Link to 2. Tsonic">#</a></h3>
+<p>Use <code>npx tsonic help csharp</code> after installation to print the setup steps and the address of this page.</p>
+<p>Skip <code>npm init</code> if you have a <code>package.json</code>. The JSON package is optional. The command <code>new</code> writes only <code>tsonic.json</code>, <code>src/main.ts</code> and <code>tsconfig.json</code>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -326,22 +358,13 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
 </span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>csharp
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>json
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new csharp
 </span></span></code></pre></div>
 </figure>
-<p>With several backends installed, use <code>npx tsonic new csharp</code>. The target key is <code>csharp</code>. For a program starting in <code>src/main.ts</code> the settings are as follows.</p>
-<figure class="example">
-<figcaption>
-<span class="kind">JSON</span>
-
-<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
-<span>Copy</span></button>
-</figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;csharp&quot;</span><span class="p">]</span> <span class="p">}</span>
-</span></span></code></pre></div>
-</figure>
-<h2 id="generate-the-application">Generate the application <a class="anchor" href="#generate-the-application" aria-label="Link to Generate the application">#</a></h2>
-<p>Restore the project&rsquo;s NuGet dependencies first. For <a href="/handbook/csharp/libraries/">native C# files</a>, both <code>check</code> and <code>build</code> build the root library as needed to read its metadata.</p>
+<p>To <a href="/handbook/command-line/new/#keep-existing-files">add a second target</a>, keep your source and add <code>&quot;csharp&quot;</code> to <code>targets</code>.</p>
+<h2 id="build">Build <a class="anchor" href="#build" aria-label="Link to Build">#</a></h2>
+<h3 id="1-tsonic-writes-the-files">1. Tsonic writes the files <a class="anchor" href="#1-tsonic-writes-the-files" aria-label="Link to 1. Tsonic writes the files">#</a></h3>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -349,36 +372,37 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">dotnet restore app<span class="p">.</span>csproj
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
-</span></span><span class="line"><span class="cl">dotnet publish out<span class="o">/</span>csharp<span class="o">/</span>Tsonic<span class="p">.</span>Program<span class="p">.</span>csproj <span class="o">-</span>c Release <span class="o">\</span>
-</span></span><span class="line"><span class="cl">    <span class="o">-</span>o out<span class="o">/</span>csharp<span class="o">/</span>publish
-</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>out<span class="o">/</span>csharp<span class="o">/</span>publish<span class="o">/</span>Tsonic<span class="p">.</span>Program
 </span></span></code></pre></div>
 </figure>
-<p>The Tsonic build writes the SDK project, <code>manifest.json</code>, C# sources under <code>generated</code> and the required runtime sources under <code>runtime</code> in <code>out/csharp</code>. The .NET SDK builds the executable. Publish on the host where you intend to run it. The next successful Tsonic build replaces even the publish directory under <code>out/csharp</code>. Copy the executable elsewhere to keep it.</p>
-<h2 id="choose-a-project">Choose a project <a class="anchor" href="#choose-a-project" aria-label="Link to Choose a project">#</a></h2>
-<p><code>new</code> creates a library project named <code>app.csproj</code>. Select it explicitly if several projects share the root. A project with no native files and no package dependencies can omit both the root project and the restore.</p>
+<p>Tsonic writes C# sources in <code>out/csharp</code>, prints the next command and stops. It writes no SDK project and passes no options to the SDK.</p>
+<h3 id="2-the-platform-builds-them">2. The platform builds them <a class="anchor" href="#2-the-platform-builds-them" aria-label="Link to 2. The platform builds them">#</a></h3>
 <figure class="example">
 <figcaption>
-<span class="kind">JSON</span>
+<span class="kind">SH</span>
 
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&quot;csharp&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&quot;project&quot;</span><span class="p">:</span> <span class="s">&quot;app.csproj&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&quot;output&quot;</span><span class="p">:</span> <span class="s">&quot;out/csharp&quot;</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">dotnet build <span class="o">-</span>c Release
+</span></span><span class="line"><span class="cl">dotnet run <span class="o">-</span>c Release <span class="o">-</span><span class="o">-</span>no<span class="o">-</span>build
 </span></span></code></pre></div>
 </figure>
-<p>To <a href="/handbook/csharp/first-library/">call selected functions</a> from C#, omit <code>main</code> and name the functions under <code>exports</code>.</p>
+<p>For a native executable, build and publish on the intended host.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">dotnet publish <span class="o">-</span>c Release <span class="o">-</span>o publish
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>publish<span class="o">/</span>app
+</span></span></code></pre></div>
+</figure>
+<h2 id="choose-a-project">Choose a project <a class="anchor" href="#choose-a-project" aria-label="Link to Choose a project">#</a></h2>
+<p>Use a console project for a program and a <a href="/handbook/csharp/first-library/">class library</a> for selected exports. Keep the project file outside Tsonic&rsquo;s output folder.</p>
 <h2 id="keep-output-separate">Keep output separate <a class="anchor" href="#keep-output-separate" aria-label="Link to Keep output separate">#</a></h2>
 <p>The common <a href="/handbook/modules/settings/#set-the-entry-and-the-output-folder">output setting</a> can move the generated project. Pass its new directory to <code>dotnet publish</code>. Keep the files you maintain outside that directory. The next successful Tsonic build replaces the entire directory.</p>
 </article>

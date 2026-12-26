@@ -346,7 +346,7 @@
 <p>For the first three calls the device chooses the groups. Use <code>run</code> for work that needs complete groups. Construct a grid with <code>line(groups, threads)</code>, <code>plane(groupsX, groupsY, threadsX, threadsY)</code> or <code>space</code> with three group counts followed by three thread counts. Check <code>gpu.limits</code>. An invalid grid raises an error at launch.</p>
 <p><code>at.index</code> counts across the run starting at zero, with x changing fastest, then y, then z. <code>at.global</code> gives the three coordinates. <code>at.group</code> locates the group and <code>at.thread</code> locates the thread within it. <code>at.grid.groups</code> and <code>at.grid.threads</code> give the dimensions. Coordinates and counts are <code>uint32</code> values.</p>
 <h2 id="multiply-two-matrices-in-tiles">Multiply two matrices in tiles <a class="anchor" href="#multiply-two-matrices-in-tiles" aria-label="Link to Multiply two matrices in tiles">#</a></h2>
-<p>Use square matrices whose side length is a multiple of 32. Each group needs 1,024 threads. Check the group and shared storage limits before using this shape. The two calls to <code>at.shared</code> give separate arrays for each group. Their initial contents are unspecified.</p>
+<p>Use square matrices whose side length is a positive multiple of 32. Supply separate output storage and one element per matrix position in each buffer. Each group needs 1,024 threads. Check the group and shared storage limits before using this shape. The two calls to <code>at.shared</code> give separate arrays for each group. Their initial contents are unspecified.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>

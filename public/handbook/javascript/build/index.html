@@ -315,8 +315,9 @@
 
 <h1>Install and build</h1>
 <p class="lead">Generate ES modules for Node. Run a program, load a library or use the same build in workers.</p>
-<article><h2 id="install-and-run">Install and run <a class="anchor" href="#install-and-run" aria-label="Link to Install and run">#</a></h2>
-<p>Use Node 26 starting with 26.13.1 on a <a href="/handbook/start/install/">supported build host</a>. Start in an empty directory. If you already have a <code>package.json</code>, skip the first line.</p>
+<article><h2 id="setup">Setup <a class="anchor" href="#setup" aria-label="Link to Setup">#</a></h2>
+<h3 id="1-platform">1. Platform <a class="anchor" href="#1-platform" aria-label="Link to 1. Platform">#</a></h3>
+<p>Use Node 26 starting with 26.13.1 on a <a href="/handbook/start/install/">supported build host</a>. In an empty folder run <a href="https://docs.npmjs.com/cli/v11/commands/npm-init/">npm init</a>. Skip this step for an existing npm project.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -325,14 +326,49 @@
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>javascript
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
 </span></span></code></pre></div>
 </figure>
-<p>If you have several backends, use <code>npx tsonic new js</code>. The empty application exits without printing anything. <a href="/handbook/start/install/#print-a-first-line">Run a first program</a> adds a console and a price calculation.</p>
+<h3 id="2-tsonic">2. Tsonic <a class="anchor" href="#2-tsonic" aria-label="Link to 2. Tsonic">#</a></h3>
+<p>Use <code>npx tsonic help js</code> after installation to print the setup steps and the address of this page.</p>
+<p>Install the console and Node libraries for <code>js:</code> and <code>node:</code> imports. The empty program itself needs neither library. The command <code>new</code> writes <code>tsonic.json</code>, <code>src/main.ts</code> and <code>tsconfig.json</code>.</p>
+<p><code>npx tsonic build</code> writes the target files, prints the next command and stops. Run Node yourself. Keep platform options in <code>package.json</code>. Tsonic passes no options to the platform tool. To <a href="/handbook/command-line/new/#keep-existing-files">add a second target</a>, keep your existing source and edit <code>targets</code>.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>javascript
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>js
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new js
+</span></span></code></pre></div>
+</figure>
+<h2 id="build">Build <a class="anchor" href="#build" aria-label="Link to Build">#</a></h2>
+<h3 id="1-tsonic-writes-the-files">1. Tsonic writes the files <a class="anchor" href="#1-tsonic-writes-the-files" aria-label="Link to 1. Tsonic writes the files">#</a></h3>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<h3 id="2-the-platform-builds-them">2. The platform builds them <a class="anchor" href="#2-the-platform-builds-them" aria-label="Link to 2. The platform builds them">#</a></h3>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>The empty application exits without printing anything. <a href="/handbook/start/install/#print-a-first-line">Run a first program</a> adds a console and a price calculation.</p>
 <h2 id="choose-the-output">Choose the output <a class="anchor" href="#choose-the-output" aria-label="Link to Choose the output">#</a></h2>
 <p>The simple setting is <code>&quot;targets&quot;: [&quot;js&quot;]</code>. To change the output directory or enable shared storage for workers, give <code>js</code> an object.</p>
 <figure class="example">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Libraries and native files · Tsonic</title>
-<meta name="description" content="Use NuGet dependencies and C# implementations with Tsonic declarations. Keep the native library and generated application separate.">
+<meta name="description" content="Use NuGet dependencies and C# implementations with Tsonic declarations. Compile local and generated sources in one SDK project.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -314,10 +314,50 @@
  C#</div>
 
 <h1>Libraries and native files</h1>
-<p class="lead">Use NuGet dependencies and C# implementations with Tsonic declarations. Keep the native library and generated application separate.</p>
+<p class="lead">Use NuGet dependencies and C# implementations with Tsonic declarations. Compile local and generated sources in one SDK project.</p>
 <article><h2 id="prepare-the-assembly">Prepare the assembly <a class="anchor" href="#prepare-the-assembly" aria-label="Link to Prepare the assembly">#</a></h2>
-<p>Put NuGet references in the project&rsquo;s <code>.csproj</code>. Restore them with <code>dotnet restore</code>. The project at the root contains the C# library. The generated application under <code>out/csharp</code> refers to it. Keep generated sources out of the library&rsquo;s input files.</p>
-<p>For a framework namespace such as <code>System.IO</code>, the reader looks up public types like <code>File</code> in the .NET reference pack. A source package installed through NuGet provides its own <code>tsonic.json</code>. The compiler reads the restored dependency graph and metadata. Run the SDK steps yourself when a dependency changes.</p>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td>Include the generated C# in your SDK project and run <code>dotnet build</code> or <code>dotnet publish</code>.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Use NuGet for .NET dependencies. The SDK compiles your local C# files and generated C# in one project. For a framework namespace such as <code>System.IO</code>, the reader looks up public types in the .NET reference pack.</p>
+<p>Install Tsonic providers through npm. For a native provider add its project reference and restore it before checking.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>csharp
+</span></span><span class="line"><span class="cl">dotnet add reference node_modules<span class="o">/</span><span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>csharp<span class="o">/</span><span class="nb">node</span><span class="o">-</span>csharp<span class="p">.</span>csproj
+</span></span><span class="line"><span class="cl">dotnet restore
+</span></span></code></pre></div>
+</figure>
 <h2 id="implement-a-native-function">Implement a native function <a class="anchor" href="#implement-a-native-function" aria-label="Link to Implement a native function">#</a></h2>
 <p>A native implementation in <code>render.cs</code> belongs beside the <a href="/handbook/modules/external/">declarations</a> in <code>render.ts</code> and their rules in <code>render.rules.json</code>. Use <code>render.csharp.ts</code> for an implementation written in Tsonic specifically for this target.</p>
 <figure class="example">
@@ -327,9 +367,9 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">dotnet restore app<span class="p">.</span>csproj
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span><span class="line"><span class="cl">dotnet build <span class="o">-</span>c Release
 </span></span></code></pre></div>
 </figure>
 <p>For example, declare <code>export declare function width(value: string): uint32;</code> in <code>src/text/render.ts</code>. Its C# file <code>src/text/render.cs</code> uses a public static class in the global namespace. The class name comes from the logical module path, with the slash replaced by an underscore.</p>
@@ -362,7 +402,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<p>Nullability comes from the signatures. Enable nullable metadata when building the library. The reader works from assembly metadata. After editing a C# file, run <code>check</code> or <code>build</code> again. Both commands invoke the SDK for the native library when needed. Its build steps can run during a check. Use the same assemblies and dependencies when <a href="/handbook/csharp/build/#generate-the-application">publishing the program</a>. Pass functions into the library when it needs to call the program.</p>
+<p>Nullability comes from the signatures. Enable nullable metadata when building the library. The reader works from assembly metadata. Local source needs no prebuilt assembly. The SDK checks it when you compile the generated files. A missing or stale imported assembly produces a diagnostic with the command to run. Use the same assemblies and dependencies when <a href="/handbook/csharp/build/#build">publishing the program</a>. Pass functions into the library when it needs to call the program.</p>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">

@@ -316,6 +316,37 @@
 <h1>Starting a package with new</h1>
 <p class="lead">Create an application or source library for the chosen target in the current folder. See which files the command writes and which existing files it leaves alone.</p>
 <article><h2 id="run-the-compiler-in-the-project-folder">Run the compiler in the project folder <a class="anchor" href="#run-the-compiler-in-the-project-folder" aria-label="Link to Run the compiler in the project folder">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td><a href="/handbook/command-line/build/">Run the platform command</a> separately. Node runs JavaScript directly.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="1-platform">1. Platform <a class="anchor" href="#1-platform" aria-label="Link to 1. Platform">#</a></h3>
+<p>Prepare your platform project with <a href="/handbook/start/install/">npm, Pixi, the .NET SDK or Cargo</a>. Keep the platform manifest and tool options there.</p>
+<h3 id="2-tsonic">2. Tsonic <a class="anchor" href="#2-tsonic" aria-label="Link to 2. Tsonic">#</a></h3>
 <p><a href="/handbook/start/install/">Install the command</a> and each backend the project needs. Check the version and see the available commands.</p>
 <figure class="example">
 <figcaption>
@@ -328,6 +359,7 @@
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> <span class="o">-</span><span class="o">-</span>help
 </span></span></code></pre></div>
 </figure>
+<p>Run <code>npx tsonic help js</code> to see the setup instructions and handbook address without writing files. Substitute <code>mojo</code>, <code>csharp</code> or <code>rust</code> for another target. The command <code>new</code> also prints these instructions.</p>
 <p>With one backend installed, use <code>npx tsonic new</code>. With several installed, choose the target for the initial settings, for example <code>npx tsonic new rust</code>. The keys are <code>js</code>, <code>mojo</code>, <code>csharp</code> and <code>rust</code>. Add any other targets to <a href="/handbook/modules/settings/">the settings</a> before checking or building.</p>
 <h2 id="make-an-application">Make an application <a class="anchor" href="#make-an-application" aria-label="Link to Make an application">#</a></h2>
 <p>Run <code>new</code> in the directory that will contain the package. It takes no directory argument. These commands assume one backend. The last step of each example depends on the target.</p>
@@ -365,44 +397,30 @@
 </span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>
+<p>The application form of <code>new</code> writes only these files.</p>
 <table>
 	<thead>
 			<tr>
 					<th>File</th>
-					<th>What to put there</th>
+					<th>Contents</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>src/main.ts</code></td>
-					<td>The first function your program runs</td>
+					<td>The entry function</td>
 			</tr>
 			<tr>
 					<td><code>tsonic.json</code></td>
 					<td>The <a href="/handbook/modules/settings/">entry file and targets</a></td>
 			</tr>
 			<tr>
-					<td><code>package.json</code></td>
-					<td>The launcher, backends and any npm dependencies</td>
-			</tr>
-			<tr>
-					<td><code>pixi.toml</code></td>
-					<td>The Mojo environment and its dependencies</td>
-			</tr>
-			<tr>
-					<td><code>app.csproj</code></td>
-					<td>The root .NET library and NuGet references for C#</td>
-			</tr>
-			<tr>
-					<td><code>Cargo.toml</code></td>
-					<td>The crate, runtime and output paths for Rust</td>
-			</tr>
-			<tr>
-					<td><code>tsconfig.json</code> or a target editor file</td>
-					<td>TypeScript editor settings</td>
+					<td><code>tsconfig.json</code></td>
+					<td>Editor settings</td>
 			</tr>
 	</tbody>
 </table>
+<p>Create the platform project first. Use npm for all Tsonic packages. Pixi manages Mojo and its platform dependencies, NuGet manages .NET dependencies and Cargo manages Rust crates. Tsonic does not initialize, restore or build a platform project.</p>
 <p>See the build for <a href="/handbook/javascript/build/">JavaScript</a>, <a href="/handbook/mojo/build/">Mojo</a>, <a href="/handbook/csharp/build/">C#</a> or <a href="/handbook/rust/build/">Rust</a> for the files a backend creates. The starting function has no instructions, so the program prints nothing. The compiler reads <code>tsonic.json</code>. Its meaning does not depend on the options in <code>tsconfig.json</code>.</p>
 <h2 id="fill-in-the-entry-function">Fill in the entry function <a class="anchor" href="#fill-in-the-entry-function" aria-label="Link to Fill in the entry function">#</a></h2>
 <p>Here is a small application with the default paths. This example needs both backends in the list. The entry is <code>main</code> in <code>src/main.ts</code>. It checks the sum of a delivery and a pickup.</p>
@@ -481,7 +499,31 @@
 </figure>
 <p>Add exported functions to the index or <a href="/handbook/modules/reexports/">pass names on</a> from other files. A <a href="/handbook/modules/writing-libraries/">source library</a> is checked on its own and built with its callers.</p>
 <h2 id="keep-existing-files">Keep existing files <a class="anchor" href="#keep-existing-files" aria-label="Link to Keep existing files">#</a></h2>
-<p>When settings name several targets, run <code>new</code> with each target key to fill in missing platform files. It preserves existing ones. This package keeps its own source. For JavaScript it also keeps its npm name.</p>
+<p>In an existing platform project keep your manifest. Install the launcher and backend locally, then run <code>new</code> if you need a starter. For example, add Tsonic to an existing Node project with these commands.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>javascript
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new js
+</span></span></code></pre></div>
+</figure>
+<p>To add Mojo as a second target, set up the <a href="/handbook/mojo/build/#setup">Mojo environment</a> in the same folder. Keep your source and add <code>&quot;mojo&quot;</code> to <code>targets</code> as shown below. Install the second backend and the Mojo implementations of any imported libraries.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>mojo
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>mojo <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>mojo
+</span></span></code></pre></div>
+</figure>
+<p>Here the application already uses <code>src/shop.ts</code>. Both targets will check that file.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">JSON</span>

@@ -316,6 +316,34 @@
 <h1>Export a function</h1>
 <p class="lead">Choose which Tsonic functions JavaScript can call. Build the library, look up a function in the generated manifest and call it from a Node script.</p>
 <article><h2 id="write-an-exported-function">Write an exported function <a class="anchor" href="#write-an-exported-function" aria-label="Link to Write an exported function">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td>Run the emitted modules with Node.</td>
+			</tr>
+	</tbody>
+</table>
 <p>If you have a JavaScript program and want to write part of it in Tsonic, start with one function. Use a fresh folder with <a href="/handbook/start/install/">Node and the compiler installed</a>. A library provides functions to another program. There is no starting function called <code>main</code>.</p>
 <p>Save this file as <code>src/postage.ts</code>. It charges 75 cents per box and a single handling fee of 25 cents. The result is a <a href="/handbook/basics/numbers/">whole number</a>.</p>
 <figure class="example">
@@ -374,7 +402,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">const</span> file <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/js/manifest.json&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> manifest <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span>file<span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">const</span> entry <span class="o">=</span> manifest<span class="p">.</span>entries<span class="p">.</span><span class="nf">find</span><span class="p">(</span>item <span class="o">=</span><span class="o">&gt;</span> item<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;charge&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> entry <span class="o">=</span> manifest<span class="p">.</span>exports<span class="p">.</span><span class="nf">find</span><span class="p">(</span>item <span class="o">=</span><span class="o">&gt;</span> item<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;charge&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="o">!</span>entry<span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Missing charge&quot;</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">const</span> library <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span>entry<span class="p">.</span>module<span class="p">,</span> file<span class="p">)</span><span class="p">)</span><span class="p">;</span>

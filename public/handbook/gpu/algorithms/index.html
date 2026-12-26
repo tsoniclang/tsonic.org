@@ -316,7 +316,7 @@
 <h1>Parallel algorithms</h1>
 <p class="lead">Choose a library algorithm or combine adjacent values in successive runs to find a maximum.</p>
 <article><h2 id="choose-an-operation">Choose an operation <a class="anchor" href="#choose-an-operation" aria-label="Link to Choose an operation">#</a></h2>
-<p>The <code>gpu:algorithms</code> module uses the same buffers and kernels as an application. Use <code>Grid2&lt;T&gt;</code> or <code>Grid3&lt;T&gt;</code> for multidimensional storage over a buffer.</p>
+<p>The <code>gpu:algorithms</code> module uses the same buffers and kernels as an application. For example, <code>await max(gpu, values)</code> returns the largest element of a nonempty numeric buffer when you import <code>max</code> from <code>gpu:algorithms</code>. Use <code>Grid2&lt;T&gt;</code> or <code>Grid3&lt;T&gt;</code> for multidimensional storage over a buffer. The product of the dimensions must equal the buffer length.</p>
 <table>
 	<thead>
 			<tr>
@@ -327,23 +327,23 @@
 	<tbody>
 			<tr>
 					<td><code>map</code>, <code>zip</code></td>
-					<td>Apply a function to each element or corresponding pair.</td>
+					<td>Write each result into a separate output buffer of the same length as the inputs.</td>
 			</tr>
 			<tr>
 					<td><code>reduce</code>, <code>sum</code>, <code>min</code>, <code>max</code></td>
-					<td>Combine the elements into one value.</td>
+					<td>Await a single value. For empty input, <code>reduce</code> returns the identity and <code>sum</code> returns zero. The tasks from <code>min</code> and <code>max</code> fail.</td>
 			</tr>
 			<tr>
 					<td><code>scan</code></td>
-					<td>Form running totals.</td>
+					<td>Return a new buffer of inclusive running totals. The first output equals the first input.</td>
 			</tr>
 			<tr>
 					<td><code>filter</code>, <code>sort</code></td>
-					<td>Select or order the elements.</td>
+					<td>Await <code>filter</code> for a buffer of matching elements in input order. <code>sort</code> returns a new buffer and preserves the order of equal elements.</td>
 			</tr>
 			<tr>
 					<td><code>multiply</code>, <code>transpose</code></td>
-					<td>Multiply matrices or interchange their axes.</td>
+					<td>Return a new two-dimensional grid. For multiplication the left width must equal the right height.</td>
 			</tr>
 	</tbody>
 </table>

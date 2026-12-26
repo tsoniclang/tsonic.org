@@ -315,8 +315,24 @@
 
 <h1>Install and build</h1>
 <p class="lead">Generate Rust source in a Cargo project. Build and run the application with Cargo.</p>
-<article><h2 id="prepare-a-cargo-project">Prepare a Cargo project <a class="anchor" href="#prepare-a-cargo-project" aria-label="Link to Prepare a Cargo project">#</a></h2>
-<p>Install <a href="https://www.rust-lang.org/tools/install">Rust and Cargo</a> on the <a href="/handbook/start/install/">build host</a>. Use Rust 1.98.1 or later with edition 2024. For imports from the Rust standard library install the <code>rust-src</code> component. Start in an empty project folder.</p>
+<article><h2 id="setup">Setup <a class="anchor" href="#setup" aria-label="Link to Setup">#</a></h2>
+<h3 id="1-platform">1. Platform <a class="anchor" href="#1-platform" aria-label="Link to 1. Platform">#</a></h3>
+<p>Install <a href="https://www.rust-lang.org/tools/install">Rust and Cargo</a> on the <a href="/handbook/start/install/">build host</a>. Use Rust 1.98.1 or later with edition 2024. For standard library imports install <code>rust-src</code> with <code>rustup component add rust-src</code>. In an empty folder use <a href="https://doc.rust-lang.org/cargo/commands/cargo-init.html">cargo init</a>. Remove the sample entry so Cargo has only the generated entry. Skip these commands in an existing project.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">cargo init <span class="o">-</span><span class="o">-</span>bin <span class="o">-</span><span class="o">-</span>name app
+</span></span><span class="line"><span class="cl"><span class="nb">rm</span> src<span class="o">/</span>main<span class="p">.</span>rs
+</span></span></code></pre></div>
+</figure>
+<h3 id="2-tsonic">2. Tsonic <a class="anchor" href="#2-tsonic" aria-label="Link to 2. Tsonic">#</a></h3>
+<p>Use <code>npx tsonic help rust</code> after installation to print the setup steps and the address of this page.</p>
+<p>Skip <code>npm init</code> if you have a <code>package.json</code>. Install pure Tsonic libraries such as JSON with npm. The command <code>new</code> writes only <code>tsonic.json</code>, <code>src/main.ts</code> and <code>tsconfig.json</code>.</p>
+<p><code>npx tsonic build</code> writes the target files, prints the next command and stops. Run Cargo yourself. Keep platform options in <code>Cargo.toml</code>. Tsonic passes no options to the platform tool. To <a href="/handbook/command-line/new/#keep-existing-files">add a second target</a>, keep your existing source and edit <code>targets</code>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -326,13 +342,42 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
 </span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span> <span class="nd">@tsonic</span><span class="o">/</span>rust
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>json
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new rust
+</span></span></code></pre></div>
+</figure>
+<h3 id="3-connect-the-runtime">3. Connect the runtime <a class="anchor" href="#3-connect-the-runtime" aria-label="Link to 3. Connect the runtime">#</a></h3>
+<p>In <code>Cargo.toml</code> set the binary path and release profile as follows. In an existing project choose a distinct binary name and use <code>cargo run --release --bin app</code> to select it.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">TOML</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nc">[[bin]]</span>
+</span></span><span class="line"><span class="cl"><span class="nt">name </span><span class="p">=</span> <span class="s">&quot;app&quot;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">path </span><span class="p">=</span> <span class="s">&quot;out/rust/main.rs&quot;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nc">[profile.release]</span>
+</span></span><span class="line"><span class="cl"><span class="nt">panic </span><span class="p">=</span> <span class="s">&quot;abort&quot;</span>
+</span></span></code></pre></div>
+</figure>
+<p>For a <a href="/handbook/rust/first-library/">library</a>, use <code>[lib]</code> with <code>path = &quot;out/rust/lib.rs&quot;</code> in place of the binary table. Adjust the path if you change the output folder.</p>
+<p><strong>Check the dependencies before running even a source check.</strong> Reading an imported crate uses <code>rustdoc</code>. Cargo can run build scripts and procedural macros from that crate and its dependencies with your permissions during <code>check</code>.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">cargo add <span class="o">-</span><span class="o">-</span>path node_modules<span class="o">/</span><span class="nd">@tsonic</span><span class="o">/</span>rust<span class="o">/</span>runtime
 </span></span><span class="line"><span class="cl">cargo fetch
 </span></span></code></pre></div>
 </figure>
-<p>With several backends use <code>npx tsonic new rust</code>. The command creates a <code>Cargo.toml</code> with a binary entry pointing to the generated program and a dependency on <code>tsonic_runtime</code>. If you have a manifest already, keep it and add the lines printed by <code>new</code>. Store crate versions, features and release settings there.</p>
-<h2 id="check-build-and-run">Check, build and run <a class="anchor" href="#check-build-and-run" aria-label="Link to Check, build and run">#</a></h2>
-<p><strong>Check the dependencies before running even a source check.</strong> Reading an imported crate uses <code>rustdoc</code>. Cargo can run build scripts and procedural macros from that crate and its dependencies with your permissions during <code>check</code>.</p>
+<h2 id="build">Build <a class="anchor" href="#build" aria-label="Link to Build">#</a></h2>
+<h3 id="1-tsonic-writes-the-files">1. Tsonic writes the files <a class="anchor" href="#1-tsonic-writes-the-files" aria-label="Link to 1. Tsonic writes the files">#</a></h3>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -342,7 +387,17 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
-</span></span><span class="line"><span class="cl">cargo build <span class="o">-</span><span class="o">-</span>release
+</span></span></code></pre></div>
+</figure>
+<h3 id="2-the-platform-builds-them">2. The platform builds them <a class="anchor" href="#2-the-platform-builds-them" aria-label="Link to 2. The platform builds them">#</a></h3>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">cargo build <span class="o">-</span><span class="o">-</span>release
 </span></span><span class="line"><span class="cl">cargo run <span class="o">-</span><span class="o">-</span>release
 </span></span></code></pre></div>
 </figure>

@@ -349,7 +349,7 @@
 </figure>
 <p><code>gpu.after(ready)</code> orders later work without blocking the host. To wait on the host, use <code>await ready.reached()</code>. With <code>timing</code> support, <code>await first.until(ready)</code> gives the time between two marks on the same device in nanoseconds.</p>
 <h2 id="record-repeated-work">Record repeated work <a class="anchor" href="#record-repeated-work" aria-label="Link to Record repeated work">#</a></h2>
-<p>If <code>gpu.has(&quot;recording&quot;)</code> holds, <code>gpu.record</code> takes a function that submits a sequence of runs and copies to the queue it receives. Keep its result in <code>steps</code>. Each <code>gpu.replay(steps)</code> submits the sequence on that device. The recording retains the captured values and storage it needs. Use this for a loop with the same work each time.</p>
+<p>If <code>gpu.has(&quot;recording&quot;)</code> holds, <code>gpu.record</code> takes a function that submits a sequence of runs and copies to the queue it receives. Keep its result in <code>steps</code>. Each <code>gpu.replay(steps)</code> submits the sequence on that device. The recording retains the captured values and storage it needs. Keep the recorded operations on one queue. Put marks, host waits and reads outside the recording. Replay on a queue of the same device.</p>
 <h2 id="divide-the-input">Divide the input <a class="anchor" href="#divide-the-input" aria-label="Link to Divide the input">#</a></h2>
 <p>Each device has its own memory. Use <code>buffer.copyTo(other)</code> for a copy between devices. Direct transfer depends on the hardware. In the example each device handles at most one input list. The second loop gathers the results in device order.</p>
 <figure class="example">

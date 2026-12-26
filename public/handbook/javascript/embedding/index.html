@@ -316,6 +316,20 @@
 <h1>Call from the host</h1>
 <p class="lead">Select functions for a JavaScript application, load their modules through the manifest and pass arguments with the expected types.</p>
 <article><h2 id="choose-the-functions-javascript-will-call">Choose the functions JavaScript will call <a class="anchor" href="#choose-the-functions-javascript-will-call" aria-label="Link to Choose the functions JavaScript will call">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td>Run the emitted modules with Node.</td>
+			</tr>
+	</tbody>
+</table>
 <p>This page builds one library from three source files. Save the Tsonic files under <code>src</code> and the JavaScript files beside <code>tsonic.json</code>. Build the project after adding the last file.</p>
 <p>A library for JavaScript has no <code>main</code>. List the functions to expose by source file in <code>targets.js.exports</code>. Each name must select a single function with all its types known. Use a separate function name for the version of an overload or a generic that JavaScript needs.</p>
 <figure class="example">
@@ -355,7 +369,7 @@
 </span></span></code></pre></div>
 </figure>
 <h2 id="load-the-modules-by-name">Load the modules by name <a class="anchor" href="#load-the-modules-by-name" aria-label="Link to Load the modules by name">#</a></h2>
-<p>The build writes <code>out/js/manifest.json</code>. Its <code>entries</code> give the module and name of each exported function and how to pass the inputs and result. The names of generated files can change. Make the caller read them from this manifest.</p>
+<p>The build writes <code>out/js/manifest.json</code>. Its <code>exports</code> give the module and name of each exported function and how to pass the inputs and result. The names of generated files can change. Make the caller read them from this manifest.</p>
 <p>Put the loader the callers need in one file, <code>load.mjs</code>. This library uses distinct function names, so each name identifies one export. An async function returns a native promise.</p>
 <figure class="example">
 <figcaption>
@@ -368,10 +382,10 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">const</span> output <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/js/&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> manifest <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;manifest.json&quot;</span><span class="p">,</span> output<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> entries <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span>manifest<span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> exports <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span>manifest<span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> library <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="p">{</span> name<span class="p">,</span> module <span class="p">}</span> <span class="k">of</span> entries<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="p">{</span> name<span class="p">,</span> module <span class="p">}</span> <span class="k">of</span> exports<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> code <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span>module<span class="p">,</span> output<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    library<span class="p">[</span>name<span class="p">]</span> <span class="o">=</span> code<span class="p">[</span>name<span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -597,10 +611,10 @@ nothing to build. Use check.
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> readFileSync <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:fs&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> assert <span class="k">from</span> <span class="s">&quot;node:assert/strict&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> entries <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> exports <span class="p">}</span> <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">readFileSync</span><span class="p">(</span><span class="s">&quot;out/js/manifest.json&quot;</span><span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> module<span class="p">,</span> name <span class="p">}</span> <span class="o">=</span> entries<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="p">{</span> module<span class="p">,</span> name <span class="p">}</span> <span class="o">=</span> exports<span class="p">[</span><span class="m">0</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> price <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="s">&quot;./out/js/&quot;</span> <span class="o">+</span> module<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">assert<span class="p">.</span><span class="nf">equal</span><span class="p">(</span>price<span class="p">[</span>name<span class="p">]</span><span class="p">(</span><span class="m">300</span><span class="p">,</span> <span class="m">25</span><span class="p">)</span><span class="p">,</span> <span class="m">275</span><span class="p">)</span><span class="p">;</span>
 </span></span></code></pre></div>

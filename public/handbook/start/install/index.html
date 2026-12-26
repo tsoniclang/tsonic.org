@@ -316,7 +316,40 @@
 <h1>Install Tsonic and run a program</h1>
 <p class="lead">Set up the command, select a backend and build a small application. Use the tool for your target to run it.</p>
 <article><h2 id="install-the-command">Install the command <a class="anchor" href="#install-the-command" aria-label="Link to Install the command">#</a></h2>
-<p>Use Linux x64 with glibc or macOS on Apple silicon. Start in an empty folder with Node and npm installed.</p>
+<p>Use the linked setup for your platform. Run <code>npm init -y</code> before installing Tsonic if there is no <code>package.json</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Target</th>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/handbook/javascript/build/">JavaScript</a></td>
+					<td><code>npm init -y</code></td>
+					<td><code>npm install --save-dev tsonic @tsonic/javascript</code> then <code>npx tsonic new js</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/mojo/build/">Mojo</a></td>
+					<td><code>pixi init -c https://conda.modular.com/max/ -c conda-forge</code> then <code>pixi add mojo</code></td>
+					<td><code>npm install --save-dev tsonic @tsonic/mojo</code> then <code>npx tsonic new mojo</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/csharp/build/">C#</a></td>
+					<td><code>dotnet new console -n app -o . -f net11.0</code> and configure the SDK properties</td>
+					<td><code>npm install --save-dev tsonic @tsonic/csharp</code> then <code>npx tsonic new csharp</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/rust/build/">Rust</a></td>
+					<td><code>cargo init --bin --name app</code> and configure the binary path</td>
+					<td><code>npm install --save-dev tsonic @tsonic/rust</code> then <code>npx tsonic new rust</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="1-platform">1. Platform <a class="anchor" href="#1-platform" aria-label="Link to 1. Platform">#</a></h3>
+<p>Use Linux x64 with glibc. Create a JavaScript project with <a href="https://docs.npmjs.com/cli/v11/commands/npm-init/">npm init</a>. Start in an empty folder with Node and npm installed. Skip the first command if you already have a package manifest.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -325,7 +358,17 @@
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span>
+</span></span></code></pre></div>
+</figure>
+<h3 id="2-tsonic">2. Tsonic <a class="anchor" href="#2-tsonic" aria-label="Link to 2. Tsonic">#</a></h3>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span>
 </span></span></code></pre></div>
 </figure>
 <p>This adds <code>tsonic</code> to the project&rsquo;s development dependencies. Run it with <code>npx tsonic</code> from this folder. Install a backend separately. This example uses <a href="/handbook/javascript/build/">JavaScript</a> under Node. For this example use Node 26 from 26.13.1. Install its console library as an application dependency.</p>
@@ -367,7 +410,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
 </span></span></code></pre></div>
 </figure>
-<p>With several backends installed, specify the first target, for example <code>npx tsonic new js</code>. Add other targets to the settings when you need them.</p>
+<p>With several backends installed, specify the first target, for example <code>npx tsonic new js</code>. <a href="/handbook/command-line/new/#keep-existing-files">Add another target</a> by preparing its platform and editing the settings.</p>
 <p>Open <code>tsonic.json</code> to see the first source file and the project&rsquo;s targets. Here <code>js</code> selects the JavaScript backend.</p>
 <figure class="example">
 <figcaption>
@@ -383,7 +426,7 @@
 </span></span></code></pre></div>
 </figure>
 <p>For <code>check</code> and <code>build</code>, the command first looks for every backend named in <code>targets</code>. It then runs them in order and stops at the first error. An earlier successful build keeps its output.</p>
-<p>The <code>package.json</code> file belongs to npm. The <code>tsconfig.json</code> file supplies editor settings. The compiler reads its own <a href="/handbook/modules/settings/">project settings</a>.</p>
+<p>The three files written by <code>new</code> are <code>tsonic.json</code>, <code>src/main.ts</code> and <code>tsconfig.json</code>. The <code>package.json</code> file belongs to npm. The <code>tsconfig.json</code> file supplies editor settings. The compiler reads its own <a href="/handbook/modules/settings/">project settings</a>.</p>
 <h2 id="print-a-first-line">Print a first line <a class="anchor" href="#print-a-first-line" aria-label="Link to Print a first line">#</a></h2>
 <p>Replace the contents of <code>src/main.ts</code> with this file. The import brings the name <code>console</code> into this file. The program starts by calling the exported function <code>main</code>. The empty parentheses mean that the function takes no inputs. The result type <code>void</code> means that the call returns no value.</p>
 <figure class="example">
@@ -403,6 +446,7 @@
 </samp></div>
 </figure>
 <h2 id="check-build-and-run">Check, build and run <a class="anchor" href="#check-build-and-run" aria-label="Link to Check, build and run">#</a></h2>
+<h3 id="1-tsonic-writes-the-files">1. Tsonic writes the files <a class="anchor" href="#1-tsonic-writes-the-files" aria-label="Link to 1. Tsonic writes the files">#</a></h3>
 <p>Run <a href="/handbook/command-line/check/">check</a> to report problems without writing output. Then <a href="/handbook/command-line/build/">build</a> the application and run it with Node.</p>
 <figure class="example">
 <figcaption>
@@ -413,7 +457,17 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<h3 id="2-the-platform-builds-them">2. The platform builds them <a class="anchor" href="#2-the-platform-builds-them" aria-label="Link to 2. The platform builds them">#</a></h3>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
 </span></span></code></pre></div>
 </figure>
 <p>The application prints <code>Tea costs 125 cents</code>. If a name or package is missing, <a href="/handbook/start/diagnostics/">read the compiler error</a> and check the project&rsquo;s dependencies.</p>

@@ -316,6 +316,34 @@
 <h1>Export a function</h1>
 <p class="lead">Select a Tsonic function for a Rust caller and find it in the manifest.</p>
 <article><h2 id="write-an-exported-function">Write an exported function <a class="anchor" href="#write-an-exported-function" aria-label="Link to Write an exported function">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td>Run <code>cargo build</code> in your project.</td>
+			</tr>
+	</tbody>
+</table>
 <p>Use a fresh folder with <a href="/handbook/rust/build/">the tools for Rust</a>. A library provides functions to another program. There is no starting function called <code>main</code>.</p>
 <p>Save this file as <code>src/postage.ts</code>. It charges 75 cents per box and a single handling fee of 25 cents.</p>
 <figure class="example">
@@ -362,7 +390,7 @@
 </span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
 </span></span></code></pre></div>
 </figure>
-<p>Set the <code>[lib]</code> path in <code>Cargo.toml</code> to <code>out/rust/lib.rs</code> and run <code>cargo build --release</code>. Keep the dependency on the matching version of <code>tsonic_runtime</code>. Read <code>out/rust/manifest.json</code> for the <a href="/handbook/rust/embedding/">host call</a>. The <code>checked</code> calculation can fail, so the caller must handle overflow.</p>
+<p>Set the <code>[lib]</code> path in <code>Cargo.toml</code> to <code>out/rust/lib.rs</code> and run <code>cargo build --release</code>. Use <code>cargo add --path node_modules/@tsonic/rust/runtime</code> for the runtime dependency. Read <code>out/rust/manifest.json</code> for the <a href="/handbook/rust/embedding/">host call</a>. The <code>checked</code> calculation can fail, so the caller must handle overflow.</p>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">

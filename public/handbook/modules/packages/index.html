@@ -316,6 +316,34 @@
 <h1>Using an installed package</h1>
 <p class="lead">Choose a library by its import name. Find out which package supplies a module and when the compiler reads TypeScript declarations.</p>
 <article><h2 id="install-one-package">Install one package <a class="anchor" href="#install-one-package" aria-label="Link to Install one package">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td><a href="/handbook/command-line/build/">Run the platform command</a> separately. Node runs JavaScript directly.</td>
+			</tr>
+	</tbody>
+</table>
 <p>For JavaScript, add the source library for Node in the folder containing your application&rsquo;s <code>package.json</code>.</p>
 <figure class="example">
 <figcaption>
@@ -327,7 +355,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span><span class="nb">node</span><span class="o">-</span>js
 </span></span></code></pre></div>
 </figure>
-<p>For Mojo, add <code>node-mojo = &quot;*&quot;</code> under <code>[dependencies]</code> in the <a href="/handbook/mojo/build/#install-the-tools">Pixi project</a> and run <code>pixi install</code>.</p>
+<p>For Mojo, run <code>npm install @tsonic/node-mojo</code> in the <a href="/handbook/mojo/build/#setup">project folder</a>.</p>
 <p>Import one function in <code>src/main.ts</code>. The program checks that <code>basename</code> keeps just the file name.</p>
 <figure class="example">
 <figcaption>
@@ -376,7 +404,7 @@
 	<thead>
 			<tr>
 					<th>JavaScript (npm)</th>
-					<th>Mojo (Pixi)</th>
+					<th>Mojo (npm)</th>
 					<th>Import</th>
 					<th>What it supplies</th>
 			</tr>
@@ -384,19 +412,19 @@
 	<tbody>
 			<tr>
 					<td><code>@tsonic/node-js</code></td>
-					<td><code>node-mojo</code></td>
+					<td><code>@tsonic/node-mojo</code></td>
 					<td><code>node:path</code></td>
 					<td>Operations on file names</td>
 			</tr>
 			<tr>
 					<td><code>@tsonic/globals-js</code></td>
-					<td><code>globals-mojo</code></td>
+					<td><code>@tsonic/globals-mojo</code></td>
 					<td><code>js:globals</code></td>
 					<td>Console, dates and other JavaScript operations</td>
 			</tr>
 			<tr>
 					<td><code>@tsonic/json</code></td>
-					<td><code>json</code></td>
+					<td><code>@tsonic/json</code></td>
 					<td><code>@tsonic/json</code></td>
 					<td>Reading and writing JSON</td>
 			</tr>
@@ -412,7 +440,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js <span class="nd">@tsonic</span><span class="o">/</span>json
 </span></span></code></pre></div>
 </figure>
-<p>For Mojo add <code>globals-mojo = &quot;*&quot;</code> and <code>json = &quot;*&quot;</code> under <code>[dependencies]</code>, one per line. Run <code>pixi install</code> after changing the dependencies.</p>
+<p>For Mojo run <code>npm install @tsonic/globals-mojo @tsonic/json</code>.</p>
 <p>A name ending in <code>:</code> supplies the modules that start with it. A library with an ordinary name supplies that name and paths below it. Importing the name alone chooses its <code>index.ts</code>.</p>
 <figure class="example">
 <figcaption>

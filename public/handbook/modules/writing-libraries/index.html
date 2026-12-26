@@ -316,6 +316,34 @@
 <h1>Writing a source library</h1>
 <p class="lead">Put a public module and its helpers in one package. Check the package on its own, then call it from a separate application.</p>
 <article><h2 id="choose-an-import-name">Choose an import name <a class="anchor" href="#choose-an-import-name" aria-label="Link to Choose an import name">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>1. Platform</th>
+					<th>2. Tsonic</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prepare the <a href="/handbook/start/install/">platform project</a> and install its native dependencies with its own tools.</td>
+					<td>Install the backend and Tsonic libraries through npm. Use <code>npx tsonic new</code> only for the starter files.</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>1. Tsonic writes the files</th>
+					<th>2. The platform builds them</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>npx tsonic build</code> writes the selected output and stops.</td>
+					<td><a href="/handbook/command-line/build/">Run the platform command</a> separately. Node runs JavaScript directly.</td>
+			</tr>
+	</tbody>
+</table>
 <p>An installed Tsonic library has a <code>name</code> in <code>tsonic.json</code> and no <code>main</code>. Here the name is <code>fare</code>. Its public entry is <code>src/index.ts</code>. Importing <code>fare</code> will find that file.</p>
 <figure class="example">
 <figcaption>
@@ -407,7 +435,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span></code></pre></div>
 </figure>
-<p>For Mojo, a conda package installs <code>src</code> and <code>tsonic.json</code> under <code>share/tsonic/&lt;package&gt;</code> in the Pixi environment. The <a href="https://github.com/tsoniclang/libs/blob/main/json/recipe.yaml">JSON recipe</a> shows this layout.</p>
+<p>Include <code>src</code> and <code>tsonic.json</code> in the npm package for every supported target.</p>
 <p>The package needs no generated output. If a source library supports several targets, all share the same Tsonic files. A library that needs <a href="/handbook/modules/native-files/">native files</a> belongs to a single target.</p>
 <h2 id="call-the-package-from-an-application">Call the package from an application <a class="anchor" href="#call-the-package-from-an-application" aria-label="Link to Call the package from an application">#</a></h2>
 <p>Save the library in a folder called <code>city-fares</code>. Create a <a href="/handbook/command-line/new/">new application</a> in a separate folder beside it. Run the next command in the application folder that contains its own <code>package.json</code>. Without that file npm may choose a package higher in the directory tree.</p>
@@ -421,7 +449,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="p">.</span><span class="p">.</span><span class="o">/</span>city<span class="o">-</span>fares
 </span></span></code></pre></div>
 </figure>
-<p>For Mojo, make the package available in your local channel. Add its package name to the application&rsquo;s Pixi dependencies and run <code>pixi install</code>.</p>
+<p>The same command installs the source package for Mojo.</p>
 <p>On either target, the application&rsquo;s entry file can import <code>ticket</code> with <code>import { ticket } from &quot;fare&quot;;</code> and <code>week</code> with <code>import { week } from &quot;fare/pass&quot;;</code>. A ticket at the off-peak fare of 400 cents costs 300 cents. A weekly pass costs 3000 cents.</p>
 <p>Build the application from its folder with <a href="/handbook/command-line/build/"><code>npx tsonic build</code></a>. The compiler includes the modules that the application uses.</p>
 </article>
