@@ -51,8 +51,14 @@ node ../tsumo/out/js/start.mjs server
 Set `TSONIC_JS` to `dist/start.mjs` in a built `tsonic-js`. Run
 `npm run samples` for the overview. To check the full handbook, put
 `node-js`, `globals-js` and `libs` beside `tsonic` or point
-`TSONIC_NODE_JS`, `TSONIC_GLOBALS_JS` and `TSONIC_JSON` at their package
-folders. The default JSON package folder is `../libs/json`.
+`TSONIC_NODE_JS`, `TSONIC_GLOBALS_JS`, `TSONIC_JSON` and `TSONIC_GPU` at their
+package folders. The default folders for JSON and GPU are `../libs/json`
+and `../libs/gpu`.
+
+Run `node --test test/handbook/examples.test.mjs` in the compiler repository
+to check the 75-column limit and braced control flow. The limit uses the
+code width at a 1280-pixel desktop viewport. Compiler diagnostics wrap
+separately.
 
 ```sh
 node ../tsonic/scripts/handbook.mjs

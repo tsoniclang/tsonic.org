@@ -13,7 +13,26 @@ const pages = readdirSync(site, { recursive: true }).filter(name => name.endsWit
 test("the home page shows the first chapter and its navigation", () => {
     const main = path => /<main [^>]+>([^]*?)<\/main>/.exec(read(path))?.[1] ?? assert.fail(path);
     assert.equal(chapters[0], "start/overview");
-    assert.equal(main("index.html"), main("handbook/start/overview/index.html"));
+    const home = main("index.html");
+    assert.equal(home, main("handbook/start/overview/index.html"));
+    assert.match(home, /<article>\s*<h2 id="install-tsonic">/);
+    const first = /<pre[^>]*><code[^>]*>([^]*?)<\/code>/.exec(home);
+    assert.equal(plain(first[1]).trim(), "npm install --save-dev tsonic");
+});
+
+test("the four target guides use the same chapter order and titles", () => {
+    const guide = ["build", "libraries", "first-library", "embedding", "limits"];
+    const titles = ["Install and build", "Libraries and native files", "Export a function",
+        "Call from the host", "Platform behaviour and refusals"];
+    const installation = read("index.html").split('<h2 id="write-a-function">')[0];
+    for (const target of ["javascript", "mojo", "csharp", "rust"]) {
+        assert.ok(installation.includes(`npm install --save-dev @tsonic/${target}`), target);
+        const pages = chapters.filter(chapter => chapter.startsWith(target + "/"));
+        assert.deepEqual(pages, guide.map(page => target + "/" + page));
+        assert.deepEqual(pages.map(page => /<h1>([^<]+)<\/h1>/.exec(read(`handbook/${page}/index.html`))[1]), titles);
+    }
+    assert.ok(chapters.includes("gpu/first"));
+    assert.ok(chapters.includes("gpu/algorithms"));
 });
 
 test("the complete contents follow the handbook order and open the current group", () => {
@@ -171,9 +190,8 @@ test("public/ is what a new build gives", () => {
             || !existsSync(join(fresh, name)) || !readFileSync(join(site, name)).equals(readFileSync(join(fresh, name))));
         const built = readFileSync(join(root, "handbook.commit"), "utf8").trim();
         const now = execFileSync("git", ["-C", book, "log", "-1", "--format=%H", "--", "."], { encoding: "utf8" }).trim();
-        const reason = built === now ? "The handbook has the same commit, so the first page, the layouts or Tsumo differ."
-            : `public/ was built from the handbook at ${built}. ../tsonic has the handbook at ${now}.`;
-        assert.deepEqual(different, [], `${reason} Run npm run build and commit public/ and handbook.commit. Different: ${different.join(", ")}`);
+        assert.equal(built, now, "Build the site from the last committed handbook.");
+        assert.deepEqual(different, [], "Rebuild public/ and commit it together with handbook.commit.");
     } finally {
         rmSync(fresh, { recursive: true, force: true });
     }
