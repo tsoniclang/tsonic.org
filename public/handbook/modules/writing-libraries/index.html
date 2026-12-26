@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -275,7 +326,7 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s">&quot;fare&quot;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&quot;internal&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;rates&quot;</span><span class="p">]</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -306,7 +357,9 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> offPeak <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./rates.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">ticket</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> peak<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>cents <span class="o">&lt;</span> <span class="m">0</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Negative fare&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>cents <span class="o">&lt;</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Negative fare&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> peak <span class="o">?</span> cents <span class="o">:</span> <span class="nf">offPeak</span><span class="p">(</span>cents<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -326,7 +379,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<h2 id="make-the-source-available-to-npm">Make the source available to npm <a class="anchor" href="#make-the-source-available-to-npm" aria-label="Link to Make the source available to npm">#</a></h2>
+<h2 id="package-the-source">Package the source <a class="anchor" href="#package-the-source" aria-label="Link to Package the source">#</a></h2>
 <p>For JavaScript the npm package needs its own name and version. Here they are independent of the import name. Include <code>src</code> and <code>tsonic.json</code> so that consumers get both parts. This local example stays private.</p>
 <figure class="example">
 <figcaption>
@@ -351,10 +404,11 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span></code></pre></div>
 </figure>
-<p>No JavaScript output is needed in this package. If a source library supports several targets, all share the same Tsonic files. A library that needs <a href="/handbook/modules/native-files/">native files</a> belongs to a single target.</p>
+<p>For Mojo, a conda package installs <code>src</code> and <code>tsonic.json</code> under <code>share/tsonic/&lt;package&gt;</code> in the Pixi environment. The <a href="https://github.com/tsoniclang/libs/blob/main/json/recipe.yaml">JSON recipe</a> shows this layout.</p>
+<p>The package needs no generated output. If a source library supports several targets, all share the same Tsonic files. A library that needs <a href="/handbook/modules/native-files/">native files</a> belongs to a single target.</p>
 <h2 id="call-the-package-from-an-application">Call the package from an application <a class="anchor" href="#call-the-package-from-an-application" aria-label="Link to Call the package from an application">#</a></h2>
 <p>Save the library in a folder called <code>city-fares</code>. Create a <a href="/handbook/command-line/new/">new application</a> in a separate folder beside it. Run the next command in the application folder that contains its own <code>package.json</code>. Without that file npm may choose a package higher in the directory tree.</p>
 <figure class="example">
@@ -367,8 +421,9 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="p">.</span><span class="p">.</span><span class="o">/</span>city<span class="o">-</span>fares
 </span></span></code></pre></div>
 </figure>
-<p>For example, the application&rsquo;s entry file can import <code>ticket</code> with <code>import { ticket } from &quot;fare&quot;;</code> and <code>week</code> with <code>import { week } from &quot;fare/pass&quot;;</code>. A ticket at the off-peak fare of 400 cents costs 300 cents. A weekly pass costs 3000 cents.</p>
-<p>Build the application from its folder with <a href="/handbook/command-line/build/"><code>tsonic-js build</code></a>. The compiler includes the modules that the application uses.</p>
+<p>For Mojo, make the package available in your local channel. Add its package name to the application&rsquo;s Pixi dependencies and run <code>pixi install</code>.</p>
+<p>On either target, the application&rsquo;s entry file can import <code>ticket</code> with <code>import { ticket } from &quot;fare&quot;;</code> and <code>week</code> with <code>import { week } from &quot;fare/pass&quot;;</code>. A ticket at the off-peak fare of 400 cents costs 300 cents. A weekly pass costs 3000 cents.</p>
+<p>Build the application from its folder with <a href="/handbook/command-line/build/"><code>npx tsonic build</code></a>. The compiler includes the modules that the application uses.</p>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">
@@ -385,7 +440,7 @@
   <ul>
     <li><a href="#choose-an-import-name">Choose an import name</a></li>
     <li><a href="#keep-calculations-inside-the-library">Keep calculations inside the library</a></li>
-    <li><a href="#make-the-source-available-to-npm">Make the source available to npm</a></li>
+    <li><a href="#package-the-source">Package the source</a></li>
     <li><a href="#call-the-package-from-an-application">Call the package from an application</a></li>
   </ul>
 </nav>

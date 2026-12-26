@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -579,22 +630,22 @@
 			</tr>
 			<tr>
 					<td>Test</td>
-					<td><code>if (ready) send(); else wait();</code></td>
+					<td><code>if (ready) { send(); } else { wait(); }</code></td>
 					<td><a href="/handbook/functions/conditions/">Conditions</a></td>
 			</tr>
 			<tr>
 					<td>Repeat</td>
-					<td><code>while (ready) step();</code>, <code>do step(); while (ready);</code></td>
+					<td><code>while (ready) { step(); }</code>, <code>do { step(); } while (ready);</code></td>
 					<td><a href="/handbook/functions/loops/">Loops</a></td>
 			</tr>
 			<tr>
 					<td>Count</td>
-					<td><code>for (let i = 0; i &lt; 3; i++) step();</code></td>
+					<td><code>for (let i = 0; i &lt; 3; i++) { step(); }</code></td>
 					<td>Omit the test for an unconditional loop</td>
 			</tr>
 			<tr>
 					<td>Visit</td>
-					<td><code>for (const { key, value } of stock) save(key, value);</code></td>
+					<td><code>for (const { key, value } of stock) { save(key, value); }</code></td>
 					<td><a href="/handbook/functions/for-of/">Iteration</a></td>
 			</tr>
 			<tr>
@@ -773,7 +824,9 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> book <span class="o">=</span> <span class="k">new</span> <span class="nc">Book</span><span class="p">(</span><span class="m">16</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> sum <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> ticket <span class="k">of</span> <span class="nf">move</span><span class="p">(</span>book<span class="p">)</span><span class="p">.</span><span class="nf">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> sum <span class="o">+</span><span class="o">=</span> ticket<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> ticket <span class="k">of</span> <span class="nf">move</span><span class="p">(</span>book<span class="p">)</span><span class="p">.</span><span class="nf">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        sum <span class="o">+</span><span class="o">=</span> ticket<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> sum<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>

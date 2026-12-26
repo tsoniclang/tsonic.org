@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tsonic · Tsonic</title>
-<meta name="description" content="Tsonic is a programming language with TypeScript syntax and an ownership system. It compiles programs and libraries to JavaScript for Node.">
+<meta name="description" content="Tsonic is a programming language with TypeScript syntax and an ownership system. Install the command and choose a compiler for each target.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/" aria-current="page">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -263,9 +314,55 @@
  Getting started</div>
 
 <h1>Tsonic</h1>
-<p class="lead">Tsonic is a programming language with TypeScript syntax and an ownership system. It compiles programs and libraries to JavaScript for Node.</p>
-<article><p>A <a href="/handbook/start/from-typescript/">TypeScript program</a> needs changes before it can compile with Tsonic because numbers, ownership and missing values have their own rules.</p>
+<p class="lead">Tsonic is a programming language with TypeScript syntax and an ownership system. Install the command and choose a compiler for each target.</p>
+<article><h2 id="install-tsonic">Install Tsonic <a class="anchor" href="#install-tsonic" aria-label="Link to Install Tsonic">#</a></h2>
+<p>In a project folder with a <code>package.json</code>, install the <code>tsonic</code> command. Run <code>npm init -y</code> first in an empty folder.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span>
+</span></span></code></pre></div>
+</figure>
+<p>Install one or more backends. The middle column gives the name to use in <code>tsonic.json</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Target</th>
+					<th>Key</th>
+					<th>Command</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/handbook/javascript/build/">JavaScript</a></td>
+					<td><code>js</code></td>
+					<td><code>npm install --save-dev @tsonic/javascript</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/mojo/build/">Mojo</a></td>
+					<td><code>mojo</code></td>
+					<td><code>npm install --save-dev @tsonic/mojo</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/csharp/build/">C#</a></td>
+					<td><code>csharp</code></td>
+					<td><code>npm install --save-dev @tsonic/csharp</code></td>
+			</tr>
+			<tr>
+					<td><a href="/handbook/rust/build/">Rust</a></td>
+					<td><code>rust</code></td>
+					<td><code>npm install --save-dev @tsonic/rust</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>npm selects the compiler binary for Linux x64 with glibc or macOS on Apple silicon. Install the tools for your target separately. For example, <a href="/handbook/mojo/build/">Mojo</a> needs Modular&rsquo;s compiler.</p>
+<p><a href="/handbook/start/install/">Run your first program</a> or <a href="/handbook/reference/targets/">choose a target</a> in <code>tsonic.json</code>. The <code>targets</code> field tells <code>npx tsonic build</code> which installed backends to call. A missing backend gives a message naming the package to install.</p>
 <h2 id="write-a-function">Write a function <a class="anchor" href="#write-a-function" aria-label="Link to Write a function">#</a></h2>
+<p>Tsonic checks number types, missing values and <a href="/handbook/ownership/values/">ownership</a> before it generates code. The <a href="/handbook/start/from-typescript/">guide for TypeScript programmers</a> explains which parts of an existing program need changes.</p>
 <p>A shop sells notebooks for 250 cents each. The function takes a whole number of notebooks and returns the amount in cents.</p>
 <figure class="example">
 <figcaption>
@@ -282,7 +379,7 @@
 <div class="outcome"><code>total(3)</code> <span>gives</span> <samp>750</samp></div>
 </figure>
 <p>A colon gives the type of the input and another gives the type of the result. Here both are <code>int32</code>, a signed integer with 32 bits. The compiler gives <code>price</code> the same type from its first value. The word <code>export</code> makes the function available outside the file.</p>
-<p><a href="/handbook/start/install/">Install Tsonic</a> to run a program or <a href="/handbook/start/first-library/">call a library from JavaScript</a>. Each example here shows a complete file. The line below it gives the call and its result.</p>
+<p>Each example here shows a complete file. The line below it gives the call and its result.</p>
 <h2 id="choose-a-number-type">Choose a number type <a class="anchor" href="#choose-a-number-type" aria-label="Link to Choose a number type">#</a></h2>
 <p>Tsonic checks the types on both sides of an operation. To sell a length of fabric by the metre, convert the number of rolls to a floating-point number before multiplying by the length of a roll.</p>
 <figure class="example">
@@ -322,7 +419,9 @@
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span>price<span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>price <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;Ask at the counter&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>price <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">&quot;Ask at the counter&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${price} cents`</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -360,7 +459,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Stock</span> <span class="o">=</span> <span class="p">{</span> left<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">sell</span><span class="p">(</span>stock<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Stock</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>stock<span class="p">.</span>left <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> stock<span class="p">.</span>left <span class="o">-</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>stock<span class="p">.</span>left <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span> stock<span class="p">.</span>left <span class="o">-</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">afterSale</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
@@ -383,7 +482,9 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> sum<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span>days<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> result <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> count <span class="k">of</span> days<span class="p">)</span> result <span class="o">=</span> <span class="nf">checked</span><span class="p">(</span>result <span class="o">+</span> count<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> count <span class="k">of</span> days<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        result <span class="o">=</span> <span class="nf">checked</span><span class="p">(</span>result <span class="o">+</span> count<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> result<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -419,7 +520,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> line <span class="k">of</span> lines<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="kt">number</span> <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> entry <span class="o">=</span> line<span class="p">.</span><span class="nf">trim</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>entry<span class="p">.</span>isEmpty<span class="p">)</span> <span class="k">continue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>entry<span class="p">.</span>isEmpty<span class="p">)</span> <span class="p">{</span> <span class="k">continue</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> count <span class="o">=</span> <span class="kt">uint32</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span>entry<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>count <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
@@ -439,6 +540,7 @@
 <li>Learn the <a href="/handbook/basics/variables/">basics</a>, <a href="/handbook/functions/functions/">functions and control flow</a>, <a href="/handbook/types/aliases/">data types</a> and <a href="/handbook/collections/arrays/">collections</a>.</li>
 <li>Follow <a href="/handbook/generics/functions/">generics</a>, <a href="/handbook/ownership/values/">ownership</a>, <a href="/handbook/errors/throwing/">errors and cleanup</a>, <a href="/handbook/concurrency/async/">async and threads</a> or <a href="/handbook/compile-time/constants/">compile time</a>.</li>
 <li>Build a package with <a href="/handbook/modules/imports/">modules</a>, <a href="/handbook/libraries/files/">libraries</a> and the <a href="/handbook/command-line/new/">command line</a>.</li>
+<li><a href="/handbook/gpu/first/">Run calculations on a GPU</a> from a Tsonic program.</li>
 <li>Run a <a href="/handbook/projects/word-count/">worked project</a> or look up a rule in the <a href="/handbook/reference/types/">reference</a>.</li>
 </ul>
 </article>
@@ -454,6 +556,7 @@
 <aside aria-label="Page outline and references">
 <h2>On this page</h2><nav id="TableOfContents">
   <ul>
+    <li><a href="#install-tsonic">Install Tsonic</a></li>
     <li><a href="#write-a-function">Write a function</a></li>
     <li><a href="#choose-a-number-type">Choose a number type</a></li>
     <li><a href="#represent-a-missing-value">Represent a missing value</a></li>
@@ -464,7 +567,8 @@
   </ul>
 </nav>
 <section class="references"><h2>Specification</h2>
-<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/HLD.md">High-level design <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/lld/21-command.md">Command <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/HLD.md">High-level design <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
 </a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/LANGUAGE.md">Language <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
 </a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/VALUES.md">Values <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
 </a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/OWNERSHIP.md">Ownership <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>

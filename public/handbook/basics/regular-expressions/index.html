@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -292,7 +343,7 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">weight</span><span class="p">(</span>label<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> match <span class="o">=</span> <span class="o">/</span><span class="o">\</span>d<span class="o">+</span><span class="o">/</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span>label<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>match <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;unknown&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>match <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;unknown&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> match<span class="p">.</span>text<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -310,7 +361,7 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">month</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> match <span class="o">=</span> <span class="o">/</span><span class="p">(</span><span class="o">?</span><span class="o">&lt;</span>year<span class="o">&gt;</span><span class="o">\</span>d<span class="p">{</span><span class="m">4</span><span class="p">}</span><span class="p">)</span><span class="o">-</span><span class="p">(</span><span class="o">\</span>d<span class="p">{</span><span class="m">2</span><span class="p">}</span><span class="p">)</span><span class="o">/</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span>line<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>match <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>match <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> year <span class="o">=</span> match<span class="p">.</span><span class="nf">group</span><span class="p">(</span><span class="s">&quot;year&quot;</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> month <span class="o">=</span> match<span class="p">.</span><span class="nf">group</span><span class="p">(</span><span class="m">2</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> month <span class="o">+</span> <span class="s">&quot; of &quot;</span> <span class="o">+</span> year<span class="p">;</span>
@@ -328,7 +379,7 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">extension</span><span class="p">(</span>label<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> found <span class="o">=</span> <span class="o">/</span><span class="o">^</span><span class="nf">desk</span><span class="p">(</span><span class="o">?</span><span class="o">:</span><span class="o">:</span><span class="p">(</span><span class="o">\</span>d<span class="o">*</span><span class="p">)</span><span class="p">)</span><span class="o">?</span><span class="o">$</span><span class="o">/</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span>label<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>found <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;bad label&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>found <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;bad label&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> found<span class="p">.</span><span class="nf">group</span><span class="p">(</span><span class="m">1</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="s">&quot;none&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -344,7 +395,7 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">prefix</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> found <span class="o">=</span> <span class="o">/</span><span class="p">(</span><span class="p">[</span><span class="nc">A</span><span class="o">-</span><span class="nc">Z</span><span class="p">]</span><span class="o">+</span><span class="p">)</span><span class="o">-</span><span class="o">\</span>d<span class="o">+</span><span class="o">/</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span>text<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>found <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>found <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> found<span class="p">.</span><span class="nf">group</span><span class="p">(</span><span class="m">2</span><span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -361,10 +412,12 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">amount</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> found <span class="o">=</span> <span class="o">/</span><span class="p">(</span><span class="o">?</span><span class="o">&lt;</span><span class="o">=</span><span class="p">(</span><span class="o">?</span><span class="o">&lt;</span>currency<span class="o">&gt;</span><span class="p">[</span><span class="nc">A</span><span class="o">-</span><span class="nc">Z</span><span class="p">]</span><span class="p">{</span><span class="m">3</span><span class="p">}</span><span class="p">)</span> <span class="p">)</span><span class="o">\</span>d<span class="o">+</span><span class="o">/</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span>line<span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>found <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>found <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> start <span class="o">=</span> found<span class="p">.</span><span class="nf">groupStart</span><span class="p">(</span><span class="s">&quot;currency&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> end <span class="o">=</span> found<span class="p">.</span><span class="nf">groupEnd</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>start <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">|</span><span class="o">|</span> end <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>start <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span> <span class="o">|</span><span class="o">|</span> end <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">&quot;&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> found<span class="p">.</span>text <span class="o">+</span> <span class="s">&quot; &quot;</span> <span class="o">+</span> line<span class="p">.</span><span class="nf">slice</span><span class="p">(</span>start<span class="p">,</span> end<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -385,7 +438,7 @@
 </span></span></code></pre></div>
 <div class="outcome"><code>heading(&#34;notes\nTitle: Tea\nPrice: 5&#34;)</code> <span>gives</span> <samp>true</samp></div>
 </figure>
-<p>A pattern has no changing search index. In JavaScript the flag <code>g</code> can advance an index on each call. In Tsonic a second search with the same inputs gives the same answer.</p>
+<p>A pattern has no changing search index. A second search with the same inputs gives the same answer.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -402,7 +455,7 @@
 <div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
  Compiler error</strong><pre tabindex="0">return /title/g.test(page);
               ^ REG02 &#34;g&#34; Use only the flags i, m and s, each once. The flag u is always on. There is no flag g. Use findAll or replaceAll</pre></div>
-<p>Use <a href="/handbook/basics/replacement/">findAll or replaceAll</a> for repetition. Use a starting position and check the match starts there for a sticky search, the role of <code>y</code> in JavaScript. Group positions are always available, so <code>d</code> is refused too.</p>
+<p>Use <a href="/handbook/basics/replacement/">findAll or replaceAll</a> for repetition. Use a starting position and check the match starts there for a sticky search. The flag <code>y</code> is refused. Group positions are always available, so <code>d</code> is refused too.</p>
 <h2 id="build-a-pattern-from-text">Build a pattern from text <a class="anchor" href="#build-a-pattern-from-text" aria-label="Link to Build a pattern from text">#</a></h2>
 <p>Use <code>new RegExp</code> to read a pattern while the program runs. The second argument gives the flags. A bad pattern or flag raises an error at that point. In a string, double each backslash that belongs to the pattern.</p>
 <figure class="example">
@@ -420,7 +473,7 @@
 <div class="outcome"><code>[matches(&#34;A12&#34;), matches(&#34;B1&#34;)]</code> <span>gives</span> <samp>[true, false]</samp></div>
 </figure>
 <p>A literal gets checked when the program compiles. A search still needs to run with the program. A <a href="/handbook/compile-time/comptime/">compile-time calculation</a> cannot run a match.</p>
-<h2 id="move-a-javascript-pattern-to-tsonic">Move a JavaScript pattern to Tsonic <a class="anchor" href="#move-a-javascript-pattern-to-tsonic" aria-label="Link to Move a JavaScript pattern to Tsonic">#</a></h2>
+<h2 id="use-unicode-patterns">Use Unicode patterns <a class="anchor" href="#use-unicode-patterns" aria-label="Link to Use Unicode patterns">#</a></h2>
 <p>Tsonic uses the Unicode rules of ECMAScript 2024. Whole characters are automatic. Leave out <code>u</code>. The set operations of <code>v</code> and properties of strings such as <code>\p{RGI_Emoji}</code> are unavailable. Character properties such as <code>\p{Letter}</code> follow Unicode 17.0.</p>
 <figure class="example">
 <figcaption>
@@ -457,7 +510,7 @@
     <li><a href="#find-a-group-by-its-positions">Find a group by its positions</a></li>
     <li><a href="#change-how-a-pattern-reads-text">Change how a pattern reads text</a></li>
     <li><a href="#build-a-pattern-from-text">Build a pattern from text</a></li>
-    <li><a href="#move-a-javascript-pattern-to-tsonic">Move a JavaScript pattern to Tsonic</a></li>
+    <li><a href="#use-unicode-patterns">Use Unicode patterns</a></li>
   </ul>
 </nav>
 <section class="references"><h2>Specification</h2>

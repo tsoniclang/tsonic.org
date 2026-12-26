@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Starting a package with new · Tsonic</title>
-<meta name="description" content="Create a JavaScript application or source library in the current folder. See which files the command writes and which existing files it leaves alone.">
+<meta name="description" content="Create an application or source library for the chosen target in the current folder. See which files the command writes and which existing files it leaves alone.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -263,9 +314,9 @@
  Command line</div>
 
 <h1>Starting a package with new</h1>
-<p class="lead">Create a JavaScript application or source library in the current folder. See which files the command writes and which existing files it leaves alone.</p>
+<p class="lead">Create an application or source library for the chosen target in the current folder. See which files the command writes and which existing files it leaves alone.</p>
 <article><h2 id="run-the-compiler-in-the-project-folder">Run the compiler in the project folder <a class="anchor" href="#run-the-compiler-in-the-project-folder" aria-label="Link to Run the compiler in the project folder">#</a></h2>
-<p>Use Node 26 starting with 26.13.1. In a project with its own <code>package.json</code>, the compiler package for the JavaScript target is a development dependency.</p>
+<p><a href="/handbook/start/install/">Install the command</a> and each backend the project needs. Check the version and see the available commands.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -273,24 +324,13 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript<span class="o">@</span><span class="m">0.3.0</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> <span class="o">-</span><span class="o">-</span>version
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> <span class="o">-</span><span class="o">-</span>help
 </span></span></code></pre></div>
 </figure>
-<p>Its command is <code>tsonic-js</code>. Check the version and see the available commands.</p>
-<figure class="example">
-<figcaption>
-<span class="kind">SH</span>
-
-<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
-<span>Copy</span></button>
-</figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>version
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>help
-</span></span></code></pre></div>
-</figure>
-<p>Version 0.3.0 prints <code>tsonic-js 0.3.0</code>. The optional launcher package <code>tsonic@0.3.0</code> also accepts <code>npx tsonic js --version</code> when both packages are installed.</p>
+<p>With one backend installed, use <code>npx tsonic new</code>. With several installed, choose the target for the initial settings, for example <code>npx tsonic new rust</code>. The keys are <code>js</code>, <code>mojo</code>, <code>csharp</code> and <code>rust</code>. Add any other targets to <a href="/handbook/modules/settings/">the settings</a> before checking or building.</p>
 <h2 id="make-an-application">Make an application <a class="anchor" href="#make-an-application" aria-label="Link to Make an application">#</a></h2>
-<p>Run <code>new</code> in the directory that will contain the package. It takes no directory argument. The following commands create the files, build the empty program and run it.</p>
+<p>Run <code>new</code> in the directory that will contain the package. It takes no directory argument. These commands assume one backend. The last step of each example depends on the target.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -298,9 +338,31 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js new
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<p>For JavaScript, run the generated module.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, compile the generated source and run the executable.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>
 <table>
@@ -321,17 +383,29 @@
 			</tr>
 			<tr>
 					<td><code>package.json</code></td>
-					<td>npm dependencies and scripts</td>
+					<td>The launcher, backends and any npm dependencies</td>
 			</tr>
 			<tr>
-					<td><code>tsconfig.json</code></td>
+					<td><code>pixi.toml</code></td>
+					<td>The Mojo environment and its dependencies</td>
+			</tr>
+			<tr>
+					<td><code>app.csproj</code></td>
+					<td>The root .NET library and NuGet references for C#</td>
+			</tr>
+			<tr>
+					<td><code>Cargo.toml</code></td>
+					<td>The crate, runtime and output paths for Rust</td>
+			</tr>
+			<tr>
+					<td><code>tsconfig.json</code> or a target editor file</td>
 					<td>TypeScript editor settings</td>
 			</tr>
 	</tbody>
 </table>
-<p>The starting function has no instructions, so the program prints nothing. The compiler reads <code>tsonic.json</code>. Its meaning does not depend on the options in <code>tsconfig.json</code>.</p>
+<p>See the build for <a href="/handbook/javascript/build/">JavaScript</a>, <a href="/handbook/mojo/build/">Mojo</a>, <a href="/handbook/csharp/build/">C#</a> or <a href="/handbook/rust/build/">Rust</a> for the files a backend creates. The starting function has no instructions, so the program prints nothing. The compiler reads <code>tsonic.json</code>. Its meaning does not depend on the options in <code>tsconfig.json</code>.</p>
 <h2 id="fill-in-the-entry-function">Fill in the entry function <a class="anchor" href="#fill-in-the-entry-function" aria-label="Link to Fill in the entry function">#</a></h2>
-<p>Here is a complete small application with the default paths. The entry is <code>main</code> in <code>src/main.ts</code>. It checks the sum of a delivery and a pickup.</p>
+<p>Here is a small application with the default paths. This example needs both backends in the list. The entry is <code>main</code> in <code>src/main.ts</code>. It checks the sum of a delivery and a pickup.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
@@ -339,7 +413,7 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -352,7 +426,9 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> delivery <span class="o">=</span> <span class="m">8</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> pickup <span class="o">=</span> <span class="m">4</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>delivery <span class="o">+</span> pickup <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">12</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Wrong total&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>delivery <span class="o">+</span> pickup <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">12</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Wrong total&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
@@ -363,9 +439,31 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<p>For JavaScript, run the generated module.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, compile the generated source and run the executable.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>
 <h2 id="make-a-library">Make a library <a class="anchor" href="#make-a-library" aria-label="Link to Make a library">#</a></h2>
@@ -377,13 +475,13 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js new <span class="o">-</span><span class="o">-</span>library fare
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new <span class="o">-</span><span class="o">-</span>library fare
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span></code></pre></div>
 </figure>
 <p>Add exported functions to the index or <a href="/handbook/modules/reexports/">pass names on</a> from other files. A <a href="/handbook/modules/writing-libraries/">source library</a> is checked on its own and built with its callers.</p>
 <h2 id="keep-existing-files">Keep existing files <a class="anchor" href="#keep-existing-files" aria-label="Link to Keep existing files">#</a></h2>
-<p>When the settings already name this target, another <code>new</code> fills in missing platform files. It preserves existing ones. This package keeps its own npm name and source.</p>
+<p>When settings name several targets, run <code>new</code> with each target key to fill in missing platform files. It preserves existing ones. This package keeps its own source. For JavaScript it also keeps its npm name.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
@@ -401,7 +499,7 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/shop.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/shop.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -421,8 +519,27 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js new
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new js
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new mojo
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
 </span></span></code></pre></div>
 </figure>
 <p>If <code>tsonic.json</code> already exists but leaves out the requested target, add it to <code>targets</code> first. If there are no settings and the starter source already exists, the command stops without writing files. Keep the existing source and write the <a href="/handbook/modules/settings/">settings</a> for it.</p>

@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details open>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -265,7 +316,7 @@
 <h1>Modules of the libraries</h1>
 <p class="lead">Find a module by the job it does. These tables link to the names, arguments and return types in each package.</p>
 <article><h2 id="choose-a-node-module">Choose a Node module <a class="anchor" href="#choose-a-node-module" aria-label="Link to Choose a Node module">#</a></h2>
-<p><a href="/handbook/modules/packages/">Install</a> <code>@tsonic/node-js@0.1.0</code> for the <code>node:</code> modules. The package follows Node&rsquo;s behavior. It gives the operations Tsonic types.</p>
+<p><a href="/handbook/modules/packages/">Install</a> <code>@tsonic/node-js</code> for JavaScript or <code>node-mojo</code> for Mojo. Both targets provide the modules below. The links give their public signatures.</p>
 <table>
 	<thead>
 			<tr>
@@ -424,8 +475,16 @@
 			</tr>
 	</tbody>
 </table>
+<p>The <code>TextDecoder</code> from <code>node:util</code> uses the host ICU library for legacy encodings on Mojo. Constructing a decoder for <code>iso-8859-16</code> or <code>x-user-defined</code> gives <code>ERR_ENCODING_NOT_SUPPORTED</code> there. Node 26 accepts both labels.</p>
+<p>Mojo formats the full signed 64-bit range of <code>js:intl</code> duration fields.
+It accepts any nonnegative <code>int64</code> as the output limit for <code>node:zlib</code>.
+An actual result must fit in a list. For <code>node:crypto</code>, OpenSSL limits
+depend on the operation. JavaScript uses the host limits for all three.</p>
+<p>With <code>node:readline</code>, call <code>pause()</code> to stop reading on JavaScript. On Mojo, dropping the iterator also pauses the reader.</p>
+<p>For <code>node:util</code> on Mojo, <code>%d</code>, <code>%i</code> and <code>%f</code> parse trimmed text with <code>float64.parse</code>, give NaN on failure and discard the fraction for <code>%i</code>.</p>
+<p>On Mojo, use either <code>js:performance</code> or <code>node:perf_hooks</code> throughout the program. Both clocks start at program startup, but marks from one library are invisible to the other.</p>
 <h2 id="choose-a-javascript-module">Choose a JavaScript module <a class="anchor" href="#choose-a-javascript-module" aria-label="Link to Choose a JavaScript module">#</a></h2>
-<p>Install <code>@tsonic/globals-js@0.1.0</code> for the <code>js:</code> modules. Most names also come from <a href="/handbook/libraries/globals/">js:globals</a>. Import the internationalization functions from <code>js:intl</code>. The <a href="/handbook/libraries/json/">JSON package</a> stands on its own.</p>
+<p>For the <code>js:</code> modules, install <code>@tsonic/globals-js</code> for JavaScript or <code>globals-mojo</code> for Mojo. Most names also come from <a href="/handbook/libraries/globals/">js:globals</a>. Import the internationalization functions from <code>js:intl</code>. The <a href="/handbook/libraries/json/">JSON package</a> stands on its own.</p>
 <table>
 	<thead>
 			<tr>
@@ -513,7 +572,7 @@
 	</tbody>
 </table>
 <h2 id="call-a-function-to-read-a-property">Call a function to read a property <a class="anchor" href="#call-a-function-to-read-a-property" aria-label="Link to Call a function to read a property">#</a></h2>
-<p>Some Node and browser properties become function calls. <code>stdout()</code> gives a stream, <code>env(&quot;SHOP&quot;)</code> reads an environment variable and <code>url.href()</code> gives the complete address. Where a missing variable in Node gives <code>undefined</code>, the Tsonic library returns <code>null</code>.</p>
+<p>Some Node and browser properties become function calls. <code>stdout()</code> gives a stream, <code>env(&quot;SHOP&quot;)</code> reads an environment variable and <code>url.href()</code> gives the complete address. A missing variable gives <code>null</code>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -535,7 +594,7 @@
 </samp></div>
 </figure>
 <h2 id="set-options-on-a-class">Set options on a class <a class="anchor" href="#set-options-on-a-class" aria-label="Link to Set options on a class">#</a></h2>
-<p>Create the options object, then change the fields you need. The following program removes only its own new folder. A call that gives a promise in Node gives a <a href="/handbook/concurrency/async/">task</a> here.</p>
+<p>Create the options object, then change the fields you need. The following program removes only its own new folder. The asynchronous operation returns a <a href="/handbook/concurrency/async/">task</a>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -632,7 +691,7 @@
 <div class="outcome"><code>lastByte()</code> <span>gives</span> <samp>255</samp></div>
 </figure>
 <h2 id="run-a-second-program">Run a second program <a class="anchor" href="#run-a-second-program" aria-label="Link to Run a second program">#</a></h2>
-<p><code>execFile</code> takes the executable and a list of arguments. Here a child Node process adds two amounts and writes the result. The parent reads its output after it ends. A nonzero exit status is a result the parent needs to check.</p>
+<p><code>execFile</code> takes the executable and a list of arguments. Here a child process runs the Linux program <code>/usr/bin/printf</code> and writes the amount followed by a line feed. The parent reads its output after it ends. A nonzero exit status is a result the parent needs to check.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -641,11 +700,13 @@
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> execFile <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:child_process&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> execPath<span class="p">,</span> stdout <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:process&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> stdout <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:process&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> child <span class="o">=</span> <span class="k">await</span> <span class="nf">execFile</span><span class="p">(</span><span class="nf">execPath</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="p">[</span><span class="s">&quot;-p&quot;</span><span class="p">,</span> <span class="s">&quot;150 + 100&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="p">(</span>child<span class="p">.</span>exitCode <span class="o">?</span><span class="o">?</span> <span class="o">-</span><span class="m">1</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>child<span class="p">.</span>stderr<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> child <span class="o">=</span> <span class="k">await</span> <span class="nf">execFile</span><span class="p">(</span><span class="s">&quot;/usr/bin/printf&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s">&quot;%s\n&quot;</span><span class="p">,</span> <span class="s">&quot;250&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="p">(</span>child<span class="p">.</span>exitCode <span class="o">?</span><span class="o">?</span> <span class="o">-</span><span class="m">1</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>child<span class="p">.</span>stderr<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">stdout</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span>child<span class="p">.</span>stdout<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -655,8 +716,8 @@
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">
-<a rel="prev" href="/handbook/modules/embedding/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
- Previous</small>Calling Tsonic from JavaScript</a>
+<a rel="prev" href="/handbook/modules/targets/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>A file for one target</a>
 <a rel="next" href="/handbook/libraries/files/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
 </small>Files and paths</a>
 </nav>

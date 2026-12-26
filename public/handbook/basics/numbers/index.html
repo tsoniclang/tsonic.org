@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -387,7 +438,7 @@
  Compiler error</strong><pre tabindex="0">return 256;
        ^ NUM01 expected uint8 found Integer The numeric literal does not fit the required type.</pre></div>
 <p>Without an explicit type, <code>const big = 3_000_000_000</code> also gives NUM01 because the default type is <code>int32</code>.</p>
-<p>Use a wider type when each value must include 256. For a large identifier, write the type on the variable itself. The digits are read exactly. Here the last digit matters even though a JavaScript number would round it away.</p>
+<p>Use a wider type when each value must include 256. For a large identifier, write the type on the variable itself. The digits are read exactly. Here the last digit matters because converting the identifier to <code>float64</code> would round it away.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -402,7 +453,7 @@
 </span></span></code></pre></div>
 <div class="outcome"><code>invoice()</code> <span>gives</span> <samp>9007199254740993n</samp></div>
 </figure>
-<p>The <code>n</code> in the displayed result is JavaScript&rsquo;s notation for a large integer. Do not add it to the Tsonic literal.</p>
+<p>The <code>n</code> in the displayed result marks a large integer in the example output. Do not add it to the Tsonic literal.</p>
 <h2 id="use-other-bases">Use other bases <a class="anchor" href="#use-other-bases" aria-label="Link to Use other bases">#</a></h2>
 <p>Use <code>0b</code> for binary, <code>0o</code> for octal and <code>0x</code> for hexadecimal. An underscore belongs between digits. Write the leading zero and the letter together.</p>
 <figure class="example">
@@ -437,7 +488,8 @@
 </span></span></code></pre></div>
 <div class="outcome"><code>metres()</code> <span>gives</span> <samp>1.25</samp></div>
 </figure>
-<p>A <code>float32</code> has 24 binary digits of precision, including its leading digit. A <code>float64</code> has 53. Each operation rounds to the nearest value the type can hold. An exact tie goes to the value whose last binary digit is zero.</p>
+<p>A <code>float32</code> has 24 binary digits of precision, including its leading digit. A <code>float64</code> has 53. Arithmetic rounds to the nearest value the type can hold. An exact tie goes to the value whose last binary digit is zero.</p>
+<p>A target may calculate <code>a * b + c</code> in one operation. Another may round the product before adding <code>c</code>. Do not rely on the last digits being the same across targets. A function from a native package follows that package&rsquo;s rounding rules. The <a href="/handbook/libraries/globals/">platform libraries</a> keep their own rounding rules on each target.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -452,6 +504,9 @@
 </span></span></code></pre></div>
 <div class="outcome"><code>lostStep()</code> <span>gives</span> <samp>true</samp></div>
 </figure>
+<h2 id="store-a-fraction-in-16-bits">Store a fraction in 16 bits <a class="anchor" href="#store-a-fraction-in-16-bits" aria-label="Link to Store a fraction in 16 bits">#</a></h2>
+<p><code>float16</code> has five exponent bits and ten fraction bits. Its largest finite value is 65,504. <code>bfloat16</code> has eight exponent bits and seven fraction bits. Use it when exponent range matters more than precision. Both are available on the host. <a href="/handbook/gpu/values/">Device calculations</a> can require a feature check.</p>
+<p>A literal takes these types only when requested. Converting an existing number rounds directly to the destination format. An intermediate conversion to <code>float32</code> can change which side of a midpoint the original value falls on.</p>
 <h2 id="read-a-very-small-measurement">Read a very small measurement <a class="anchor" href="#read-a-very-small-measurement" aria-label="Link to Read a very small measurement">#</a></h2>
 <p>The smallest nonzero magnitudes are called subnormal values. They have fewer significant digits. Smaller magnitudes may round to zero. Here <code>1e-45</code> stays positive in <code>float32</code>, but <code>1e-46</code> rounds to zero.</p>
 <figure class="example">
@@ -587,6 +642,7 @@
     <li><a href="#choose-a-range">Choose a range</a></li>
     <li><a href="#use-other-bases">Use other bases</a></li>
     <li><a href="#measure-a-fraction">Measure a fraction</a></li>
+    <li><a href="#store-a-fraction-in-16-bits">Store a fraction in 16 bits</a></li>
     <li><a href="#read-a-very-small-measurement">Read a very small measurement</a></li>
     <li><a href="#give-an-existing-number-another-type">Give an existing number another type</a></li>
     <li><a href="#read-an-electricity-meter">Read an electricity meter</a></li>

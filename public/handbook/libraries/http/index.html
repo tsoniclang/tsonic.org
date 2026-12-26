@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details open>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -280,7 +331,9 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> server <span class="o">=</span> <span class="nf">createServer</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> address <span class="o">=</span> <span class="k">await</span> server<span class="p">.</span><span class="nf">listen</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="s">&quot;127.0.0.1&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>address<span class="p">.</span>port <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="nf">stdout</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="s">&quot;Listening\n&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>address<span class="p">.</span>port <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nf">stdout</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="s">&quot;Listening\n&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">await</span> server<span class="p">.</span><span class="nf">close</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -291,7 +344,7 @@
 </figure>
 <p>Both <code>listen</code> and <code>close</code> give <a href="/handbook/concurrency/async/">tasks</a>. Here the <code>try</code> body does no waiting. The <a href="/handbook/errors/finally/">finally block</a> can wait for the close.</p>
 <h2 id="serve-requests-until-stopped">Serve requests until stopped <a class="anchor" href="#serve-requests-until-stopped" aria-label="Link to Serve requests until stopped">#</a></h2>
-<p>Save this as <code>src/main.ts</code> in a <a href="/handbook/modules/programs/">program</a>. The server listens on port 8080, so choose a machine where that port is free. An open server keeps Node running after <code>main</code> returns.</p>
+<p>Save this as <code>src/main.ts</code> in a <a href="/handbook/modules/programs/">program</a>. The server listens on port 8080, so choose a machine where that port is free. On the <a href="/handbook/reference/targets/#tasks-and-async-sequences">targets in this example</a>, <code>await server.closed()</code> keeps <code>main</code> waiting until the server closes. If the server is not listening, the wait ends immediately.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -310,6 +363,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> server <span class="o">=</span> <span class="nf">createServer</span><span class="p">(</span>welcome<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">await</span> server<span class="p">.</span><span class="nf">listen</span><span class="p">(</span><span class="m">8080</span><span class="p">,</span> <span class="s">&quot;127.0.0.1&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">await</span> server<span class="p">.</span><span class="nf">closed</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><div class="outcome"><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
  Compiles</div>
@@ -322,8 +376,19 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<p>For JavaScript run <code>node out/js/start.mjs</code>. For Mojo compile the output and run it.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>
 <p>Run the following command in another terminal. Each call prints <code>Welcome</code>. Press Ctrl+C in the first terminal to stop serving.</p>
@@ -366,7 +431,9 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> createServer<span class="p">,</span> <span class="k">get</span><span class="p">,</span> <span class="nc">IncomingMessage</span><span class="p">,</span> <span class="nc">RequestOptions</span><span class="p">,</span> <span class="nc">ServerResponse</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:http&quot;</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    createServer<span class="p">,</span> <span class="k">get</span><span class="p">,</span> <span class="nc">IncomingMessage</span><span class="p">,</span> <span class="nc">RequestOptions</span><span class="p">,</span> <span class="nc">ServerResponse</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:http&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> text <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:stream/consumers&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> stdout <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:process&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -439,7 +506,9 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> createServer<span class="p">,</span> request<span class="p">,</span> <span class="nc">IncomingMessage</span><span class="p">,</span> <span class="nc">RequestOptions</span><span class="p">,</span> <span class="nc">ServerResponse</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:http&quot;</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    createServer<span class="p">,</span> request<span class="p">,</span> <span class="nc">IncomingMessage</span><span class="p">,</span> <span class="nc">RequestOptions</span><span class="p">,</span> <span class="nc">ServerResponse</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:http&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> text <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:stream/consumers&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> stdout <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:process&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -462,7 +531,9 @@
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> reply <span class="o">=</span> <span class="k">await</span> client<span class="p">.</span><span class="nf">response</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> status <span class="o">=</span> reply<span class="p">.</span>statusCode <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> body <span class="o">=</span> <span class="k">await</span> <span class="nf">text</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>reply<span class="p">)</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>status <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">201</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>body<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>status <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">201</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span>body<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">stdout</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="s">`${status} ${body}\n`</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span>error<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">await</span> server<span class="p">.</span><span class="nf">close</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>

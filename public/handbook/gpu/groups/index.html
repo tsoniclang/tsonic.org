@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grids, groups and waves · Tsonic</title>
+<meta name="description" content="Choose the shape of a launch. Share a tile within a group and place barriers where all its threads can reach them.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/search.js"></script>
+</head>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Show chapters"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+</button>
+<a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Tsonic</a>
+<a class="handbook" href="/handbook/">Handbook</a>
+<button id="search" aria-label="Search handbook" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span>Search handbook</span><kbd>Ctrl K</kbd></button>
+<a class="github" href="https://github.com/tsoniclang/tsonic" aria-label="Tsonic on GitHub"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></svg>
+<span>GitHub</span></a>
+<button id="theme" aria-label="Dark theme" aria-pressed="false" title="Switch theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button>
+</div></header>
+<div class="layout">
+<div id="shade" hidden></div>
+<nav id="chapters" aria-label="Handbook chapters">
+<details>
+<summary>Getting started</summary>
+<ul>
+<li><a href="/handbook/start/overview/">Overview</a></li>
+<li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
+<li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
+<li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
+<li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
+</ul>
+</details>
+<details>
+<summary>Basics</summary>
+<ul>
+<li><a href="/handbook/basics/variables/">Variables and constants</a></li>
+<li><a href="/handbook/basics/scope/">Scope and later assignment</a></li>
+<li><a href="/handbook/basics/numbers/">Number types and literals</a></li>
+<li><a href="/handbook/basics/arithmetic/">Arithmetic, overflow and division</a></li>
+<li><a href="/handbook/basics/conversions/">Convert between number types</a></li>
+<li><a href="/handbook/basics/bits/">Bits and shifts</a></li>
+<li><a href="/handbook/basics/comparisons/">Booleans and comparisons</a></li>
+<li><a href="/handbook/basics/strings/">Strings and templates</a></li>
+<li><a href="/handbook/basics/characters/">Characters and positions</a></li>
+<li><a href="/handbook/basics/string-operations/">Search, slice and change text</a></li>
+<li><a href="/handbook/basics/regular-expressions/">Regular expressions</a></li>
+<li><a href="/handbook/basics/replacement/">Replace and split with patterns</a></li>
+<li><a href="/handbook/basics/absence/">Missing values</a></li>
+<li><a href="/handbook/basics/names/">Comments, semicolons and names</a></li>
+</ul>
+</details>
+<details>
+<summary>Functions and control flow</summary>
+<ul>
+<li><a href="/handbook/functions/functions/">Functions and results</a></li>
+<li><a href="/handbook/functions/recursion/">Recursion and mutual recursion</a></li>
+<li><a href="/handbook/functions/rest/">Remaining arguments</a></li>
+<li><a href="/handbook/functions/arrows/">Arrow functions and function types</a></li>
+<li><a href="/handbook/functions/callbacks/">Functions as arguments</a></li>
+<li><a href="/handbook/functions/overloads/">Overloads</a></li>
+<li><a href="/handbook/functions/selection/">How an overload is chosen</a></li>
+<li><a href="/handbook/functions/conditions/">Conditions</a></li>
+<li><a href="/handbook/functions/switch/">Choosing a case with switch</a></li>
+<li><a href="/handbook/functions/loops/">While, do and for loops</a></li>
+<li><a href="/handbook/functions/labels/">Break, continue and loop labels</a></li>
+<li><a href="/handbook/functions/for-of/">Looping over values</a></li>
+<li><a href="/handbook/functions/destructuring/">Destructuring</a></li>
+<li><a href="/handbook/functions/assignment/">Assignment and evaluation order</a></li>
+</ul>
+</details>
+<details>
+<summary>Data types</summary>
+<ul>
+<li><a href="/handbook/types/aliases/">Type aliases</a></li>
+<li><a href="/handbook/types/records/">Records</a></li>
+<li><a href="/handbook/types/spread/">New records from existing fields</a></li>
+<li><a href="/handbook/types/unions/">Unions and narrowing</a></li>
+<li><a href="/handbook/types/patterns/">Type patterns and public fields</a></li>
+<li><a href="/handbook/types/mixed-unions/">Records and classes in one union</a></li>
+<li><a href="/handbook/types/classes/">Classes and constructors</a></li>
+<li><a href="/handbook/types/constructors/">Several constructors</a></li>
+<li><a href="/handbook/types/methods/">Methods and static functions</a></li>
+<li><a href="/handbook/types/method-overloads/">Several methods with one name</a></li>
+<li><a href="/handbook/types/members/">Private members, read-only fields and class constants</a></li>
+<li><a href="/handbook/types/interfaces/">Interfaces</a></li>
+<li><a href="/handbook/types/interface-values/">Interface values</a></li>
+<li><a href="/handbook/types/generic-interfaces/">Generic interfaces</a></li>
+<li><a href="/handbook/types/operators/">Operators of a class</a></li>
+</ul>
+</details>
+<details>
+<summary>Collections</summary>
+<ul>
+<li><a href="/handbook/collections/arrays/">Fixed arrays</a></li>
+<li><a href="/handbook/collections/indexes/">Checked indexes</a></li>
+<li><a href="/handbook/collections/rows/">Arrays of arrays</a></li>
+<li><a href="/handbook/collections/lists/">Lists</a></li>
+<li><a href="/handbook/collections/editing/">Insert, remove and take elements</a></li>
+<li><a href="/handbook/collections/spread/">Make a list from other collections</a></li>
+<li><a href="/handbook/collections/algorithms/">Map, filter, reduce and sort</a></li>
+<li><a href="/handbook/collections/slices/">Slices</a></li>
+<li><a href="/handbook/collections/split/">Split a slice</a></li>
+<li><a href="/handbook/collections/maps/">Maps</a></li>
+<li><a href="/handbook/collections/sets/">Sets</a></li>
+<li><a href="/handbook/collections/indexed/">Collections of your own</a></li>
+<li><a href="/handbook/collections/trees/">Walk a tree</a></li>
+</ul>
+</details>
+<details>
+<summary>Generics</summary>
+<ul>
+<li><a href="/handbook/generics/functions/">Generic functions</a></li>
+<li><a href="/handbook/generics/classes/">Generic classes</a></li>
+<li><a href="/handbook/generics/bounds/">Bounds on type parameters</a></li>
+<li><a href="/handbook/generics/numbers/">Bounds of numeric types</a></li>
+<li><a href="/handbook/generics/fields/">Public fields as a bound</a></li>
+<li><a href="/handbook/generics/capabilities/">Capabilities as bounds</a></li>
+<li><a href="/handbook/generics/inference/">Inference and default types</a></li>
+<li><a href="/handbook/generics/claims/">Finding types from results and claims</a></li>
+<li><a href="/handbook/generics/values/">Values as type parameters</a></li>
+<li><a href="/handbook/generics/type-constructors/">Type constructors</a></li>
+<li><a href="/handbook/generics/constructor-bounds/">Bounds for type constructors</a></li>
+</ul>
+</details>
+<details>
+<summary>Ownership</summary>
+<ul>
+<li><a href="/handbook/ownership/values/">Values, copies and identity</a></li>
+<li><a href="/handbook/ownership/ownership/">Reading, changing and taking</a></li>
+<li><a href="/handbook/ownership/places/">One change at a time</a></li>
+<li><a href="/handbook/ownership/replace/">Replacing and swapping</a></li>
+<li><a href="/handbook/ownership/copying/">Copies and copy permissions</a></li>
+<li><a href="/handbook/ownership/reference/">Classes with identity</a></li>
+<li><a href="/handbook/ownership/returns/">Returning a borrow</a></li>
+<li><a href="/handbook/ownership/origins/">Naming the source of a borrow</a></li>
+<li><a href="/handbook/ownership/views/">Storing a borrow</a></li>
+<li><a href="/handbook/ownership/partial/">Moving one field</a></li>
+<li><a href="/handbook/ownership/closures/">What an arrow holds</a></li>
+<li><a href="/handbook/ownership/move-closures/">Arrows that own their captures</a></li>
+<li><a href="/handbook/ownership/retention/">Storing and returning functions</a></li>
+<li><a href="/handbook/ownership/typescript/">TypeScript habits and their Tsonic form</a></li>
+</ul>
+</details>
+<details>
+<summary>Errors and cleanup</summary>
+<ul>
+<li><a href="/handbook/errors/throwing/">Throwing and catching</a></li>
+<li><a href="/handbook/errors/fallible/">Operations that can throw</a></li>
+<li><a href="/handbook/errors/finally/">Doing work on every exit</a></li>
+<li><a href="/handbook/errors/results/">Returning an expected failure</a></li>
+<li><a href="/handbook/errors/cleanup/">Automatic cleanup with @drop</a></li>
+<li><a href="/handbook/errors/release-order/">The order of release</a></li>
+<li><a href="/handbook/errors/finish/">Values that must be finished</a></li>
+<li><a href="/handbook/errors/finish-storage/">Fields and containers that must be finished</a></li>
+</ul>
+</details>
+<details>
+<summary>Async and threads</summary>
+<ul>
+<li><a href="/handbook/concurrency/async/">Async functions and tasks</a></li>
+<li><a href="/handbook/concurrency/waiting/">Programs that wait</a></li>
+<li><a href="/handbook/concurrency/tasks/">Starting several tasks</a></li>
+<li><a href="/handbook/concurrency/borrows/">Borrows and await</a></li>
+<li><a href="/handbook/concurrency/methods/">Async methods and arrows</a></li>
+<li><a href="/handbook/concurrency/sequences/">Producing a sequence</a></li>
+<li><a href="/handbook/concurrency/async-sequences/">Waiting for a sequence</a></li>
+<li><a href="/handbook/concurrency/threads/">Threads and data races</a></li>
+<li><a href="/handbook/concurrency/atomic/">Reading and writing an atomic value</a></li>
+<li><a href="/handbook/concurrency/locks/">Protecting a value with a mutex</a></li>
+<li><a href="/handbook/concurrency/shared/">Sharing ownership</a></li>
+<li><a href="/handbook/concurrency/weak/">Weak handles and cycles</a></li>
+</ul>
+</details>
+<details>
+<summary>Compile time</summary>
+<ul>
+<li><a href="/handbook/compile-time/constants/">Constants</a></li>
+<li><a href="/handbook/compile-time/comptime/">Running a calculation in the compiler</a></li>
+<li><a href="/handbook/compile-time/static/">Inputs known at compile time</a></li>
+<li><a href="/handbook/compile-time/ast/">Reading types with ast</a></li>
+<li><a href="/handbook/compile-time/fields/">Classes and records as data</a></li>
+<li><a href="/handbook/compile-time/expressions/">Reading expressions</a></li>
+<li><a href="/handbook/compile-time/code/">Functions from text</a></li>
+<li><a href="/handbook/compile-time/generation/">Generating a function for a type</a></li>
+</ul>
+</details>
+<details>
+<summary>Modules and packages</summary>
+<ul>
+<li><a href="/handbook/modules/imports/">Files, imports and exports</a></li>
+<li><a href="/handbook/modules/reexports/">Passing names on</a></li>
+<li><a href="/handbook/modules/programs/">Programs and libraries</a></li>
+<li><a href="/handbook/modules/settings/">Project settings</a></li>
+<li><a href="/handbook/modules/packages/">Using an installed package</a></li>
+<li><a href="/handbook/modules/writing-libraries/">Writing a source library</a></li>
+<li><a href="/handbook/modules/external/">Declaring an outside function</a></li>
+<li><a href="/handbook/modules/native-files/">Writing a native file</a></li>
+<li><a href="/handbook/modules/external-classes/">Classes from outside the program</a></li>
+<li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
+<li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
+<li><a href="/handbook/modules/targets/">A file for one target</a></li>
+</ul>
+</details>
+<details>
+<summary>Libraries</summary>
+<ul>
+<li><a href="/handbook/libraries/modules/">Modules of the libraries</a></li>
+<li><a href="/handbook/libraries/files/">Files and paths</a></li>
+<li><a href="/handbook/libraries/process/">Processes and the console</a></li>
+<li><a href="/handbook/libraries/http/">A local HTTP server</a></li>
+<li><a href="/handbook/libraries/globals/">Dates, URLs and timers</a></li>
+<li><a href="/handbook/libraries/json/">Reading and writing JSON</a></li>
+</ul>
+</details>
+<details>
+<summary>Command line</summary>
+<ul>
+<li><a href="/handbook/command-line/new/">Starting a package with new</a></li>
+<li><a href="/handbook/command-line/check/">Checking a package</a></li>
+<li><a href="/handbook/command-line/build/">Building and running a program</a></li>
+<li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details open>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/" aria-current="page">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
+</ul>
+</details>
+<details>
+<summary>Worked projects</summary>
+<ul>
+<li><a href="/handbook/projects/word-count/">Count words in files</a></li>
+<li><a href="/handbook/projects/calculator/">A calculator with a parser</a></li>
+<li><a href="/handbook/projects/cache/">A cache with a fixed size</a></li>
+<li><a href="/handbook/projects/configuration/">Read an application configuration</a></li>
+<li><a href="/handbook/projects/matrix/">Multiply matrices with checked sizes</a></li>
+<li><a href="/handbook/projects/server/">A web server that counts lines</a></li>
+<li><a href="/handbook/projects/query/">Build a query from an arrow function</a></li>
+</ul>
+</details>
+<details>
+<summary>Reference</summary>
+<ul>
+<li><a href="/handbook/reference/types/">List of types</a></li>
+<li><a href="/handbook/reference/names/">Names of the language</a></li>
+<li><a href="/handbook/reference/operators/">Operators and precedence</a></li>
+<li><a href="/handbook/reference/syntax/">Syntax</a></li>
+<li><a href="/handbook/reference/members/">Members of strings and collections</a></li>
+<li><a href="/handbook/reference/errors/">Compiler errors</a></li>
+<li><a href="/handbook/reference/limits/">Limits on programs and compilation</a></li>
+<li><a href="/handbook/reference/targets/">Compilation targets</a></li>
+</ul>
+</details>
+</nav>
+<main id="article" tabindex="-1">
+
+
+<div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+ GPU programming</div>
+
+<h1>Grids, groups and waves</h1>
+<p class="lead">Choose the shape of a launch. Share a tile within a group and place barriers where all its threads can reach them.</p>
+<article><h2 id="choose-a-grid">Choose a grid <a class="anchor" href="#choose-a-grid" aria-label="Link to Choose a grid">#</a></h2>
+<p>A grid contains groups of equal size. Each group runs threads. The hardware executes sets of threads in step. Each such set is a wave and a thread&rsquo;s place in it is its lane. Different groups may run in any order.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Call</th>
+					<th>Work</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>gpu.each(count, kernel)</code></td>
+					<td>One invocation per index</td>
+			</tr>
+			<tr>
+					<td><code>gpu.eachPlane(width, height, kernel)</code></td>
+					<td>One per point of a plane</td>
+			</tr>
+			<tr>
+					<td><code>gpu.eachSpace(width, height, depth, kernel)</code></td>
+					<td>One per point of a volume</td>
+			</tr>
+			<tr>
+					<td><code>gpu.run(grid, kernel)</code></td>
+					<td>Every thread of every group in an explicit grid</td>
+			</tr>
+	</tbody>
+</table>
+<p>For the first three calls the device chooses the groups. Use <code>run</code> for work that needs complete groups. Construct a grid with <code>line(groups, threads)</code>, <code>plane(groupsX, groupsY, threadsX, threadsY)</code> or <code>space</code> with three group counts followed by three thread counts. Check <code>gpu.limits</code>. An invalid grid raises an error at launch.</p>
+<p><code>at.index</code> counts across the run starting at zero, with x changing fastest, then y, then z. <code>at.global</code> gives the three coordinates. <code>at.group</code> locates the group and <code>at.thread</code> locates the thread within it. <code>at.grid.groups</code> and <code>at.grid.threads</code> give the dimensions. Coordinates and counts are <code>uint32</code> values.</p>
+<h2 id="multiply-two-matrices-in-tiles">Multiply two matrices in tiles <a class="anchor" href="#multiply-two-matrices-in-tiles" aria-label="Link to Multiply two matrices in tiles">#</a></h2>
+<p>Use square matrices whose side length is a multiple of 32. Each group needs 1,024 threads. Check the group and shared storage limits before using this shape. The two calls to <code>at.shared</code> give separate arrays for each group. Their initial contents are unspecified.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> plane<span class="p">,</span> <span class="k">type</span> <span class="nc">Buffer</span><span class="p">,</span> <span class="k">type</span> <span class="nc">Gpu</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;gpu:core&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">const</span> tile<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">32</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> cells<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> tile <span class="o">*</span> tile<span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">// Multiplies two square matrices in tiles. The size is a multiple of 32.</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">multiply</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    gpu<span class="o">:</span> <span class="nc">Gpu</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    a<span class="o">:</span> <span class="nc">Buffer</span><span class="o">&lt;</span><span class="kt">float32</span><span class="o">&gt;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    b<span class="o">:</span> <span class="nc">Buffer</span><span class="o">&lt;</span><span class="kt">float32</span><span class="o">&gt;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    c<span class="o">:</span> <span class="nc">Buffer</span><span class="o">&lt;</span><span class="kt">float32</span><span class="o">&gt;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    size<span class="o">:</span> <span class="kt">uint32</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    gpu<span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">plane</span><span class="p">(</span>size <span class="o">/</span> tile<span class="p">,</span> size <span class="o">/</span> tile<span class="p">,</span> tile<span class="p">,</span> tile<span class="p">)</span><span class="p">,</span> at <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> left <span class="o">=</span> at<span class="p">.</span><span class="kt">shared</span><span class="o">&lt;</span><span class="kt">float32</span><span class="p">,</span> cells<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> right <span class="o">=</span> at<span class="p">.</span><span class="kt">shared</span><span class="o">&lt;</span><span class="kt">float32</span><span class="p">,</span> cells<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> x <span class="o">=</span> at<span class="p">.</span>thread<span class="p">.</span>x<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> y <span class="o">=</span> at<span class="p">.</span>thread<span class="p">.</span>y<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> row <span class="o">=</span> at<span class="p">.</span>global<span class="p">.</span>y<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">const</span> column <span class="o">=</span> at<span class="p">.</span>global<span class="p">.</span>x<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">let</span> sum<span class="o">:</span> <span class="kt">float32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="p">(</span><span class="k">let</span> k<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> k <span class="o">&lt;</span> size<span class="p">;</span> k <span class="o">+</span><span class="o">=</span> tile<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            left<span class="p">.</span><span class="nf">store</span><span class="p">(</span>y <span class="o">*</span> tile <span class="o">+</span> x<span class="p">,</span> at<span class="p">.</span><span class="nf">read</span><span class="p">(</span>a<span class="p">)</span><span class="p">[</span>row <span class="o">*</span> size <span class="o">+</span> k <span class="o">+</span> x<span class="p">]</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            right<span class="p">.</span><span class="nf">store</span><span class="p">(</span>y <span class="o">*</span> tile <span class="o">+</span> x<span class="p">,</span> at<span class="p">.</span><span class="nf">read</span><span class="p">(</span>b<span class="p">)</span><span class="p">[</span><span class="p">(</span>k <span class="o">+</span> y<span class="p">)</span> <span class="o">*</span> size <span class="o">+</span> column<span class="p">]</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            at<span class="p">.</span><span class="nf">barrier</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="p">(</span><span class="k">let</span> i<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span> i <span class="o">&lt;</span> tile<span class="p">;</span> i <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                sum <span class="o">+</span><span class="o">=</span> left<span class="p">.</span><span class="nf">load</span><span class="p">(</span>y <span class="o">*</span> tile <span class="o">+</span> i<span class="p">)</span> <span class="o">*</span> right<span class="p">.</span><span class="nf">load</span><span class="p">(</span>i <span class="o">*</span> tile <span class="o">+</span> x<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            at<span class="p">.</span><span class="nf">barrier</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        at<span class="p">.</span><span class="nf">cells</span><span class="p">(</span>c<span class="p">)</span><span class="p">.</span><span class="nf">store</span><span class="p">(</span>row <span class="o">*</span> size <span class="o">+</span> column<span class="p">,</span> sum<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="outcome"><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+ Compiles</div>
+</figure>
+<p>Each thread loads one element of each tile. The first barrier makes the writes visible before any thread reads another thread&rsquo;s element. The second prevents overwriting the tile while another thread is still reading it.</p>
+<p>A local array belongs to one thread. A call site of <code>at.shared&lt;T, N&gt;()</code> supplies one shared allocation per group. For a size determined on the host, create <code>const room = gpu.room&lt;float32&gt;(count);</code> and use <code>at.shared(room)</code> in the kernel.</p>
+<h2 id="reach-the-same-barrier">Reach the same barrier <a class="anchor" href="#reach-the-same-barrier" aria-label="Link to Reach the same barrier">#</a></h2>
+<p>A condition on a group coordinate or a captured number can select whole groups. A condition on the local thread coordinate can split a group. This fragment gives <code>KERNEL04</code> because only eight of 64 threads would reach the barrier.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl">gpu<span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">line</span><span class="p">(</span><span class="m">4</span><span class="p">,</span> <span class="m">64</span><span class="p">)</span><span class="p">,</span> at <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c">// KERNEL04: threads of one group can decide differently</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>at<span class="p">.</span>thread<span class="p">.</span>x <span class="o">&lt;</span> <span class="m">8</span><span class="p">)</span> <span class="p">{</span> at<span class="p">.</span><span class="nf">barrier</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span><span class="p">)</span><span class="p">;</span>
+</span></span></code></pre></div>
+</figure>
+<p>Keep the barrier outside a varying condition. Include early returns, loop exits and calls to helpers when checking the path. The acknowledgement <code>unsafe(() =&gt; at.barrier())</code> makes the caller responsible for proving that all threads reach that wait. If this is wrong, the group can hang.</p>
+<p>The group operations <code>at.sum</code>, <code>at.min</code>, <code>at.max</code>, <code>at.scan</code> and <code>at.from</code> include a barrier. A group cannot wait for another group. <code>at.fence()</code> orders one thread&rsquo;s writes for other groups. It does not wait for them to finish.</p>
+<h2 id="work-within-a-wave">Work within a wave <a class="anchor" href="#work-within-a-wave" aria-label="Link to Work within a wave">#</a></h2>
+<p>Check <code>gpu.has(&quot;waves&quot;)</code>. Use <code>at.wave.size</code> for the width, <code>at.wave.index</code> for the wave within the group and <code>at.wave.lane</code> for the current lane. The participating lanes receive the result.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Wave operation</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sum</code>, <code>min</code>, <code>max</code>, <code>and</code>, <code>or</code></td>
+					<td>A combined value</td>
+			</tr>
+			<tr>
+					<td><code>scan(value)</code></td>
+					<td>Sum of the values in preceding lanes</td>
+			</tr>
+			<tr>
+					<td><code>any(test)</code>, <code>all(test)</code></td>
+					<td>Whether any or all lanes satisfy the condition</td>
+			</tr>
+			<tr>
+					<td><code>votes(test)</code></td>
+					<td>A <code>uint64</code> with one bit per lane</td>
+			</tr>
+			<tr>
+					<td><code>from(value, lane)</code>, <code>first(value)</code></td>
+					<td>A value from one lane</td>
+			</tr>
+			<tr>
+					<td><code>up</code>, <code>down</code>, <code>swap</code></td>
+					<td>A neighbour&rsquo;s value determined by an offset or mask</td>
+			</tr>
+			<tr>
+					<td><code>join(value, combine)</code></td>
+					<td>A reduction using a function you supply</td>
+			</tr>
+	</tbody>
+</table>
+</article>
+
+<nav class="steps" aria-label="Adjacent chapters">
+<a rel="prev" href="/handbook/gpu/buffers/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Buffers and memory access</a>
+<a rel="next" href="/handbook/gpu/values/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Plain values, vectors and numbers</a>
+</nav>
+
+
+</main>
+<aside aria-label="Page outline and references">
+<h2>On this page</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#choose-a-grid">Choose a grid</a></li>
+    <li><a href="#multiply-two-matrices-in-tiles">Multiply two matrices in tiles</a></li>
+    <li><a href="#reach-the-same-barrier">Reach the same barrier</a></li>
+    <li><a href="#work-within-a-wave">Work within a wave</a></li>
+  </ul>
+</nav>
+<section class="references"><h2>Specification</h2>
+<a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/GPU.md">Gpu <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/BOUNDARIES.md">Boundaries <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</section>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/gpu/groups.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search handbook">
+<form method="dialog"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" autocomplete="off" autofocus placeholder="Search the handbook" aria-label="Search terms" aria-controls="matches"><button aria-label="Close search"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

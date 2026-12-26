@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Call a first library from JavaScript · Tsonic</title>
+<title>Export a function · Tsonic</title>
 <meta name="description" content="Choose which Tsonic functions JavaScript can call. Build the library, look up a function in the generated manifest and call it from a Node script.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
@@ -27,12 +27,11 @@
 <div class="layout">
 <div id="shade" hidden></div>
 <nav id="chapters" aria-label="Handbook chapters">
-<details open>
+<details>
 <summary>Getting started</summary>
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/" aria-current="page">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details open>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/" aria-current="page">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -260,9 +311,9 @@
 
 
 <div class="trail"><a href="/handbook/">Handbook</a> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
- Getting started</div>
+ JavaScript</div>
 
-<h1>Call a first library from JavaScript</h1>
+<h1>Export a function</h1>
 <p class="lead">Choose which Tsonic functions JavaScript can call. Build the library, look up a function in the generated manifest and call it from a Node script.</p>
 <article><h2 id="write-an-exported-function">Write an exported function <a class="anchor" href="#write-an-exported-function" aria-label="Link to Write an exported function">#</a></h2>
 <p>If you have a JavaScript program and want to write part of it in Tsonic, start with one function. Use a fresh folder with <a href="/handbook/start/install/">Node and the compiler installed</a>. A library provides functions to another program. There is no starting function called <code>main</code>.</p>
@@ -305,8 +356,8 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
 </span></span></code></pre></div>
 </figure>
 <h2 id="find-the-generated-module">Find the generated module <a class="anchor" href="#find-the-generated-module" aria-label="Link to Find the generated module">#</a></h2>
@@ -324,11 +375,13 @@
 </span></span><span class="line"><span class="cl"><span class="k">const</span> file <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="s">&quot;./out/js/manifest.json&quot;</span><span class="p">,</span> <span class="k">import</span><span class="p">.</span>meta<span class="p">.</span>url<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> manifest <span class="o">=</span> <span class="nc">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nf">readFileSync</span><span class="p">(</span>file<span class="p">,</span> <span class="s">&quot;utf8&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> entry <span class="o">=</span> manifest<span class="p">.</span>entries<span class="p">.</span><span class="nf">find</span><span class="p">(</span>item <span class="o">=</span><span class="o">&gt;</span> item<span class="p">.</span>name <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;charge&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="o">!</span>entry<span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Missing charge&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="o">!</span>entry<span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Missing charge&quot;</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">const</span> library <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="k">new</span> <span class="nc">URL</span><span class="p">(</span>entry<span class="p">.</span>module<span class="p">,</span> file<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> total <span class="o">=</span> library<span class="p">[</span>entry<span class="p">.</span>name<span class="p">]</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span>total <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">325</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Wrong charge&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span>total <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">325</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Wrong charge&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span>total<span class="p">)</span><span class="p">;</span>
 </span></span></code></pre></div>
 </figure>
@@ -344,7 +397,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> order<span class="p">.</span>mjs
 </span></span></code></pre></div>
 </figure>
-<p>The caller is responsible for giving the function values of the declared types. A <code>uint32</code> is a JavaScript number in the range 0 through 4,294,967,295 with no fractional part. The <a href="/handbook/modules/embedding/">JavaScript calling rules</a> cover larger integers, changing inputs and tasks.</p>
+<p>The caller is responsible for giving the function values of the declared types. A <code>uint32</code> is a JavaScript number in the range 0 through 4,294,967,295 with no fractional part. The <a href="/handbook/javascript/embedding/">JavaScript calling rules</a> cover larger integers, changing inputs and tasks.</p>
 <h2 id="check-what-happens-on-overflow">Check what happens on overflow <a class="anchor" href="#check-what-happens-on-overflow" aria-label="Link to Check what happens on overflow">#</a></h2>
 <p>A large order can exceed the range of a <code>uint32</code>. The <code>checked</code> expression makes that a <a href="/handbook/errors/throwing/">failure</a> that a JavaScript caller can catch.</p>
 <figure class="example">
@@ -380,13 +433,52 @@
 <div class="outcome"><code>[shipping(4), total(4, 1200)]</code> <span>gives</span> <samp>[325, 1525]</samp></div>
 </figure>
 <p>A <a href="/handbook/modules/writing-libraries/">library for other Tsonic programs</a> takes a different route. It ships the source so the compiler can check the library and its clients together.</p>
+<h2 id="select-a-different-entry">Select a different entry <a class="anchor" href="#select-a-different-entry" aria-label="Link to Select a different entry">#</a></h2>
+<p>The JavaScript settings can name the functions a JavaScript caller will use. The compiler starts with those modules. It writes a manifest that maps the names to generated files.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">JSON</span>
+<span class="file">tsonic.json</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&quot;js&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;exports&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&quot;src/amounts.ts&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;total&quot;</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">amounts.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span>price<span class="o">:</span> <span class="kt">int32</span><span class="p">,</span> count<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> price <span class="o">*</span> count<span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<p>See <a href="/handbook/javascript/embedding/">calling Tsonic from JavaScript</a> to load this output. The <a href="/handbook/modules/settings/">settings page</a> explains the other fields in <code>tsonic.json</code>.</p>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">
-<a rel="prev" href="/handbook/start/install/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
- Previous</small>Install Tsonic and run a program</a>
-<a rel="next" href="/handbook/start/diagnostics/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
-</small>Read a compiler error</a>
+<a rel="prev" href="/handbook/javascript/libraries/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
+ Previous</small>Libraries and native files</a>
+<a rel="next" href="/handbook/javascript/embedding/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Call from the host</a>
 </nav>
 
 
@@ -400,6 +492,7 @@
     <li><a href="#run-the-caller">Run the caller</a></li>
     <li><a href="#check-what-happens-on-overflow">Check what happens on overflow</a></li>
     <li><a href="#separate-several-calculations">Separate several calculations</a></li>
+    <li><a href="#select-a-different-entry">Select a different entry</a></li>
   </ul>
 </nav>
 <section class="references"><h2>Specification</h2>
@@ -408,7 +501,7 @@
 </a><a href="https://github.com/tsoniclang/tsonic/blob/main/spec/current/BOUNDARIES.md">Boundaries <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
 </a>
 </section>
-<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/start/first-library.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+<a class="source" href="https://github.com/tsoniclang/tsonic/blob/main/docs/handbook/javascript/first-library.md">Page source <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
 </a>
 </aside>
 </div>

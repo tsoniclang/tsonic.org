@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -276,7 +327,9 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">labels</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> prices<span class="o">:</span> <span class="kt">int32</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">30</span><span class="p">,</span> <span class="m">90</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> price <span class="k">of</span> prices<span class="p">)</span> names<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">`${price} cents`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> price <span class="k">of</span> prices<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        names<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="s">`${price} cents`</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> names<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -290,7 +343,10 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> map<span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">U</span><span class="o">&gt;</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">,</span> convert<span class="o">:</span> <span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nc">U</span><span class="p">)</span><span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">U</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> items <span class="o">|</span> convert<span class="o">&gt;</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> map<span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">U</span><span class="o">&gt;</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    convert<span class="o">:</span> <span class="p">(</span>item<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nc">U</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">U</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> items <span class="o">|</span> convert<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> result<span class="o">:</span> <span class="nc">U</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    result<span class="p">.</span><span class="nf">reserve</span><span class="p">(</span>items<span class="p">.</span>count<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="p">{</span>
@@ -322,7 +378,7 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> stops <span class="o">=</span> <span class="p">[</span><span class="s">&quot;Pier&quot;</span><span class="p">,</span> <span class="s">&quot;&quot;</span><span class="p">,</span> <span class="s">&quot;Garden&quot;</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> open<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> stop <span class="k">of</span> stops<span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span>stop<span class="p">.</span>isEmpty<span class="p">)</span> open<span class="p">.</span><span class="nf">add</span><span class="p">(</span>stop<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span>stop<span class="p">.</span>isEmpty<span class="p">)</span> <span class="p">{</span> open<span class="p">.</span><span class="nf">add</span><span class="p">(</span>stop<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> open<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -343,7 +399,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">)</span><span class="o">:</span> <span class="kt">origins</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> items<span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> result<span class="o">:</span> <span class="nc">T</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="nf">keep</span><span class="p">(</span>item<span class="p">)</span><span class="p">)</span> result<span class="p">.</span><span class="nf">add</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="nf">keep</span><span class="p">(</span>item<span class="p">)</span><span class="p">)</span> <span class="p">{</span> result<span class="p">.</span><span class="nf">add</span><span class="p">(</span>item<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>result<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -368,7 +424,9 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sum</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> prices <span class="o">=</span> <span class="p">[</span><span class="m">30</span><span class="p">,</span> <span class="m">90</span><span class="p">,</span> <span class="m">125</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> total <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> price <span class="k">of</span> prices<span class="p">)</span> total <span class="o">=</span> <span class="nf">checked</span><span class="p">(</span>total <span class="o">+</span> price<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> price <span class="k">of</span> prices<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        total <span class="o">=</span> <span class="nf">checked</span><span class="p">(</span>total <span class="o">+</span> price<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> total<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -396,7 +454,9 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">sum</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> prices <span class="o">=</span> <span class="p">[</span><span class="m">30</span><span class="p">,</span> <span class="m">90</span><span class="p">,</span> <span class="m">125</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> reduce<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span>prices<span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="p">(</span>total<span class="p">,</span> price<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">checked</span><span class="p">(</span>total <span class="o">+</span> price<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> reduce<span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        prices<span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="p">(</span>total<span class="p">,</span> price<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="nf">checked</span><span class="p">(</span>total <span class="o">+</span> price<span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 <div class="outcome"><code>sum()</code> <span>gives</span> <samp>245</samp></div>
@@ -412,29 +472,46 @@
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">find</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="o">|</span> <span class="kc">null</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>item <span class="o">&gt;</span> <span class="m">5</span><span class="p">)</span> <span class="k">return</span> item<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>item <span class="o">&gt;</span> <span class="m">5</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> item<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">includes</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">,</span> <span class="kt">number</span><span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>item <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kt">number</span><span class="p">)</span> <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>item <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kt">number</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">some</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>item <span class="o">&gt;</span> <span class="m">5</span><span class="p">)</span> <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>item <span class="o">&gt;</span> <span class="m">5</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">every</span><span class="p">(</span>items<span class="o">:</span> <span class="nc">Slice</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span> <span class="kt">boolean</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>item <span class="o">&lt;</span><span class="o">=</span> <span class="m">5</span><span class="p">)</span> <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> items<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>item <span class="o">&lt;</span><span class="o">=</span> <span class="m">5</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">search</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> weights <span class="o">=</span> <span class="p">[</span><span class="m">3</span><span class="p">,</span> <span class="m">8</span><span class="p">,</span> <span class="m">6</span><span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> first <span class="o">=</span> <span class="nf">find</span><span class="p">(</span>weights<span class="p">)</span> <span class="o">?</span><span class="o">?</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${first}, ${includes(weights, 6)}, ${some(weights)}, ${every(weights)}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`${first}, ${includes(weights, 6)}, `</span> <span class="o">+</span>
+</span></span><span class="line"><span class="cl">        <span class="s">`${some(weights)}, ${every(weights)}`</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 <div class="outcome"><code>search()</code> <span>gives</span> <samp>&#34;8, true, true, false&#34;</samp></div>
@@ -451,7 +528,10 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">type</span> <span class="nc">Job</span> <span class="o">=</span> <span class="p">{</span> name<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> priority<span class="o">:</span> <span class="kt">int32</span> <span class="p">}</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">function</span> sort<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>items<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">,</span> before<span class="o">:</span> <span class="p">(</span>a<span class="o">:</span> <span class="nc">T</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> sort<span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    items<span class="o">:</span> <span class="kt">mut</span><span class="o">&lt;</span><span class="nc">Slice</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    before<span class="o">:</span> <span class="p">(</span>a<span class="o">:</span> <span class="nc">T</span><span class="p">,</span> b<span class="o">:</span> <span class="nc">T</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="kt">boolean</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> next<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span>next <span class="o">&lt;</span> items<span class="p">.</span>count<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">let</span> here <span class="o">=</span> next<span class="p">;</span>
@@ -511,7 +591,8 @@
 </span></span><span class="line"><span class="cl">            <span class="k">let</span> a <span class="o">=</span> start<span class="p">;</span>
 </span></span><span class="line"><span class="cl">            <span class="k">let</span> b <span class="o">=</span> middle<span class="p">;</span>
 </span></span><span class="line"><span class="cl">            <span class="k">while</span> <span class="p">(</span>a <span class="o">&lt;</span> middle <span class="o">|</span><span class="o">|</span> b <span class="o">&lt;</span> end<span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">                <span class="k">if</span> <span class="p">(</span>a <span class="o">=</span><span class="o">=</span><span class="o">=</span> middle <span class="o">|</span><span class="o">|</span> <span class="p">(</span>b <span class="o">&lt;</span> end <span class="o">&amp;</span><span class="o">&amp;</span> <span class="nf">before</span><span class="p">(</span>items<span class="p">[</span>b<span class="p">]</span><span class="p">,</span> items<span class="p">[</span>a<span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="k">if</span> <span class="p">(</span>a <span class="o">=</span><span class="o">=</span><span class="o">=</span> middle <span class="o">|</span><span class="o">|</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">(</span>b <span class="o">&lt;</span> end <span class="o">&amp;</span><span class="o">&amp;</span> <span class="nf">before</span><span class="p">(</span>items<span class="p">[</span>b<span class="p">]</span><span class="p">,</span> items<span class="p">[</span>a<span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                    next<span class="p">.</span><span class="nf">add</span><span class="p">(</span>items<span class="p">[</span>b<span class="p">]</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">                    b<span class="o">+</span><span class="o">+</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
@@ -534,7 +615,7 @@
 </span></span><span class="line"><span class="cl">    <span class="p">]</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    sort<span class="o">&lt;</span><span class="nc">Job</span><span class="o">&gt;</span><span class="p">(</span>jobs<span class="p">,</span> <span class="p">(</span>a<span class="p">,</span> b<span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> a<span class="p">.</span>priority <span class="o">&lt;</span> b<span class="p">.</span>priority<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> names<span class="o">:</span> <span class="kt">string</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> job <span class="k">of</span> jobs<span class="p">)</span> names<span class="p">.</span><span class="nf">add</span><span class="p">(</span>job<span class="p">.</span>name<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> job <span class="k">of</span> jobs<span class="p">)</span> <span class="p">{</span> names<span class="p">.</span><span class="nf">add</span><span class="p">(</span>job<span class="p">.</span>name<span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> names<span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>

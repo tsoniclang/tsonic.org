@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -301,8 +352,8 @@
 </span></span></code></pre></div>
 <div class="outcome"><code>quota()</code> <span>gives</span> <samp>8</samp></div>
 </figure>
-<h2 id="distinguish-a-call-from-a-known-value">Distinguish a call from a known value <a class="anchor" href="#distinguish-a-call-from-a-known-value" aria-label="Link to Distinguish a call from a known value">#</a></h2>
-<p>An ordinary function call can supply an index at run time. It cannot by itself supply a type argument. A <code>const</code> binding does not make the call a required evaluation.</p>
+<h2 id="ask-for-a-size">Ask for a size <a class="anchor" href="#ask-for-a-size" aria-label="Link to Ask for a size">#</a></h2>
+<p>An array size or a static argument asks for its value at compile time. You can leave out <code>comptime</code>. The call that gives <code>count</code> its value runs once while the compiler works. Every read of <code>count</code> uses the answer.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -310,40 +361,18 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">4</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">twice</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="k">function</span> size<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">seats</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> count <span class="o">=</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> size<span class="o">&lt;</span>count<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
- Refused <samp>KIND03</samp></div>
-</figure>
-<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
- Compiler error</strong><pre tabindex="0">return size&lt;count&gt;();
-            ^ KIND03 Supply a compile-time value of the required type.</pre></div>
-<p>Request the value explicitly when it must be available for the type.</p>
-<figure class="example">
-<figcaption>
-<span class="kind">TS</span>
-
-<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
-<span>Copy</span></button>
-</figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">4</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">function</span> size<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">seats</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> count <span class="o">=</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> count <span class="o">=</span> <span class="nf">twice</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> size<span class="o">&lt;</span>count<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
-<div class="outcome"><code>seats()</code> <span>gives</span> <samp>4</samp></div>
+<div class="outcome"><code>seats()</code> <span>gives</span> <samp>8</samp></div>
 </figure>
-<p>A mutable local, an ordinary input, a field read, a borrow or an overloaded operator cannot provide this knowledge just because an optimizer might predict its value.</p>
-<h2 id="check-both-sides-of-a-choice">Check both sides of a choice <a class="anchor" href="#check-both-sides-of-a-choice" aria-label="Link to Check both sides of a choice">#</a></h2>
-<p>To use a conditional directly as a known scalar, the compiler needs constant inputs on both sides. Here the call to <code>capacity</code> prevents that even though the other branch wins.</p>
+<p>Here <code>count</code> is an <code>int32</code>. Its value fits <code>uint32</code>, the type that <code>size</code> requires. A negative answer would be an error. The rule also works for module constants. Ordinary assignments and calls still have their usual types.</p>
+<p>In a construction you can write the calculation between the brackets. A type or a static argument needs a literal or a name. You can use a field of a constant, such as <code>int32[page.w]</code>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -351,20 +380,23 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="m">9</span><span class="p">;</span> <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">function</span> size<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">twice</span><span class="p">(</span>n<span class="o">:</span> <span class="kt">uint32</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> n <span class="o">*</span> <span class="m">2</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">seats</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> count<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="kc">true</span> <span class="o">?</span> <span class="m">4</span> <span class="o">:</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> size<span class="o">&lt;</span>count<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> columns<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> row <span class="o">=</span> <span class="k">new</span> <span class="kt">int32</span><span class="p">[</span><span class="nf">twice</span><span class="p">(</span><span class="nc">N</span><span class="p">)</span><span class="p">]</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">let</span> count<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> item <span class="k">of</span> row<span class="p">)</span> <span class="p">{</span> count <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> count<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
- Refused <samp>KIND03</samp></div>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">width</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> columns<span class="o">&lt;</span><span class="m">4</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div>
+<div class="outcome"><code>width()</code> <span>gives</span> <samp>8</samp></div>
 </figure>
-<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
- Compiler error</strong><pre tabindex="0">return size&lt;count&gt;();
-            ^ KIND03 Supply a compile-time value of the required type.</pre></div>
-<p>With an explicit request the compiler can run the choice. It never reaches the failing call.</p>
+<p>The size must make sense even on a path the program skips. In <code>if (N === 0) { return 0; }</code> followed by <code>new int32[checked(N - 1)]()</code>, the subtraction still fails for zero. Without <code>checked</code>, subtraction on <code>uint32</code> wraps. Zero minus one asks for 4,294,967,295 elements. Put the test in the size itself, as in <code>new int32[N === 0 ? 0 : N - 1]()</code>. The compiler then evaluates only the selected arm.</p>
+<p>A function call used only as an ordinary index or shift count still runs with the program. Write <a href="/handbook/compile-time/comptime/">comptime</a> there to require an answer earlier.</p>
+<h2 id="choose-a-value">Choose a value <a class="anchor" href="#choose-a-value" aria-label="Link to Choose a value">#</a></h2>
+<p>The compiler checks both branches and evaluates the one that the condition selects. The following size is four. The call that throws is never reached.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -376,7 +408,7 @@
 </span></span><span class="line"><span class="cl"><span class="k">function</span> size<span class="o">&lt;</span><span class="nc">N</span> <span class="k">extends</span> <span class="kt">comptime</span><span class="o">&lt;</span><span class="kt">uint32</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span> <span class="k">return</span> <span class="nc">N</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">seats</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">const</span> count <span class="o">=</span> <span class="kt">comptime</span><span class="p">(</span><span class="kc">true</span> <span class="o">?</span> <span class="kt">uint32</span><span class="p">(</span><span class="m">4</span><span class="p">)</span> <span class="o">:</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> count<span class="o">:</span> <span class="kt">uint32</span> <span class="o">=</span> <span class="kc">true</span> <span class="o">?</span> <span class="m">4</span> <span class="o">:</span> <span class="nf">capacity</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> size<span class="o">&lt;</span>count<span class="o">&gt;</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
@@ -405,6 +437,7 @@
 </figure>
 <h2 id="include-the-test-in-the-input">Include the test in the input <a class="anchor" href="#include-the-test-in-the-input" aria-label="Link to Include the test in the input">#</a></h2>
 <p>A test around a request cannot change the actual value being supplied. Here the local is known to be absent. Even though the program returns first, the compiler must process the request.</p>
+<p>When a recursive call counts down from a static parameter <code>N</code>, use <code>const next = N === 0 ? 0 : N - 1;</code> for its next argument so that the compiler stops forming new instances at zero.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -416,7 +449,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">area</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">uint32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> length<span class="o">:</span> <span class="kt">uint32</span> <span class="o">|</span> <span class="kc">null</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>length <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>length <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">comptime</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span>length<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
@@ -460,8 +493,8 @@
 <h2>On this page</h2><nav id="TableOfContents">
   <ul>
     <li><a href="#use-an-immutable-local">Use an immutable local</a></li>
-    <li><a href="#distinguish-a-call-from-a-known-value">Distinguish a call from a known value</a></li>
-    <li><a href="#check-both-sides-of-a-choice">Check both sides of a choice</a></li>
+    <li><a href="#ask-for-a-size">Ask for a size</a></li>
+    <li><a href="#choose-a-value">Choose a value</a></li>
     <li><a href="#evaluate-separately-for-each-size">Evaluate separately for each size</a></li>
     <li><a href="#include-the-test-in-the-input">Include the test in the input</a></li>
   </ul>
