@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -331,8 +382,8 @@
 </span></span></code></pre></div>
 <div class="outcome"><code>await both()</code> <span>gives</span> <samp>24</samp></div>
 </figure>
-<h2 id="close-work-you-no-longer-need">Close work you no longer need <a class="anchor" href="#close-work-you-no-longer-need" aria-label="Link to Close work you no longer need">#</a></h2>
-<p>A task belongs to one owner. If the owner lets it go while it waits, closing runs the <a href="/handbook/errors/finally/"><code>finally</code> blocks</a> and releases the local values of the waiting function. Closing passes over its <code>catch</code> blocks. An error from cleanup goes to the code that closed the task.</p>
+<h2 id="run-work-in-the-background">Run work in the background <a class="anchor" href="#run-work-in-the-background" aria-label="Link to Run work in the background">#</a></h2>
+<p>Write the call as a statement. In a callback, use a block such as <code>() =&gt; { save(); }</code>. In a conditional statement such as <code>local ? save() : upload();</code>, the selected call runs in the background. Every target keeps the task on its thread after the caller returns. The task owns its inputs. It cannot keep a loan of a local or give a result that needs explicit completion. The runtime releases an ordinary result when it arrives. An error reaches the platform&rsquo;s uncaught error handler. Use <code>await</code> if you need to handle a failure yourself.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -341,28 +392,25 @@
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> schedulerWait <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:timers/promises&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">backup</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">schedulerWait</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">&quot;Remote&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Closing backup&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">saveReport</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">await</span> <span class="nf">schedulerWait</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Saved&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">preferLocal</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">const</span> pending <span class="o">=</span> <span class="nf">backup</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">&quot;Local&quot;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span>error<span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> error<span class="p">.</span>message<span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Starting&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">saveReport</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
-<div class="outcome"><code>preferLocal()</code> <span>gives</span> <samp>&#34;Closing backup&#34;</samp></div>
+<div class="outcome"><span>prints</span> <samp>Starting
+Saved
+</samp></div>
 </figure>
-<p>The pending return of <code>&quot;Local&quot;</code> is <a href="/handbook/errors/release-order/">discarded</a>. The example throws on purpose to make the close visible. Closing a task ends the wait. Work outside the program might continue. A late result is discarded.</p>
+<p>If you already have a task in a variable, <a href="/handbook/concurrency/async/#give-a-task-a-name">await it later</a> or pass it to a function that will. Writing <code>pending;</code> leaves it in the variable. Writing <code>move(pending);</code> alone releases the moved task. Neither starts background work.</p>
+<h2 id="close-work-you-no-longer-need">Close work you no longer need <a class="anchor" href="#close-work-you-no-longer-need" aria-label="Link to Close work you no longer need">#</a></h2>
+<p>A named task belongs to its owner. To control cleanup, await the task or transfer ownership before leaving the block. An ordinary exit that leaves an owned task behind can give a <a href="/handbook/javascript/limits/#work-with-promises-and-async-generators">compile error</a>. On a target with <a href="/handbook/mojo/limits/#wait-for-work-and-handle-errors">immediate close</a>, a finalizer can fail as the enclosing block ends. On an error path some targets let the operation finish later.</p>
 <h2 id="wait-with-a-result-or-an-error-ready">Wait with a result or an error ready <a class="anchor" href="#wait-with-a-result-or-an-error-ready" aria-label="Link to Wait with a result or an error ready">#</a></h2>
 <p>A <code>finally</code> that waits can have a return value or an error waiting with it. The task holds that value until cleanup finishes. Here a receipt stays available after its original name has given it away. The error in the second call also arrives after the wait.</p>
 <figure class="example">
@@ -381,7 +429,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">send</span><span class="p">(</span>ready<span class="o">:</span> <span class="kt">boolean</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="nc">Receipt</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span>ready<span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;missing&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="o">!</span>ready<span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;missing&quot;</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> receipt <span class="o">=</span> <span class="k">new</span> <span class="nc">Receipt</span><span class="p">(</span><span class="s">&quot;sent&quot;</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nf">move</span><span class="p">(</span>receipt<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
@@ -403,7 +451,7 @@
 </figure>
 <p>The <code>try</code> itself has no wait here. If closing a waiting task can reach the <code>finally</code>, that cleanup <a href="/handbook/libraries/http/#close-after-a-wait">cannot suspend again</a>.</p>
 <h2 id="wait-for-a-list-of-tasks">Wait for a list of tasks <a class="anchor" href="#wait-for-a-list-of-tasks" aria-label="Link to Wait for a list of tasks">#</a></h2>
-<p>Tsonic has no built-in equivalent of JavaScript&rsquo;s <code>Promise.all</code> or <code>Promise.race</code>. To start one request per supplier, put the tasks into a list before waiting. A loop over a list lends each element. Even moving the list into a loop does not give the loop ownership of each task.</p>
+<p>To start one request per supplier, put the tasks into a list before waiting. A loop over a list lends each element. Even moving the list into a loop does not give the loop ownership of each task.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -429,7 +477,7 @@
 <div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
  Compiler error</strong><pre tabindex="0">const cents = await move(task);
                          ^ MOVE01 The source does not grant ownership for this move.</pre></div>
-<p><code>remove(0)</code> takes the first task out of the list and hands it to the caller. This example takes each result in request order. If a wait throws, the remaining tasks still belong to the list and close when it goes away.</p>
+<p><code>remove(0)</code> takes the first task out of the list and hands it to the caller. This example takes each result in request order. If a wait throws, the remaining tasks still belong to the list and follow the <a href="/handbook/reference/targets/#tasks-and-async-sequences">target&rsquo;s release rules</a> when it goes away.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -446,7 +494,9 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">total</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> tasks<span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> n <span class="k">of</span> <span class="p">[</span><span class="m">95</span><span class="p">,</span> <span class="m">80</span><span class="p">,</span> <span class="m">75</span><span class="p">]</span><span class="p">)</span> tasks<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nf">quote</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> n <span class="k">of</span> <span class="p">[</span><span class="m">95</span><span class="p">,</span> <span class="m">80</span><span class="p">,</span> <span class="m">75</span><span class="p">]</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        tasks<span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nf">quote</span><span class="p">(</span>n<span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> sum <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span>tasks<span class="p">.</span>count <span class="o">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">const</span> task <span class="o">=</span> tasks<span class="p">.</span><span class="nf">remove</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">;</span>
@@ -471,7 +521,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">function</span> <span class="nf">offer</span><span class="p">(</span>cents<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="kt">int32</span><span class="o">&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">await</span> <span class="nf">schedulerWait</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>cents <span class="o">&lt;</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;No stock&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>cents <span class="o">&lt;</span><span class="o">=</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;No stock&quot;</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> cents<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -489,10 +539,10 @@
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> a <span class="o">=</span> <span class="k">await</span> <span class="nf">usable</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>first<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> b <span class="o">=</span> <span class="k">await</span> <span class="nf">usable</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span>second<span class="p">)</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>a <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>b <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">&quot;No offers&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>b <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;No offers&quot;</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">`Order at ${b}`</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>b <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span> <span class="s">`Order at ${a}`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>b <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">`Order at ${a}`</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> best <span class="o">=</span> a <span class="o">&lt;</span> b <span class="o">?</span> a <span class="o">:</span> b<span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">`Order at ${best}`</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -516,6 +566,7 @@
   <ul>
     <li><a href="#start-both-before-waiting">Start both before waiting</a></li>
     <li><a href="#keep-the-result-for-repeated-use">Keep the result for repeated use</a></li>
+    <li><a href="#run-work-in-the-background">Run work in the background</a></li>
     <li><a href="#close-work-you-no-longer-need">Close work you no longer need</a></li>
     <li><a href="#wait-with-a-result-or-an-error-ready">Wait with a result or an error ready</a></li>
     <li><a href="#wait-for-a-list-of-tasks">Wait for a list of tasks</a></li>

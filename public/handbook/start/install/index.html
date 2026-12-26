@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Tsonic and run a program · Tsonic</title>
-<meta name="description" content="Install the JavaScript compiler in an empty project folder. Build a program that prints a price, then run the generated JavaScript with Node.">
+<meta name="description" content="Set up the command, select a backend and build a small application. Use the tool for your target to run it.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/" aria-current="page">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -263,9 +314,9 @@
  Getting started</div>
 
 <h1>Install Tsonic and run a program</h1>
-<p class="lead">Install the JavaScript compiler in an empty project folder. Build a program that prints a price, then run the generated JavaScript with Node.</p>
-<article><h2 id="check-node-and-install-the-compiler">Check Node and install the compiler <a class="anchor" href="#check-node-and-install-the-compiler" aria-label="Link to Check Node and install the compiler">#</a></h2>
-<p>Use Node 26, starting with 26.13.1, and npm. These instructions are for Tsonic 0.3.0. The commands of 0.2.0 differ. Open a terminal in an empty folder for the program.</p>
+<p class="lead">Set up the command, select a backend and build a small application. Use the tool for your target to run it.</p>
+<article><h2 id="install-the-command">Install the command <a class="anchor" href="#install-the-command" aria-label="Link to Install the command">#</a></h2>
+<p>Use Linux x64 with glibc or macOS on Apple silicon. Start in an empty folder with Node and npm installed.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -273,15 +324,39 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> <span class="o">-</span><span class="o">-</span>version
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript<span class="o">@</span><span class="m">0.3.0</span>
-</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js<span class="o">@</span><span class="m">0.1.0</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> init <span class="o">-</span>y
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nb">tsonic</span>
 </span></span></code></pre></div>
 </figure>
-<p>The compiler is a development dependency. The second package supplies <a href="/handbook/libraries/globals/">JavaScript globals</a>, including the console used by the program. The command <code>npx</code> runs the compiler installed in this project.</p>
+<p>This adds <code>tsonic</code> to the project&rsquo;s development dependencies. Run it with <code>npx tsonic</code> from this folder. Install a backend separately. This example uses <a href="/handbook/javascript/build/">JavaScript</a> under Node. For this example use Node 26 from 26.13.1. Install its console library as an application dependency.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>save<span class="o">-</span>dev <span class="nd">@tsonic</span><span class="o">/</span>javascript
+</span></span><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="nd">@tsonic</span><span class="o">/</span>globals<span class="o">-</span>js
+</span></span></code></pre></div>
+</figure>
+<p>For a different target follow the instructions for <a href="/handbook/mojo/build/">Mojo</a>, <a href="/handbook/csharp/build/">C#</a> or <a href="/handbook/rust/build/">Rust</a>. The compiler package supplies a backend. It does not install your platform&rsquo;s tools or your program&rsquo;s libraries.</p>
+<h2 id="check-the-installation">Check the installation <a class="anchor" href="#check-the-installation" aria-label="Link to Check the installation">#</a></h2>
+<p>Each backend lists its binary packages as optional dependencies. npm selects the one that fits the operating system, processor and, on Linux, system C library. There is no download step in an install script. Commit the lock file. After switching machines install the dependencies on the new machine.</p>
+<p>If the command names a missing backend, install that package in this project. If it names a missing platform binary after <code>npm install --omit=optional</code>, restore the optional dependencies.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npm</span> install <span class="o">-</span><span class="o">-</span>include<span class="o">=</span>optional
+</span></span></code></pre></div>
+</figure>
+<p>An unsupported system or processor requires a different build host. Installing another machine&rsquo;s binary will not help.</p>
 <h2 id="create-the-files">Create the files <a class="anchor" href="#create-the-files" aria-label="Link to Create the files">#</a></h2>
-<p>Run <a href="/handbook/command-line/new/">new</a> in the same folder. The version command prints the version of the compiler you are running.</p>
+<p>With a single backend installed, run <a href="/handbook/command-line/new/">new</a>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -289,12 +364,11 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js <span class="o">-</span><span class="o">-</span>version
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js new
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> new
 </span></span></code></pre></div>
 </figure>
-<p>The source goes in <code>src/main.ts</code>. The file <code>tsonic.json</code> selects the first file of the program and the target. The name <code>js</code> selects JavaScript. These are the settings for the example.</p>
+<p>With several backends installed, specify the first target, for example <code>npx tsonic new js</code>. Add other targets to the settings when you need them.</p>
+<p>Open <code>tsonic.json</code> to see the first source file and the project&rsquo;s targets. Here <code>js</code> selects the JavaScript backend.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">JSON</span>
@@ -308,9 +382,10 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
+<p>For <code>check</code> and <code>build</code>, the command first looks for every backend named in <code>targets</code>. It then runs them in order and stops at the first error. An earlier successful build keeps its output.</p>
 <p>The <code>package.json</code> file belongs to npm. The <code>tsconfig.json</code> file supplies editor settings. The compiler reads its own <a href="/handbook/modules/settings/">project settings</a>.</p>
 <h2 id="print-a-first-line">Print a first line <a class="anchor" href="#print-a-first-line" aria-label="Link to Print a first line">#</a></h2>
-<p>Replace the contents of <code>src/main.ts</code> with this file. The import brings the name <code>console</code> into this file. Node starts the generated program by calling the exported function <code>main</code>. The empty parentheses mean that the function takes no inputs. The result type <code>void</code> means that the call returns no value.</p>
+<p>Replace the contents of <code>src/main.ts</code> with this file. The import brings the name <code>console</code> into this file. The program starts by calling the exported function <code>main</code>. The empty parentheses mean that the function takes no inputs. The result type <code>void</code> means that the call returns no value.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -328,7 +403,7 @@
 </samp></div>
 </figure>
 <h2 id="check-build-and-run">Check, build and run <a class="anchor" href="#check-build-and-run" aria-label="Link to Check, build and run">#</a></h2>
-<p>Run these three commands from the project folder. <a href="/handbook/command-line/check/">Check</a> reports mistakes without generating code. <a href="/handbook/command-line/build/">Build</a> also checks the program and writes JavaScript under <code>out/js</code>. The last command runs the generated starting file.</p>
+<p>Run <a href="/handbook/command-line/check/">check</a> to report problems without writing output. Then <a href="/handbook/command-line/build/">build</a> the application and run it with Node.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">SH</span>
@@ -336,12 +411,12 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
 </span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
 </span></span></code></pre></div>
 </figure>
-<p>The program writes one line to the console. If the compiler reports a missing package, check the package names in <code>package.json</code> and make sure npm has installed them in the project. <a href="/handbook/start/diagnostics/">Read a compiler error</a> explains the file, position and code in the message.</p>
+<p>The application prints <code>Tea costs 125 cents</code>. If a name or package is missing, <a href="/handbook/start/diagnostics/">read the compiler error</a> and check the project&rsquo;s dependencies.</p>
 <h2 id="calculate-the-total">Calculate the total <a class="anchor" href="#calculate-the-total" aria-label="Link to Calculate the total">#</a></h2>
 <p>Change <code>src/main.ts</code> to this version. A second function calculates the price of several cups. The program calls it with a count of three and puts the result inside a <a href="/handbook/basics/strings/">template</a>.</p>
 <figure class="example">
@@ -365,7 +440,7 @@
 <div class="outcome"><span>prints</span> <samp>3 cups cost 375 cents
 </samp></div>
 </figure>
-<p>Build again after each change. Running <code>node out/js/start.mjs</code> alone runs the last successful build.</p>
+<p>Build again after each change. Running the application without rebuilding uses the last successful build.</p>
 <h2 id="give-the-application-a-valid-entry-point">Give the application a valid entry point <a class="anchor" href="#give-the-application-a-valid-entry-point" aria-label="Link to Give the application a valid entry point">#</a></h2>
 <p>A program exports one <code>main</code> with a body, no type parameters and no inputs. An ordinary entry returns <code>void</code>. A program that <a href="/handbook/concurrency/waiting/">waits for work</a> returns <code>Task&lt;void&gt;</code>.</p>
 <figure class="example">
@@ -384,7 +459,7 @@
 <div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
  Compiler error</strong><pre tabindex="0">export function main(): int32 {
                         ^ ENTRY02 expected void or Task&lt;void&gt; found int32 The application entry must return void or Task&lt;void&gt;.</pre></div>
-<p>Move a calculation with a result into its own function as above. To return that number directly to a JavaScript caller, make a <a href="/handbook/start/first-library/">library</a>.</p>
+<p>Move a calculation with a result into its own function as above. To let another program call the calculation, make a <a href="/handbook/modules/writing-libraries/">library</a>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -403,8 +478,8 @@
 <nav class="steps" aria-label="Adjacent chapters">
 <a rel="prev" href="/handbook/start/overview/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
  Previous</small>Overview</a>
-<a rel="next" href="/handbook/start/first-library/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
-</small>Call a first library from JavaScript</a>
+<a rel="next" href="/handbook/start/diagnostics/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Read a compiler error</a>
 </nav>
 
 
@@ -412,7 +487,8 @@
 <aside aria-label="Page outline and references">
 <h2>On this page</h2><nav id="TableOfContents">
   <ul>
-    <li><a href="#check-node-and-install-the-compiler">Check Node and install the compiler</a></li>
+    <li><a href="#install-the-command">Install the command</a></li>
+    <li><a href="#check-the-installation">Check the installation</a></li>
     <li><a href="#create-the-files">Create the files</a></li>
     <li><a href="#print-a-first-line">Print a first line</a></li>
     <li><a href="#check-build-and-run">Check, build and run</a></li>

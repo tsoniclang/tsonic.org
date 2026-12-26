@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -265,8 +316,8 @@
 <h1>Declaring an outside function</h1>
 <p class="lead">Describe what a function takes, what it returns and what it can do. Give the implementation to the target in a separate file.</p>
 <article><h2 id="write-the-signature">Write the signature <a class="anchor" href="#write-the-signature" aria-label="Link to Write the signature">#</a></h2>
-<p>If an <a href="/handbook/modules/packages/">npm package already has usable TypeScript declarations</a>, import it directly. You need none of the files below. Use <code>declare function</code> when you supply the implementation in another language yourself. The declaration has a signature and ends in a semicolon. The rest of the program calls it like an ordinary function.</p>
-<p>This project uses a JavaScript function to remove space from the start and end of a label. Put the three files named <code>label</code> together in <code>src</code>.</p>
+<p>If the <a href="/handbook/modules/packages/#find-the-owner-of-a-name">platform reader</a> can describe a library operation, import it directly. Use <code>declare function</code> when you supply the implementation in another language yourself. The declaration has a signature and ends in a semicolon. The rest of the program calls it like an ordinary function.</p>
+<p>This project removes space from the start and end of a label. Put the declaration, rules and implementation for your target together in <code>src</code>.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -287,6 +338,28 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">trimLabel</span><span class="p">(</span>label<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> label<span class="p">.</span><span class="nf">trim</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, put these two files in <code>src</code>. The first marks the folder as a Mojo package.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/__init__.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="c"># Native files of the application.</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/label.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">trimLabel</span><span class="p">(</span>label<span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kt">String</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kt">String</span><span class="p">(</span>label<span class="p">.</span><span class="nf">strip</span><span class="p">(</span><span class="p">)</span><span class="p">)</span>
 </span></span></code></pre></div>
 </figure>
 <h2 id="state-what-the-implementation-does">State what the implementation does <a class="anchor" href="#state-what-the-implementation-does" aria-label="Link to State what the implementation does">#</a></h2>
@@ -310,7 +383,7 @@
 </figure>
 <p>The compiler checks that the contract fits the declaration and that each caller obeys it. The author of the <a href="/handbook/modules/native-files/">native file</a> is responsible for making the promises true.</p>
 <h2 id="test-it-from-the-program">Test it from the program <a class="anchor" href="#test-it-from-the-program" aria-label="Link to Test it from the program">#</a></h2>
-<p>The application imports the Tsonic module. The JavaScript target connects the declaration to the JavaScript export with the same name. The example checks the returned text.</p>
+<p>The application imports the Tsonic module. JavaScript uses the export of the same name. Mojo uses the function of that name in <code>label.mojo</code>. The example checks the returned text.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -322,7 +395,9 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> name <span class="o">=</span> <span class="nf">trimLabel</span><span class="p">(</span><span class="s">&quot;  Rice  &quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>name <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Rice&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Extra space in label&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>name <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Rice&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Extra space in label&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
@@ -333,7 +408,7 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -343,9 +418,31 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js check
-</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> check
+</span></span><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<p>For JavaScript, run the generated module.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, compile the generated source and run the executable.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>
 <p>The program finishes without printing anything. A source library alone can be checked before it has an executable. Test it in a program as well so the target checks the native file.</p>
@@ -393,7 +490,7 @@
 			</tr>
 	</tbody>
 </table>
-<p>If a name has several <a href="/handbook/functions/overloads/">overloads</a>, each needs its own rule. Put the input types in parentheses after its name. The different declarations below use one implementation. Their callers can pass either a number or a string.</p>
+<p>If a name has several <a href="/handbook/functions/overloads/">overloads</a>, each needs its own rule. Put the input types in parentheses after its name. JavaScript uses one function for both declarations. Mojo uses two overloads. Their callers can pass either a number or a string.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -428,6 +525,31 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">tag</span><span class="p">(</span>value<span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;#&quot;</span> <span class="o">+</span> value<span class="p">;</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
+<p>For Mojo, put these two files in <code>src</code>. The first marks the folder as a Mojo package.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/__init__.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="c"># Native files of the application.</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/tag.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">tag</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kt">String</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;#&quot;</span> <span class="o">+</span> value
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">tag</span><span class="p">(</span>value<span class="o">:</span> <span class="kt">Int32</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kt">String</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s">&quot;#&quot;</span> <span class="o">+</span> <span class="kt">String</span><span class="p">(</span>value<span class="p">)</span>
+</span></span></code></pre></div>
+</figure>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -438,8 +560,12 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> tag <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./tag.ts&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">tag</span><span class="p">(</span><span class="m">4</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;#4&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Number label&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">tag</span><span class="p">(</span><span class="s">&quot;rice&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;#rice&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Text label&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">tag</span><span class="p">(</span><span class="m">4</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;#4&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Number label&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">tag</span><span class="p">(</span><span class="s">&quot;rice&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;#rice&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Text label&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
@@ -450,7 +576,7 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -460,8 +586,30 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
+</span></span></code></pre></div>
+</figure>
+<p>For JavaScript, run the generated module.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, compile the generated source and run the executable.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
 </span></span></code></pre></div>
 </figure>
 <h2 id="describe-what-crosses-the-boundary">Describe what crosses the boundary <a class="anchor" href="#describe-what-crosses-the-boundary" aria-label="Link to Describe what crosses the boundary">#</a></h2>

@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/" aria-current="page">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -265,7 +316,7 @@
 <h1>A file for one target</h1>
 <p class="lead">Keep the same public names while choosing an implementation for one target. Importers keep using the same path.</p>
 <article><h2 id="select-a-file-by-its-suffix">Select a file by its suffix <a class="anchor" href="#select-a-file-by-its-suffix" aria-label="Link to Select a file by its suffix">#</a></h2>
-<p>For a JavaScript build, <code>label.js.ts</code> can provide the implementation of <code>label.ts</code>. When both exist, the common file describes what callers may rely on. Write the common name in the import.</p>
+<p>For JavaScript, <code>label.js.ts</code> can provide the implementation of <code>label.ts</code>. For Mojo, <code>label.mojo.ts</code> serves the same purpose. When both exist, the common file describes what callers may rely on. Write the common name in the import.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -289,6 +340,16 @@
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
+<span class="file">label.mojo.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">label</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;Screen&quot;</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
 <span class="file">ticket.ts</span>
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
@@ -301,7 +362,7 @@
 </figure>
 <p>The name between the two dots has to be a target of the package. A file such as <code>label.test.ts</code> is an ordinary module unless <code>test</code> is itself listed as a target.</p>
 <h2 id="keep-the-public-contract">Keep the public contract <a class="anchor" href="#keep-the-public-contract" aria-label="Link to Keep the public contract">#</a></h2>
-<p>The compiler compares the declarations the two files export. Here the JavaScript version asks for a number where the common version asks for text.</p>
+<p>The compiler compares the declarations the two files export. Here each target version asks for a number where the common version asks for text.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -327,6 +388,21 @@
  Compiler error</strong><pre tabindex="0">page.js.ts:1
 export function title(page: int32): string { return `Page ${page}`; }
                 ^ LINK08 &#34;title&#34; The file for this target has to offer what the file for all targets says, with the same types and values.</pre></div>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">page.mojo.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">title</span><span class="p">(</span>page<span class="o">:</span> <span class="kt">int32</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">`Page ${page}`</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>LINK08</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">page.mojo.ts:1
+export function title(page: int32): string { return `Page ${page}`; }
+                ^ LINK08 &#34;title&#34; The file for this target has to offer what the file for all targets says, with the same types and values.</pre></div>
 <p>A function must keep its <a href="/handbook/functions/overloads/">overloads</a>, parameter types, ownership rules and result type. Ordinary parameter names can differ. The implementation can use private helpers.</p>
 <figure class="example">
 <figcaption>
@@ -342,6 +418,18 @@ export function title(page: int32): string { return `Page ${page}`; }
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">page.js.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">prefix</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;Preview. &quot;</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">title</span><span class="p">(</span>text<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">prefix</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> text<span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">page.mojo.ts</span>
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
@@ -390,6 +478,21 @@ export function title(page: int32): string { return `Page ${page}`; }
  Compiler error</strong><pre tabindex="0">grid.js.ts:1
 export const columns = 4;
              ^ LINK08 &#34;columns&#34; The file for this target has to offer what the file for all targets says, with the same types and values.</pre></div>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">grid.mojo.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">const</span> columns <span class="o">=</span> <span class="m">4</span><span class="p">;</span>
+</span></span></code></pre></div><div class="outcome refused"><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Refused <samp>LINK08</samp></div>
+</figure>
+<div class="diagnostic"><strong><svg class="icon error" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></svg>
+ Compiler error</strong><pre tabindex="0">grid.mojo.ts:1
+export const columns = 4;
+             ^ LINK08 &#34;columns&#34; The file for this target has to offer what the file for all targets says, with the same types and values.</pre></div>
 <p>For an exported class keep the declared name, public fields in order, public constructor input names and methods. The program can inspect those names and fields <a href="/handbook/compile-time/fields/">at compile time</a>. Private implementation details can differ as long as the class keeps its promises about copying, borrows, cleanup, completion and threads.</p>
 <h2 id="give-a-helper-to-just-one-target">Give a helper to just one target <a class="anchor" href="#give-a-helper-to-just-one-target" aria-label="Link to Give a helper to just one target">#</a></h2>
 <p>Only a target file may depend on a helper that exists solely for that target. A common module using that helper would leave another target with no file to load.</p>
@@ -397,6 +500,16 @@ export const columns = 4;
 <figcaption>
 <span class="kind">TS</span>
 <span class="file">screen.js.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">screen</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="s">&quot;Preview&quot;</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
+<span class="file">screen.mojo.ts</span>
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
@@ -427,6 +540,17 @@ export const columns = 4;
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
+<span class="file">display.mojo.ts</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> screen <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;./screen.ts&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">mode</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">screen</span><span class="p">(</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">TS</span>
 <span class="file">app.ts</span>
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
@@ -443,8 +567,8 @@ export const columns = 4;
 <nav class="steps" aria-label="Adjacent chapters">
 <a rel="prev" href="/handbook/modules/unknown/"><small><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>
  Previous</small>Values with an unknown type</a>
-<a rel="next" href="/handbook/modules/embedding/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
-</small>Calling Tsonic from JavaScript</a>
+<a rel="next" href="/handbook/libraries/modules/"><small>Next <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-7-7m7 7-7 7"/></svg>
+</small>Modules of the libraries</a>
 </nav>
 
 

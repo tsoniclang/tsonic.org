@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing a native file · Tsonic</title>
-<meta name="description" content="Connect a Tsonic application to JavaScript code. Pass text, bytes and callbacks across the boundary without changing their ownership.">
+<meta name="description" content="Connect a Tsonic application to JavaScript or Mojo code. Pass text, bytes and callbacks across the boundary without changing their ownership.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/search.js"></script>
@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -263,9 +314,9 @@
  Modules and packages</div>
 
 <h1>Writing a native file</h1>
-<p class="lead">Connect a Tsonic application to JavaScript code. Pass text, bytes and callbacks across the boundary without changing their ownership.</p>
+<p class="lead">Connect a Tsonic application to JavaScript or Mojo code. Pass text, bytes and callbacks across the boundary without changing their ownership.</p>
 <article><h2 id="choose-where-the-code-lives">Choose where the code lives <a class="anchor" href="#choose-where-the-code-lives" aria-label="Link to Choose where the code lives">#</a></h2>
-<p>A native file contains the implementation of <a href="/handbook/modules/external/">external declarations</a>. On JavaScript use an ES module with the same name and the extension <code>.mjs</code>. Here a scanner takes a line of text and calls a function once for each nonempty word.</p>
+<p>A native file contains the implementation of <a href="/handbook/modules/external/">external declarations</a>. On JavaScript use an ES module with the same name and the extension <code>.mjs</code>. On Mojo use <code>.mojo</code> and add <code>__init__.mojo</code> to the package folder. Here a scanner takes a line of text and calls a function once for each nonempty word.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -273,7 +324,10 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">scan</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">string</span><span class="p">,</span> visit<span class="o">:</span> <span class="p">(</span>word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">declare</span> <span class="k">function</span> <span class="nf">scan</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    line<span class="o">:</span> <span class="kt">string</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    visit<span class="o">:</span> <span class="p">(</span>word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span> <span class="o">=</span><span class="o">&gt;</span> <span class="k">void</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span><span class="p">;</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -286,7 +340,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">scan</span><span class="p">(</span>line<span class="p">,</span> visit<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> count <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> word <span class="k">of</span> line<span class="p">.</span><span class="nf">split</span><span class="p">(</span><span class="s">&quot; &quot;</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>word <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;&quot;</span><span class="p">)</span> <span class="k">continue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>word <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;&quot;</span><span class="p">)</span> <span class="p">{</span> <span class="k">continue</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">visit</span><span class="p">(</span>word<span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        count<span class="o">+</span><span class="o">+</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -294,7 +348,48 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
-<p>The native file runs in the host when the program loads. Loading must have no observable side effect. A failure while loading it happens before <code>main</code>. Keep program work inside functions so that a Tsonic caller can <a href="/handbook/errors/throwing/">catch a failure</a>.</p>
+<p>For Mojo, put these two files in <code>src</code>. The first marks the folder as a Mojo package.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/__init__.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="c"># Native files of the application.</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/scan.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="k">from</span> tsonic_runtime<span class="p">.</span>callback <span class="k">import</span> <span class="nc">Callback</span>
+</span></span><span class="line"><span class="cl"><span class="k">from</span> tsonic_runtime<span class="p">.</span>fault <span class="k">import</span> <span class="nc">Failure</span>
+</span></span><span class="line"><span class="cl"><span class="k">from</span> tsonic_runtime<span class="p">.</span>loop <span class="k">import</span> <span class="nc">Loop</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">trait</span> <span class="nc">Visit</span><span class="p">(</span><span class="nc">Callback</span><span class="p">)</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">invoke</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span> <span class="k">mut</span> loop<span class="o">:</span> <span class="nc">Loop</span><span class="p">,</span> word<span class="o">:</span> <span class="kt">String</span><span class="p">)</span> raises <span class="nc">Failure</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="p">.</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> scan<span class="p">[</span><span class="nc">F</span><span class="o">:</span> <span class="nc">Visit</span><span class="p">,</span> <span class="o">/</span><span class="o">/</span><span class="p">]</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="k">mut</span> loop<span class="o">:</span> <span class="nc">Loop</span><span class="p">,</span> line<span class="o">:</span> <span class="kt">String</span><span class="p">,</span> visit<span class="o">:</span> <span class="nc">F</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> raises <span class="o">-</span><span class="o">&gt;</span> <span class="kt">Int32</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">var</span> count<span class="o">:</span> <span class="kt">Int32</span> <span class="o">=</span> <span class="m">0</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> word <span class="k">in</span> line<span class="p">.</span><span class="nf">split</span><span class="p">(</span><span class="s">&quot; &quot;</span><span class="p">)</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> word<span class="p">.</span><span class="nf">byte_length</span><span class="p">(</span><span class="p">)</span> <span class="o">&gt;</span> <span class="m">0</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">try</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">                visit<span class="p">.</span><span class="nf">invoke</span><span class="p">(</span>loop<span class="p">,</span> <span class="kt">String</span><span class="p">(</span>word<span class="p">)</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="k">except</span> failure<span class="o">:</span>
+</span></span><span class="line"><span class="cl">                <span class="k">raise</span> <span class="nc">Error</span><span class="p">(</span>failure<span class="p">.</span>text<span class="p">)</span>
+</span></span><span class="line"><span class="cl">            count <span class="o">+</span><span class="o">=</span> <span class="m">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> count
+</span></span></code></pre></div>
+</figure>
+<p>JavaScript loads the module when the program starts. Mojo compiles its native files with the application. Loading must have no observable side effect. A failure while loading it happens before <code>main</code>. Keep program work inside functions so that a Tsonic caller can <a href="/handbook/errors/throwing/">catch a failure</a>.</p>
+<p>In Mojo, <code>Visit</code> describes how to call the borrowed function. Pass the current loop to <code>invoke</code>. The callback reports a <code>Failure</code>, so the native function passes its text back as a Mojo <code>Error</code>.</p>
 <h2 id="describe-the-callback">Describe the callback <a class="anchor" href="#describe-the-callback" aria-label="Link to Describe the callback">#</a></h2>
 <p><code>scan</code> calls <code>visit</code> during the call, possibly many times, on the program thread. It never saves the callback. It lets an error from <code>visit</code> escape. These choices determine the second entry in <code>inputs</code>.</p>
 <figure class="example">
@@ -335,14 +430,18 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">countWords</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">int32</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">scan</span><span class="p">(</span>line<span class="p">,</span> <span class="p">(</span>word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>word <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Empty word&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>word <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Empty word&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">validate</span><span class="p">(</span>line<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">try</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">scan</span><span class="p">(</span>line<span class="p">,</span> <span class="p">(</span>word<span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span>word <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;stop&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Interrupted&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span>word <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;stop&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Interrupted&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s">&quot;Accepted&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span>error<span class="p">)</span> <span class="p">{</span>
@@ -351,9 +450,15 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">countWords</span><span class="p">(</span><span class="s">&quot;one  two three&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">3</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Count&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">validate</span><span class="p">(</span><span class="s">&quot;go now&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Accepted&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Valid line&quot;</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">validate</span><span class="p">(</span><span class="s">&quot;go stop&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Interrupted&quot;</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Stop&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">countWords</span><span class="p">(</span><span class="s">&quot;one  two three&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">3</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Count&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">validate</span><span class="p">(</span><span class="s">&quot;go now&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Accepted&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Valid line&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">validate</span><span class="p">(</span><span class="s">&quot;go stop&quot;</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="s">&quot;Interrupted&quot;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Stop&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
@@ -364,7 +469,7 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/main.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -374,76 +479,35 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
 </span></span></code></pre></div>
 </figure>
-<h2 id="use-the-javascript-representation">Use the JavaScript representation <a class="anchor" href="#use-the-javascript-representation" aria-label="Link to Use the JavaScript representation">#</a></h2>
-<table>
-	<thead>
-			<tr>
-					<th>At the declaration</th>
-					<th>In the JavaScript implementation</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Integers through 32 bits and floats</td>
-					<td><code>number</code></td>
-			</tr>
-			<tr>
-					<td>64-bit integers</td>
-					<td><code>bigint</code></td>
-			</tr>
-			<tr>
-					<td><code>string</code>, <code>boolean</code> and <code>null</code></td>
-					<td>The same values</td>
-			</tr>
-			<tr>
-					<td>Byte array or list</td>
-					<td><code>Uint8Array</code></td>
-			</tr>
-			<tr>
-					<td>Byte slice</td>
-					<td>A <code>Uint8Array</code> view of those bytes</td>
-			</tr>
-			<tr>
-					<td>Other arrays and lists</td>
-					<td>Array</td>
-			</tr>
-			<tr>
-					<td>Other slices</td>
-					<td>An object with <code>data</code>, <code>start</code> and <code>count</code></td>
-			</tr>
-			<tr>
-					<td>Record</td>
-					<td>An object with the named fields</td>
-			</tr>
-			<tr>
-					<td>Function</td>
-					<td>A callable function</td>
-			</tr>
-			<tr>
-					<td>Task</td>
-					<td>Promise</td>
-			</tr>
-			<tr>
-					<td>Sequence</td>
-					<td>Iterator</td>
-			</tr>
-			<tr>
-					<td>Async sequence</td>
-					<td>Async iterable</td>
-			</tr>
-			<tr>
-					<td><code>Error</code></td>
-					<td>JavaScript <code>Error</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>The file may use a borrowed slice only during the call. An ordinary <code>mut</code> input other than a slice arrives as two arguments, the storage object and a key. See <a href="/handbook/modules/embedding/">calling from JavaScript</a> for this convention. Treat internal objects such as maps as opaque and only pass them on.</p>
+<p>For JavaScript, run the generated module.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, compile the generated source and run the executable.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
+</span></span></code></pre></div>
+</figure>
+<p>A borrowed slice is available only during the call. Check <a href="/handbook/javascript/limits/#use-the-javascript-representation">JavaScript representations</a> and <a href="/handbook/mojo/libraries/#supply-the-implementation">Mojo conventions</a> before passing a mutable input. Keep maps and other internal values opaque.</p>
 <h2 id="read-some-bytes">Read some bytes <a class="anchor" href="#read-some-bytes" aria-label="Link to Read some bytes">#</a></h2>
-<p>A byte slice lets the native function read just the requested region. Here the JavaScript loop counts line breaks without keeping the array.</p>
+<p>A byte slice lets the native function read just the requested region. Both loops count line breaks without keeping the array. Mojo uses a read-only span of bytes.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -455,7 +519,9 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">const</span> data<span class="o">:</span> <span class="kt">uint8</span><span class="p">[</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="m">65</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="m">66</span><span class="p">,</span> <span class="m">10</span><span class="p">]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">countBreaks</span><span class="p">(</span>data<span class="p">.</span><span class="nf">slice</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Lines&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">countBreaks</span><span class="p">(</span>data<span class="p">.</span><span class="nf">slice</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="p">)</span> <span class="o">!</span><span class="o">=</span><span class="o">=</span> <span class="m">2</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="s">&quot;Lines&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
@@ -483,9 +549,39 @@
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">countBreaks</span><span class="p">(</span>bytes<span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> lines <span class="o">=</span> <span class="m">0</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> byte <span class="k">of</span> bytes<span class="p">)</span> <span class="k">if</span> <span class="p">(</span>byte <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">10</span><span class="p">)</span> lines<span class="o">+</span><span class="o">+</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> byte <span class="k">of</span> bytes<span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>byte <span class="o">=</span><span class="o">=</span><span class="o">=</span> <span class="m">10</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            lines<span class="o">+</span><span class="o">+</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> lines<span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, put these two files in <code>src</code>. The first marks the folder as a Mojo package.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/__init__.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="c"># Native files of the application.</span>
+</span></span></code></pre></div>
+</figure>
+<figure class="example">
+<figcaption>
+<span class="kind">MOJO</span>
+<span class="file">src/lines.mojo</span>
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mojo" data-lang="mojo"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">countBreaks</span><span class="p">(</span>data<span class="o">:</span> <span class="nc">Span</span><span class="p">[</span><span class="kt">UInt8</span><span class="p">,</span> _<span class="p">]</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kt">UInt32</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">var</span> lines<span class="o">:</span> <span class="kt">UInt32</span> <span class="o">=</span> <span class="m">0</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> byte <span class="k">in</span> data<span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> byte <span class="o">=</span><span class="o">=</span> <span class="m">10</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            lines <span class="o">+</span><span class="o">=</span> <span class="m">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> lines
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -495,7 +591,7 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/lines.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">]</span> <span class="p">}</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&quot;main&quot;</span><span class="p">:</span> <span class="s">&quot;src/lines.ts&quot;</span><span class="p">,</span> <span class="nt">&quot;targets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s">&quot;js&quot;</span><span class="p">,</span> <span class="s">&quot;mojo&quot;</span><span class="p">]</span> <span class="p">}</span>
 </span></span></code></pre></div>
 </figure>
 <figure class="example">
@@ -505,11 +601,33 @@
 <button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
 <span>Copy</span></button>
 </figcaption>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span><span class="o">-</span>js build
-</span></span><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">npx</span> <span class="nb">tsonic</span> build
 </span></span></code></pre></div>
 </figure>
-<p>The output refers to the native file where it lives. Keep that file in the same relative location when moving the program. A <a href="/handbook/modules/settings/">package setting</a> can move native files into target folders. The rules file stays beside the declaration.</p>
+<p>For JavaScript, run the generated module.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">node</span> out<span class="o">/</span>js<span class="o">/</span>start<span class="p">.</span>mjs
+</span></span></code></pre></div>
+</figure>
+<p>For Mojo, compile the generated source and run the executable.</p>
+<figure class="example">
+<figcaption>
+<span class="kind">SH</span>
+
+<button data-copy title="Copy code"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span>Copy</span></button>
+</figcaption>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run mojo build <span class="o">-</span>I out<span class="o">/</span>mojo out<span class="o">/</span>mojo<span class="o">/</span>start<span class="p">.</span>mojo <span class="o">-</span>o app
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="o">/</span>app
+</span></span></code></pre></div>
+</figure>
+<p>Keep the native file in its original location when running the JavaScript output or compiling the generated Mojo. The native executable includes the compiled code. A <a href="/handbook/modules/settings/">package setting</a> can move native files into target folders. The rules file stays beside the declaration.</p>
 </article>
 
 <nav class="steps" aria-label="Adjacent chapters">
@@ -527,7 +645,6 @@
     <li><a href="#choose-where-the-code-lives">Choose where the code lives</a></li>
     <li><a href="#describe-the-callback">Describe the callback</a></li>
     <li><a href="#check-the-callback-in-both-directions">Check the callback in both directions</a></li>
-    <li><a href="#use-the-javascript-representation">Use the JavaScript representation</a></li>
     <li><a href="#read-some-bytes">Read some bytes</a></li>
   </ul>
 </nav>

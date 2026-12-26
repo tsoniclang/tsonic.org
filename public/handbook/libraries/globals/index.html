@@ -32,7 +32,6 @@
 <ul>
 <li><a href="/handbook/start/overview/">Overview</a></li>
 <li><a href="/handbook/start/install/">Install Tsonic and run a program</a></li>
-<li><a href="/handbook/start/first-library/">Call a first library from JavaScript</a></li>
 <li><a href="/handbook/start/diagnostics/">Read a compiler error</a></li>
 <li><a href="/handbook/start/from-typescript/">Tsonic for TypeScript programmers</a></li>
 <li><a href="/handbook/start/restrictions/">Forms left out and what to write instead</a></li>
@@ -207,7 +206,6 @@
 <li><a href="/handbook/modules/unsafe/">Checking a condition before an unsafe call</a></li>
 <li><a href="/handbook/modules/unknown/">Values with an unknown type</a></li>
 <li><a href="/handbook/modules/targets/">A file for one target</a></li>
-<li><a href="/handbook/modules/embedding/">Calling Tsonic from JavaScript</a></li>
 </ul>
 </details>
 <details open>
@@ -228,6 +226,59 @@
 <li><a href="/handbook/command-line/check/">Checking a package</a></li>
 <li><a href="/handbook/command-line/build/">Building and running a program</a></li>
 <li><a href="/handbook/command-line/limits/">Reading a compiler limit report</a></li>
+</ul>
+</details>
+<details>
+<summary>JavaScript</summary>
+<ul>
+<li><a href="/handbook/javascript/build/">Install and build</a></li>
+<li><a href="/handbook/javascript/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/javascript/first-library/">Export a function</a></li>
+<li><a href="/handbook/javascript/embedding/">Call from the host</a></li>
+<li><a href="/handbook/javascript/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Mojo</summary>
+<ul>
+<li><a href="/handbook/mojo/build/">Install and build</a></li>
+<li><a href="/handbook/mojo/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/mojo/first-library/">Export a function</a></li>
+<li><a href="/handbook/mojo/embedding/">Call from the host</a></li>
+<li><a href="/handbook/mojo/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>C#</summary>
+<ul>
+<li><a href="/handbook/csharp/build/">Install and build</a></li>
+<li><a href="/handbook/csharp/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/csharp/first-library/">Export a function</a></li>
+<li><a href="/handbook/csharp/embedding/">Call from the host</a></li>
+<li><a href="/handbook/csharp/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>Rust</summary>
+<ul>
+<li><a href="/handbook/rust/build/">Install and build</a></li>
+<li><a href="/handbook/rust/libraries/">Libraries and native files</a></li>
+<li><a href="/handbook/rust/first-library/">Export a function</a></li>
+<li><a href="/handbook/rust/embedding/">Call from the host</a></li>
+<li><a href="/handbook/rust/limits/">Platform behaviour and refusals</a></li>
+</ul>
+</details>
+<details>
+<summary>GPU programming</summary>
+<ul>
+<li><a href="/handbook/gpu/first/">Run a first kernel</a></li>
+<li><a href="/handbook/gpu/kernels/">Functions and captures</a></li>
+<li><a href="/handbook/gpu/buffers/">Buffers and memory access</a></li>
+<li><a href="/handbook/gpu/groups/">Grids, groups and waves</a></li>
+<li><a href="/handbook/gpu/values/">Plain values, vectors and numbers</a></li>
+<li><a href="/handbook/gpu/errors/">Features and errors</a></li>
+<li><a href="/handbook/gpu/queues/">Queues and several devices</a></li>
+<li><a href="/handbook/gpu/algorithms/">Parallel algorithms</a></li>
 </ul>
 </details>
 <details>
@@ -265,7 +316,8 @@
 <h1>Dates, URLs and timers</h1>
 <p class="lead">Use the JavaScript globals library for calculations, dates and web addresses. Choose between a timer callback and a wait in an async function.</p>
 <article><h2 id="import-a-global-name">Import a global name <a class="anchor" href="#import-a-global-name" aria-label="Link to Import a global name">#</a></h2>
-<p>The <a href="/handbook/modules/packages/">globals package</a> supplies common JavaScript operations. After installing <code>@tsonic/globals-js@0.1.0</code>, import a name from <code>js:globals</code>. Each operation keeps its JavaScript meaning unless the library documents a difference. For example, <code>Math.round</code> takes a tie towards positive infinity. Rounding −2.5 gives −2.</p>
+<p>The <a href="/handbook/modules/packages/">globals package</a> supplies common JavaScript operations. Install <code>@tsonic/globals-js</code> with npm for JavaScript or <code>globals-mojo</code> with Pixi for Mojo. Then import a name from <code>js:globals</code>.</p>
+<p>In this library, <code>Math.round</code> takes the nearer integer and breaks a tie towards positive infinity. A direct call to Mojo’s own <code>round(2.5)</code> gives 2. Arithmetic, numeric parsing, limits and the last digits of math functions can vary by target.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -334,7 +386,7 @@ invalid
 invalid
 </samp></div>
 </figure>
-<p>The last two calls show deliberate differences from JavaScript. A nonexistent day stays invalid. A time without a zone cannot silently take the computer&rsquo;s time zone. Years from 0 through 99 keep their written value.</p>
+<p>A nonexistent day stays invalid. A time without a zone cannot silently take the computer&rsquo;s time zone. Years from 0 through 99 keep their written value.</p>
 <h2 id="build-a-link">Build a link <a class="anchor" href="#build-a-link" aria-label="Link to Build a link">#</a></h2>
 <p>The <code>URL</code> constructor accepts a path relative to a base address. Add a value through <code>searchParams</code> to encode spaces and punctuation. The change belongs to the same URL.</p>
 <figure class="example">
@@ -355,7 +407,7 @@ invalid
 <div class="outcome"><code>search()</code> <span>gives</span> <samp>&#34;https://example.org/search?q=tea&#43;%26&#43;rice&#34;</samp></div>
 </figure>
 <h2 id="run-a-timer">Run a timer <a class="anchor" href="#run-a-timer" aria-label="Link to Run a timer">#</a></h2>
-<p><code>setTimeout</code> takes a function and a delay in milliseconds. The delay sets when the callback becomes eligible. Other work can make the actual call later. A pending timer normally keeps this program alive after <code>main</code> returns.</p>
+<p><code>setTimeout</code> takes a function and a delay in milliseconds. The delay sets when the callback becomes eligible. Other work can make the actual call later. The <a href="/handbook/reference/targets/#tasks-and-async-sequences">target</a> decides whether a timer keeps the program running. Here <code>main</code> waits until the callback signals that it finished.</p>
 <figure class="example">
 <figcaption>
 <span class="kind">TS</span>
@@ -364,10 +416,19 @@ invalid
 <span>Copy</span></button>
 </figcaption>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> setTimeout<span class="p">,</span> <span class="nb">console</span> <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;js:globals&quot;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="p">{</span> schedulerWait <span class="p">}</span> <span class="k">from</span> <span class="s">&quot;node:timers/promises&quot;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nf">setTimeout</span><span class="p">(</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span> <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Done&quot;</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span><span class="p">,</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="nc">Task</span><span class="o">&lt;</span><span class="k">void</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> done <span class="o">=</span> <span class="k">new</span> <span class="nc">Shared</span><span class="o">&lt;</span><span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="nc">Atomic</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> signal <span class="o">=</span> <span class="nf">copy</span><span class="p">(</span>done<span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">setTimeout</span><span class="p">(</span><span class="nf">move</span><span class="p">(</span><span class="p">(</span><span class="p">)</span><span class="o">:</span> <span class="k">void</span> <span class="o">=</span><span class="o">&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Done&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        signal<span class="p">.</span>value<span class="p">.</span><span class="nf">store</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span><span class="p">)</span><span class="p">,</span> <span class="m">1</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">&quot;Started&quot;</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span><span class="o">!</span>done<span class="p">.</span>value<span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="nf">schedulerWait</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
 <div class="outcome"><span>prints</span> <samp>Started
@@ -423,8 +484,8 @@ Done
 </span></span><span class="line"><span class="cl">    <span class="k">let</span> reports <span class="o">=</span> <span class="k">new</span> <span class="nc">Reports</span><span class="p">(</span><span class="p">)</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">let</span> attempt <span class="o">=</span> <span class="m">1</span><span class="p">;</span> attempt <span class="o">&lt;</span><span class="o">=</span> <span class="m">3</span><span class="p">;</span> attempt <span class="o">+</span><span class="o">=</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="nb">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s">`Attempt ${attempt}`</span><span class="p">)</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>reports<span class="p">.</span><span class="nf">ready</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>attempt <span class="o">&lt;</span> <span class="m">3</span><span class="p">)</span> <span class="k">await</span> <span class="nf">schedulerWait</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>reports<span class="p">.</span><span class="nf">ready</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="kc">true</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span>attempt <span class="o">&lt;</span> <span class="m">3</span><span class="p">)</span> <span class="p">{</span> <span class="k">await</span> <span class="nf">schedulerWait</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="p">;</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
