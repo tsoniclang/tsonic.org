@@ -36,20 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     shade.onclick = () => navigate(false);
     matchMedia("(max-width: 52rem)").onchange = () => { if (!shade.hidden) navigate(false); showCurrent(); };
 
-    const outline = [...document.querySelectorAll("#TableOfContents a")].map(link => ({
-        link, heading: byId(decodeURIComponent(link.hash.slice(1)))
-    })).filter(item => item.heading);
-    let current;
-    function follow() {
-        const next = (outline.findLast(item => item.heading.getBoundingClientRect().top < document.querySelector("header").offsetHeight + 80) || outline[0])?.link;
-        if (next === current) return;
-        current?.removeAttribute("aria-current");
-        next?.setAttribute("aria-current", "location");
-        current = next;
-    }
-    addEventListener("scroll", follow, { passive: true });
-    follow();
-
     for (const example of document.querySelectorAll("figure.example")) {
         const source = example.querySelector("code");
         const copy = example.querySelector("[data-copy]");

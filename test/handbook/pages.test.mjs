@@ -48,7 +48,8 @@ test("the complete contents follow the handbook order and open the current group
         const current = `href="/handbook/${chapter}/" aria-current="page"`;
         assert.ok(open[0][1].includes(current), chapter);
         assert.equal(nav.match(/aria-current="page"/g)?.length, 1, chapter);
-        assert.ok(page.includes("<h2>On this page</h2>"), chapter);
+        assert.ok(page.includes('class="anchor" href="#'), chapter);
+        assert.ok(page.includes('class="source"'), chapter);
         assert.ok(page.includes("<h2>Specification</h2>"), chapter);
     }
     const home = read("index.html");
